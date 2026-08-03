@@ -22,9 +22,10 @@ run() { xvfb-run -a drawio --no-sandbox "$@" >/dev/null 2>&1; }
 run -x -f pdf -a --crop -o "$out/ag-one-safe-diagrams.pdf" "$src"
 echo "wrote $out/ag-one-safe-diagrams.pdf"
 
-names=(00-executive-view 01-how-it-works-hld 02-flow-onboarding-to-rollback
-       03-end-to-end 04-scan-flow 05-remediation-and-gates 06-executors
-       07-type-map 08-data-model 09-catalog-and-import 10-identity-and-audit)
+names=(00-executive-view 01-how-it-works-hld 02-flow-marketplace-to-report
+       03-end-to-end 04-assessment-flow 05-remediation-advisory-agentic
+       06-control-types-and-simulation 07-type-map 08-data-model
+       09-control-library 10-roles-consent-audit)
 for index in "${!names[@]}"; do
   target="$out/${names[$index]}.png"
   rm -f "$target"

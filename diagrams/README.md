@@ -1,4 +1,4 @@
-# AG ONE Safe — draw.io diagram set
+# AG ONE SAFE — draw.io diagram set
 
 Eleven draw.io pages: three that fit on a slide, then eight that go down to
 individual functions, columns, options and branches.
@@ -7,24 +7,31 @@ individual functions, columns, options and branches.
 — one file, eleven pages. Rendered copies live in [`exports/`](exports), and the
 design document that embeds them is [`../docs`](../docs).
 
-Everything on these pages is derived from *AG ONE Safe — Solution Design* and
-*Control Framework Specification*.
+The product these pages describe: a customer subscribes to **AG ONE SAFE** from
+the **AG ONE Marketplace** and picks a tier; the subscription creates their
+tenant; launching the product opens the separate SAFE app service; the customer's
+**Admin** connects their Entra tenant and consents, loads the predefined control
+library for their tier, and runs an assessment by control type (PowerShell, Graph
+API, MCP); failures come back with the reason; remediation is either **advisory**
+(the in-house AI writes the guidance, nothing changes) or **agentic** (the AI
+plans it, an **Approver** signs it, the platform applies it with a rollback point
+held); and the customer downloads a report.
 
 ## The pages
 
 | Page | Name | What it answers |
 |---|---|---|
-| 1 | **00 · Executive view** | The highest-level page: the loop as a six-stage cycle around a single hub — everything is recorded — plus what the customer gets and why it is safe to let the platform change a live tenant. One slide, no jargon. |
-| 2 | **01 · How it works (HLD)** | The high-level design: the eight-step loop, the platform's pieces and what each is for, what it talks to in the customer tenant, and the four properties that make it trustworthy. No method names anywhere. |
-| 3 | **02 · Flow — onboarding to fix and rollback** | One pass through the loop as a cross-functional flow: 24 numbered steps across five lanes (engineer, CISO, platform, customer tenant, audit chain), from registering the tenant to a verified fix and back out again. Shows exactly where the first write happens and where each branch goes. |
-| 4 | **03 · End-to-end (low level, with functions)** | The whole platform on one canvas: nine layer swimlanes from the browser down to the customer tenant, every type named, every method/option/column listed inside its box, and colour-coded connectors for the scan path (S1…S24), the remediation path (R1…R18), the audit path (A1…A6), the catalog path (C1…C8) and the health probe (H1). A connector key at the foot spells out every step id. |
-| 5 | **04 · Scan flow (low level)** | `AssessmentsController.Run` → `IScanQueue` → `ScanWorker` → `AssessmentService.RunAsync`, then the per-control body that runs 8-at-a-time and the per-assertion body inside it — including every branch that produces `Skipped`, `Error` or `Manual` instead of a pass, plus the scoring formula. |
-| 6 | **05 · Remediation + safety gates (low level)** | Plan → rehearse → sign → write → verify → roll back, as six phases with their real branch points (licence gate, approval gate, maintenance window, snapshot-hash check), and the ten-gate safety model beside it with the option that implements each gate. |
-| 7 | **06 · Executors + Simulation mode (low level)** | `IControlExecutor` and its request/result contract; `PowerShellExecutor.ExecuteAsync` step by step (scratch script, env-var secret, hard kill, backwards transcript scan, cleanup); the HTTP descriptor pipeline for Graph/ARM/HTTP; and how `AgTenantEmulator.psm1` serves and mutates `tenant-seed.json`. |
-| 8 | **07 · Type map + method signatures** | Domain / Application / Infrastructure / Web, the types in each, their method signatures, the DI composition root, and the inward dependency direction. |
-| 9 | **08 · Data model (tables + columns)** | Every table with its columns, the keys that carry a rule (the loader's upsert key, the unique signature key that makes “two distinct approvers” a constraint), and the two lifecycle rules: findings outlive assessments, snapshots are the rollback contract. |
-| 10 | **09 · Catalog authoring + workbook import** | The JSON pack an engineer writes, what `CatalogLoader` does with it, the reserved blast-radius parameters, the path/operator/message authoring rules, and the importer's decision tree — including what it deliberately refuses to infer. |
-| 11 | **10 · Identity, secrets + audit chain** | Onboarding and least-privilege consent, where a tenant credential is at every moment, the payload-injection defence, role capabilities, and the SHA-256 audit chain entry by entry. |
+| 1 | **00 · Executive view** | The highest-level page: the six-stage journey from marketplace subscription to a downloaded report, the three tiers, the two roles, the two remediation modes, and where the in-house AI is used. One slide, no jargon. |
+| 2 | **01 · How it works (HLD)** | The high-level design: the AG ONE Marketplace, the separate AG ONE SAFE deployment and what is inside it, the in-house AI service and its boundary, the single tier-aware database, and the customer tenant. |
+| 3 | **02 · Flow — marketplace to report** | One pass end to end as a cross-functional flow: 23 numbered steps across seven lanes (Admin, Approver, AG ONE Marketplace, AG ONE SAFE, in-house AI, customer tenant, audit and reports), including the advisory / agentic fork and the single write. |
+| 4 | **03 · End-to-end (low level, with functions)** | The whole platform on one canvas: nine layer swimlanes, every type named, every method/option/column listed inside its box, and colour-coded connectors for the assessment, remediation, audit, library and health paths, with a key at the foot. |
+| 5 | **04 · Assessment flow (low level)** | Controller → queue → worker → `AssessmentService.RunAsync`, the tier-scoped control load, the per-control body that runs 8-at-a-time and dispatches by control type, the per-assertion body, every branch that yields `Skipped` / `Error` / `Manual`, and the scoring formula. |
+| 6 | **05 · Remediation — advisory + agentic (low level)** | Both modes from one AI call: the entitlement gate, the advisory output and its guard-rails, the agentic plan and its validation, the approval with separation of duties, the snapshot, the write, the verification and the rollback — beside the twelve-gate chain. |
+| 7 | **06 · Control types + Simulation mode (low level)** | `IControlExecutor` and its contract; `PowerShellExecutor.ExecuteAsync` step by step; the Graph/ARM descriptor pipeline; `McpExecutor` with tool discovery and schema-checked arguments; and how the tenant emulator serves and mutates `tenant-seed.json`. |
+| 8 | **07 · Type map + method signatures** | Domain / Application / Infrastructure / Web with method signatures, including the AI client, the entitlement service, the advisory service and the report builder, plus the DI composition root. |
+| 9 | **08 · Data model (tables + columns)** | Every table with its columns: the global control library with categories, execution types, tiers and framework mappings; the tenant-segregated assessment, advisory, agentic and report data; and the keys that carry a rule. |
+| 10 | **09 · Control library** | The 117-control library: the pack an engineer authors, what the loader does with it, the reserved blast-radius parameters, the path/operator/message authoring rules, and the workbook importer's decision tree. |
+| 11 | **10 · Roles, consent + audit chain** | Onboarding and least-privilege consent, the two roles and exactly what each may do, where a credential is at every moment, the payload-injection defence including the AI path, and the SHA-256 audit chain entry by entry. |
 
 Pages 1–3 are the ones to present. Pages 4–11 are the ones to build from: every
 box on the first three pages has a corresponding box, method or column further
