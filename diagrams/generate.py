@@ -15,6 +15,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import drawio_lib as D  # noqa: E402
+import page_hld  # noqa: E402
 import page_master  # noqa: E402
 import page_assessment  # noqa: E402
 import page_remediation  # noqa: E402
@@ -25,6 +26,7 @@ import page_catalog  # noqa: E402
 import page_identity  # noqa: E402
 
 BUILDERS = [
+    page_hld,
     page_master,
     page_assessment,
     page_remediation,

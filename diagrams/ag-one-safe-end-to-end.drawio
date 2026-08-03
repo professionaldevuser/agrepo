@@ -1,6 +1,252 @@
 <?xml version='1.0' encoding='utf-8'?>
-<mxfile host="app.diagrams.net" modified="2026-01-01T00:00:00.000Z" agent="AG ONE Safe diagram generator" version="24.7.17" type="device" pages="8">
-  <diagram id="00---End-to-end-(low-level,-with-functions)" name="00 - End-to-end (low level, with functions)">
+<mxfile host="app.diagrams.net" modified="2026-01-01T00:00:00.000Z" agent="AG ONE Safe diagram generator" version="24.7.17" type="device" pages="9">
+  <diagram id="00---How-it-works-(HLD)" name="00 - How it works (HLD)">
+    <mxGraphModel dx="2000" dy="1200" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2600" pageHeight="1516" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="n1" value="AG ONE Safe &amp;mdash; how it works" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=26;fontStyle=1;fontColor=#22303c;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="40" y="18" width="1400" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="n2" value="Traditional GRC tooling stops at a report. AG ONE Safe closes the loop: it measures a customer tenant against the CIS benchmarks, turns the gaps into a prioritised roadmap, plans the fix, gets a human to sign it, applies it inside the tenant, and proves it worked &amp;mdash; with a rollback point taken before every change." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=13;fontColor=#55606b;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="40" y="58" width="2200" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="n3" value="The loop" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=15;fontColor=#55606b;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="40" y="126" width="400" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="step0" value="&lt;div style='font-size:13px'&gt;&lt;b&gt;1 &amp;nbsp;Onboard the tenant&lt;/b&gt;&lt;/div&gt;&lt;hr size='1' style='margin:3px 0 3px 0;border-color:#b6bec6'/&gt;&lt;div style='font-size:11px;line-height:132%'&gt;Admin consent, scoped to the&lt;br/&gt;controls that are switched on&lt;br/&gt;Credential goes to Key Vault&lt;/div&gt;" style="shape=step;perimeter=stepPerimeter;fixedSize=1;size=22;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=left;verticalAlign=top;fontSize=12;spacingLeft=28;spacingRight=14;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="40" y="156" width="300" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="step1" value="&lt;div style='font-size:13px'&gt;&lt;b&gt;2 &amp;nbsp;Baseline scan&lt;/b&gt;&lt;/div&gt;&lt;hr size='1' style='margin:3px 0 3px 0;border-color:#b6bec6'/&gt;&lt;div style='font-size:11px;line-height:132%'&gt;Every enabled CIS control is&lt;br/&gt;checked, read-only, in parallel&lt;br/&gt;Minutes, not days&lt;/div&gt;" style="shape=step;perimeter=stepPerimeter;fixedSize=1;size=22;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;verticalAlign=top;fontSize=12;spacingLeft=28;spacingRight=14;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="352" y="156" width="300" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="step2" value="&lt;div style='font-size:13px'&gt;&lt;b&gt;3 &amp;nbsp;Gap analysis + roadmap&lt;/b&gt;&lt;/div&gt;&lt;hr size='1' style='margin:3px 0 3px 0;border-color:#b6bec6'/&gt;&lt;div style='font-size:11px;line-height:132%'&gt;Severity-weighted posture score&lt;br/&gt;Each gap carries a plain-English&lt;br/&gt;reason and the required action&lt;/div&gt;" style="shape=step;perimeter=stepPerimeter;fixedSize=1;size=22;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;verticalAlign=top;fontSize=12;spacingLeft=28;spacingRight=14;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="664" y="156" width="300" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="step3" value="&lt;div style='font-size:13px'&gt;&lt;b&gt;4 &amp;nbsp;Plan + blast radius&lt;/b&gt;&lt;/div&gt;&lt;hr size='1' style='margin:3px 0 3px 0;border-color:#b6bec6'/&gt;&lt;div style='font-size:11px;line-height:132%'&gt;The agent writes the fix and&lt;br/&gt;shows what it will touch&lt;br/&gt;Rehearsed first, nothing written&lt;/div&gt;" style="shape=step;perimeter=stepPerimeter;fixedSize=1;size=22;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;align=left;verticalAlign=top;fontSize=12;spacingLeft=28;spacingRight=14;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="976" y="156" width="300" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="step4" value="&lt;div style='font-size:13px'&gt;&lt;b&gt;5 &amp;nbsp;Human approval&lt;/b&gt;&lt;/div&gt;&lt;hr size='1' style='margin:3px 0 3px 0;border-color:#b6bec6'/&gt;&lt;div style='font-size:11px;line-height:132%'&gt;One signature, or two distinct&lt;br/&gt;approvers for a critical or&lt;br/&gt;destructive change&lt;/div&gt;" style="shape=step;perimeter=stepPerimeter;fixedSize=1;size=22;whiteSpace=wrap;html=1;fillColor=#ffcccc;strokeColor=#b85450;align=left;verticalAlign=top;fontSize=12;spacingLeft=28;spacingRight=14;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="1288" y="156" width="300" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="step5" value="&lt;div style='font-size:13px'&gt;&lt;b&gt;6 &amp;nbsp;Fix applied in the tenant&lt;/b&gt;&lt;/div&gt;&lt;hr size='1' style='margin:3px 0 3px 0;border-color:#b6bec6'/&gt;&lt;div style='font-size:11px;line-height:132%'&gt;Current state snapshotted and&lt;br/&gt;hashed &lt;u&gt;before&lt;/u&gt; the change&lt;br/&gt;Inside the maintenance window&lt;/div&gt;" style="shape=step;perimeter=stepPerimeter;fixedSize=1;size=22;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;align=left;verticalAlign=top;fontSize=12;spacingLeft=28;spacingRight=14;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="1600" y="156" width="300" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="step6" value="&lt;div style='font-size:13px'&gt;&lt;b&gt;7 &amp;nbsp;Verification re-scan&lt;/b&gt;&lt;/div&gt;&lt;hr size='1' style='margin:3px 0 3px 0;border-color:#b6bec6'/&gt;&lt;div style='font-size:11px;line-height:132%'&gt;The tenant decides, not the&lt;br/&gt;agent: the control is re-checked&lt;br/&gt;and only then marked verified&lt;/div&gt;" style="shape=step;perimeter=stepPerimeter;fixedSize=1;size=22;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;verticalAlign=top;fontSize=12;spacingLeft=28;spacingRight=14;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="1912" y="156" width="300" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="step7" value="&lt;div style='font-size:13px'&gt;&lt;b&gt;8 &amp;nbsp;Rollback if needed&lt;/b&gt;&lt;/div&gt;&lt;hr size='1' style='margin:3px 0 3px 0;border-color:#b6bec6'/&gt;&lt;div style='font-size:11px;line-height:132%'&gt;The snapshot is replayed through&lt;br/&gt;the same connector, and refused&lt;br/&gt;if the state has drifted since&lt;/div&gt;" style="shape=step;perimeter=stepPerimeter;fixedSize=1;size=22;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;align=left;verticalAlign=top;fontSize=12;spacingLeft=28;spacingRight=14;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="2224" y="156" width="300" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="audit_bar" value="&lt;div style='font-size:14px'&gt;&lt;b&gt;Every step above writes to the same append-only, hash-chained audit log&lt;/b&gt;&lt;/div&gt;&lt;hr size='1' style='margin:3px 0 3px 0;border-color:#b6bec6'/&gt;&lt;div style='font-size:12px;line-height:132%'&gt;Who did it, what ran, what it returned, who approved it &amp;mdash; each entry sealed with the SHA-256 of the one before it, and mirrored into the customer's own immutable log. &lt;b&gt;The compliance evidence is a by-product of doing the work, not a separate exercise.&lt;/b&gt;&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=2;spacingBottom=2;fontSize=12;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry x="40" y="298" width="2484" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jumpStyle=arc;jumpSize=8;strokeColor=#7b4fa8;strokeWidth=1.2;fontSize=10;fontColor=#7b4fa8;labelBackgroundColor=#ffffff;endArrow=blockThin;endFill=1;exitPerimeter=1;entryPerimeter=1;dashed=1;dashPattern=6 4;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.06;entryY=0;entryDx=0;entryDy=0;endArrow=open;endFill=0;" edge="1" parent="1" source="step0" target="audit_bar">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jumpStyle=arc;jumpSize=8;strokeColor=#7b4fa8;strokeWidth=1.2;fontSize=10;fontColor=#7b4fa8;labelBackgroundColor=#ffffff;endArrow=blockThin;endFill=1;exitPerimeter=1;entryPerimeter=1;dashed=1;dashPattern=6 4;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.186;entryY=0;entryDx=0;entryDy=0;endArrow=open;endFill=0;" edge="1" parent="1" source="step1" target="audit_bar">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jumpStyle=arc;jumpSize=8;strokeColor=#7b4fa8;strokeWidth=1.2;fontSize=10;fontColor=#7b4fa8;labelBackgroundColor=#ffffff;endArrow=blockThin;endFill=1;exitPerimeter=1;entryPerimeter=1;dashed=1;dashPattern=6 4;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.312;entryY=0;entryDx=0;entryDy=0;endArrow=open;endFill=0;" edge="1" parent="1" source="step2" target="audit_bar">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jumpStyle=arc;jumpSize=8;strokeColor=#7b4fa8;strokeWidth=1.2;fontSize=10;fontColor=#7b4fa8;labelBackgroundColor=#ffffff;endArrow=blockThin;endFill=1;exitPerimeter=1;entryPerimeter=1;dashed=1;dashPattern=6 4;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.437;entryY=0;entryDx=0;entryDy=0;endArrow=open;endFill=0;" edge="1" parent="1" source="step3" target="audit_bar">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jumpStyle=arc;jumpSize=8;strokeColor=#7b4fa8;strokeWidth=1.2;fontSize=10;fontColor=#7b4fa8;labelBackgroundColor=#ffffff;endArrow=blockThin;endFill=1;exitPerimeter=1;entryPerimeter=1;dashed=1;dashPattern=6 4;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.563;entryY=0;entryDx=0;entryDy=0;endArrow=open;endFill=0;" edge="1" parent="1" source="step4" target="audit_bar">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jumpStyle=arc;jumpSize=8;strokeColor=#7b4fa8;strokeWidth=1.2;fontSize=10;fontColor=#7b4fa8;labelBackgroundColor=#ffffff;endArrow=blockThin;endFill=1;exitPerimeter=1;entryPerimeter=1;dashed=1;dashPattern=6 4;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.688;entryY=0;entryDx=0;entryDy=0;endArrow=open;endFill=0;" edge="1" parent="1" source="step5" target="audit_bar">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jumpStyle=arc;jumpSize=8;strokeColor=#7b4fa8;strokeWidth=1.2;fontSize=10;fontColor=#7b4fa8;labelBackgroundColor=#ffffff;endArrow=blockThin;endFill=1;exitPerimeter=1;entryPerimeter=1;dashed=1;dashPattern=6 4;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.814;entryY=0;entryDx=0;entryDy=0;endArrow=open;endFill=0;" edge="1" parent="1" source="step6" target="audit_bar">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jumpStyle=arc;jumpSize=8;strokeColor=#7b4fa8;strokeWidth=1.2;fontSize=10;fontColor=#7b4fa8;labelBackgroundColor=#ffffff;endArrow=blockThin;endFill=1;exitPerimeter=1;entryPerimeter=1;dashed=1;dashPattern=6 4;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.94;entryY=0;entryDx=0;entryDy=0;endArrow=open;endFill=0;" edge="1" parent="1" source="step7" target="audit_bar">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n12" value="The pieces" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=15;fontColor=#55606b;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="40" y="414" width="400" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="people" value="People" style="swimlane;html=1;startSize=28;whiteSpace=wrap;rounded=1;arcSize=4;fillColor=#ffffff;strokeColor=#6c8ebf;fontSize=13;fontStyle=1;swimlaneFillColor=none;verticalAlign=middle;align=center;dashed=1;dashPattern=8 4;" vertex="1" parent="1">
+          <mxGeometry x="40" y="448" width="360" height="300" as="geometry" />
+        </mxCell>
+        <mxCell id="a_ciso" value="CISO" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=12;labelPosition=center;align=center;strokeColor=#3a4149;" vertex="1" parent="people">
+          <mxGeometry x="56" y="56" width="34" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="a_eng" value="Engineer" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=12;labelPosition=center;align=center;strokeColor=#3a4149;" vertex="1" parent="people">
+          <mxGeometry x="163" y="56" width="34" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="a_aud" value="Auditor" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=12;labelPosition=center;align=center;strokeColor=#3a4149;" vertex="1" parent="people">
+          <mxGeometry x="270" y="56" width="34" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="people_note" value="&lt;div style='font-size:11px;line-height:136%'&gt;The &lt;b&gt;engineer&lt;/b&gt; onboards tenants, runs scans and plans fixes. The &lt;b&gt;CISO&lt;/b&gt; signs a fix and can order a rollback. The &lt;b&gt;auditor&lt;/b&gt; reads the evidence and can verify the log, and can do nothing else.&lt;br/&gt;One deployment serves every customer tenant, and the role is enforced on every screen.&lt;/div&gt;" style="shape=note;whiteSpace=wrap;html=1;size=16;darkOpacity=0.05;fillColor=#fff9b2;strokeColor=#d6b656;align=left;verticalAlign=top;fontSize=11;spacingLeft=6;spacingTop=2;shadow=0;" vertex="1" parent="people">
+          <mxGeometry x="20" y="156" width="320" height="128" as="geometry" />
+        </mxCell>
+        <mxCell id="platform" value="AG ONE Safe platform &amp;nbsp;&amp;mdash;&amp;nbsp; ASP.NET Core 8, one multi-tenant deployment" style="swimlane;html=1;startSize=28;whiteSpace=wrap;rounded=1;arcSize=4;fillColor=#ffffff;strokeColor=#82b366;fontSize=14;fontStyle=1;swimlaneFillColor=none;verticalAlign=middle;align=center;dashed=1;dashPattern=8 4;" vertex="1" parent="1">
+          <mxGeometry x="440" y="448" width="1400" height="620" as="geometry" />
+        </mxCell>
+        <mxCell id="p_web" value="&lt;div style='font-size:13px'&gt;&lt;b&gt;Web UI + API&lt;/b&gt;&lt;/div&gt;&lt;hr size='1' style='margin:3px 0 3px 0;border-color:#b6bec6'/&gt;&lt;div style='font-size:11px;line-height:132%'&gt;Where a scan is started, a gap is read,&lt;br/&gt;a fix is planned and an approval is signed.&lt;br/&gt;Role-gated, and it never writes to a&lt;br/&gt;customer tenant itself.&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=2;spacingBottom=2;fontSize=12;arcSize=6;" vertex="1" parent="platform">
+          <mxGeometry x="24" y="52" width="430" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="p_engine" value="&lt;div style='font-size:13px'&gt;&lt;b&gt;Scan engine&lt;/b&gt;&lt;/div&gt;&lt;hr size='1' style='margin:3px 0 3px 0;border-color:#b6bec6'/&gt;&lt;div style='font-size:11px;line-height:132%'&gt;Runs each control's own check, applies that&lt;br/&gt;control's own pass/fail rules, and records the&lt;br/&gt;verdict with a written reason.&lt;br/&gt;&lt;b&gt;It knows nothing about any specific control&lt;/b&gt; &amp;mdash;&lt;br/&gt;which is why the 600th control is an insert.&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=2;spacingBottom=2;fontSize=12;arcSize=6;" vertex="1" parent="platform">
+          <mxGeometry x="24" y="212" width="430" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="p_agent" value="&lt;div style='font-size:13px'&gt;&lt;b&gt;Remediation agent + safety gates&lt;/b&gt;&lt;/div&gt;&lt;hr size='1' style='margin:3px 0 3px 0;border-color:#b6bec6'/&gt;&lt;div style='font-size:11px;line-height:132%'&gt;Writes the fix, previews what it will touch,&lt;br/&gt;decides how many approvals it needs, takes a&lt;br/&gt;rollback point, applies the change, re-scans to&lt;br/&gt;prove it, and rolls back on request.&lt;br/&gt;Rules-based today; an AI planner can replace it&lt;br/&gt;behind the same gates.&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=2;spacingBottom=2;fontSize=12;arcSize=6;" vertex="1" parent="platform">
+          <mxGeometry x="24" y="402" width="430" height="175" as="geometry" />
+        </mxCell>
+        <mxCell id="p_catalog" value="&lt;div style='font-size:13px'&gt;&lt;b&gt;Control catalog &amp;mdash; data, not code&lt;/b&gt;&lt;/div&gt;&lt;hr size='1' style='margin:3px 0 3px 0;border-color:#b6bec6'/&gt;&lt;div style='font-size:11px;line-height:132%'&gt;One row per CIS control: the benchmark metadata,&lt;br/&gt;the auditor's verbatim wording, the check to run,&lt;br/&gt;and the rules that turn the answer into pass or fail.&lt;br/&gt;Ships with 59 curated controls; the customer's&lt;br/&gt;workbook imports the rest of the inventory.&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=2;spacingBottom=2;fontSize=12;arcSize=6;" vertex="1" parent="platform">
+          <mxGeometry x="484" y="52" width="430" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="p_exec" value="&lt;div style='font-size:13px'&gt;&lt;b&gt;Connectors to the tenant&lt;/b&gt;&lt;/div&gt;&lt;hr size='1' style='margin:3px 0 3px 0;border-color:#b6bec6'/&gt;&lt;div style='font-size:11px;line-height:132%'&gt;PowerShell (Exchange Online, Teams, SharePoint),&lt;br/&gt;Microsoft Graph, Azure Resource Manager,&lt;br/&gt;Azure Resource Graph, partner APIs, and&lt;br/&gt;&quot;manual&quot; for what cannot be automated yet.&lt;br/&gt;Supporting a new one is a single class.&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=2;spacingBottom=2;fontSize=12;arcSize=6;" vertex="1" parent="platform">
+          <mxGeometry x="484" y="242" width="430" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="p_workers" value="&lt;div style='font-size:13px'&gt;&lt;b&gt;Background workers&lt;/b&gt;&lt;/div&gt;&lt;hr size='1' style='margin:3px 0 3px 0;border-color:#b6bec6'/&gt;&lt;div style='font-size:11px;line-height:132%'&gt;Scans run off the request, so a 500-control&lt;br/&gt;baseline finishes in about a minute of wall time.&lt;br/&gt;Batched fixes wait for the tenant's&lt;br/&gt;maintenance window and run task by task.&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=2;spacingBottom=2;fontSize=12;arcSize=6;" vertex="1" parent="platform">
+          <mxGeometry x="484" y="432" width="430" height="145" as="geometry" />
+        </mxCell>
+        <mxCell id="p_report" value="&lt;div style='font-size:13px'&gt;&lt;b&gt;Posture, roadmap + evidence&lt;/b&gt;&lt;/div&gt;&lt;hr size='1' style='margin:3px 0 3px 0;border-color:#b6bec6'/&gt;&lt;div style='font-size:11px;line-height:132%'&gt;Severity-weighted score rather than a control&lt;br/&gt;count, gap analysis a CISO can read, CIS &amp;rarr; NIST&lt;br/&gt;CSF v2 coverage, and exportable evidence per&lt;br/&gt;control: the outcome, the reason, and the exact&lt;br/&gt;command that produced it.&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=2;spacingBottom=2;fontSize=12;arcSize=6;" vertex="1" parent="platform">
+          <mxGeometry x="944" y="52" width="430" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="p_sim" value="&lt;div style='font-size:13px'&gt;&lt;b&gt;Simulated tenant&lt;/b&gt;&lt;/div&gt;&lt;hr size='1' style='margin:3px 0 3px 0;border-color:#b6bec6'/&gt;&lt;div style='font-size:11px;line-height:132%'&gt;The same catalog checks and fixes can run&lt;br/&gt;against a per-tenant state file instead of a real&lt;br/&gt;customer, and that state really changes.&lt;br/&gt;So the whole loop &amp;mdash; fail, fix, verify, roll back &amp;mdash;&lt;br/&gt;is demonstrable in a sales meeting and testable&lt;br/&gt;in CI, with no customer tenant involved.&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=2;spacingBottom=2;fontSize=12;arcSize=6;" vertex="1" parent="platform">
+          <mxGeometry x="944" y="242" width="430" height="175" as="geometry" />
+        </mxCell>
+        <mxCell id="p_audit" value="&lt;div style='font-size:13px'&gt;&lt;b&gt;Audit chain&lt;/b&gt;&lt;/div&gt;&lt;hr size='1' style='margin:3px 0 3px 0;border-color:#b6bec6'/&gt;&lt;div style='font-size:11px;line-height:132%'&gt;Append-only, hash-chained, verifiable, and&lt;br/&gt;mirrored into the customer's own log.&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=2;spacingBottom=2;fontSize=12;arcSize=6;" vertex="1" parent="platform">
+          <mxGeometry x="944" y="442" width="430" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="sql" value="&lt;div style='font-size:13px'&gt;&lt;b&gt;Platform database&lt;/b&gt;&lt;/div&gt;&lt;hr size='1' style='margin:3px 0 3px 0;border-color:#b6bec6'/&gt;&lt;div style='font-size:11px;line-height:132%'&gt;Controls, scan results, gaps, tasks,&lt;br/&gt;approvals, rollback points, audit chain&lt;/div&gt;" style="shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=12;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;align=left;verticalAlign=top;fontSize=12;spacingLeft=8;spacingTop=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="440" y="1108" width="620" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="kv" value="&lt;div style='font-size:13px'&gt;&lt;b&gt;Azure Key Vault&lt;/b&gt;&lt;/div&gt;&lt;hr size='1' style='margin:3px 0 3px 0;border-color:#b6bec6'/&gt;&lt;div style='font-size:11px;line-height:132%'&gt;Tenant credentials. The database holds&lt;br/&gt;only a reference, never the secret.&lt;/div&gt;" style="shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=12;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;align=left;verticalAlign=top;fontSize=12;spacingLeft=8;spacingTop=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="1100" y="1108" width="480" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="stores_note" value="&lt;div style='font-size:11px;line-height:136%'&gt;Runs on SQL Server, or on a file database for a self-contained demo.&lt;/div&gt;" style="shape=note;whiteSpace=wrap;html=1;size=16;darkOpacity=0.05;fillColor=#fff9b2;strokeColor=#d6b656;align=left;verticalAlign=top;fontSize=11;spacingLeft=6;spacingTop=2;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="1620" y="1108" width="220" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="tenant" value="Customer tenant" style="swimlane;html=1;startSize=28;whiteSpace=wrap;rounded=1;arcSize=4;fillColor=#ffffff;strokeColor=#56517e;fontSize=14;fontStyle=1;swimlaneFillColor=none;verticalAlign=middle;align=center;dashed=1;dashPattern=8 4;" vertex="1" parent="1">
+          <mxGeometry x="1880" y="448" width="680" height="730" as="geometry" />
+        </mxCell>
+        <mxCell id="t_m365" value="&lt;div style='font-size:13px'&gt;&lt;b&gt;Microsoft 365&lt;/b&gt;&lt;/div&gt;&lt;hr size='1' style='margin:3px 0 3px 0;border-color:#b6bec6'/&gt;&lt;div style='font-size:11px;line-height:132%'&gt;Exchange Online, Teams, SharePoint, Entra ID,&lt;br/&gt;Defender &amp;mdash; the settings the CIS benchmark covers&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d0cee2;strokeColor=#56517e;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=2;spacingBottom=2;fontSize=12;arcSize=6;" vertex="1" parent="tenant">
+          <mxGeometry x="24" y="52" width="632" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="t_azure" value="&lt;div style='font-size:13px'&gt;&lt;b&gt;Azure subscriptions&lt;/b&gt;&lt;/div&gt;&lt;hr size='1' style='margin:3px 0 3px 0;border-color:#b6bec6'/&gt;&lt;div style='font-size:11px;line-height:132%'&gt;Reached through Azure Lighthouse with a&lt;br/&gt;purpose-built role that covers only the resource&lt;br/&gt;types the catalog actually touches&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d0cee2;strokeColor=#56517e;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=2;spacingBottom=2;fontSize=12;arcSize=6;" vertex="1" parent="tenant">
+          <mxGeometry x="24" y="172" width="632" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="t_consent" value="&lt;div style='font-size:13px'&gt;&lt;b&gt;Entra ID consent&lt;/b&gt;&lt;/div&gt;&lt;hr size='1' style='margin:3px 0 3px 0;border-color:#b6bec6'/&gt;&lt;div style='font-size:11px;line-height:132%'&gt;One app registration, consented per customer.&lt;br/&gt;The permission ask is built from the controls that&lt;br/&gt;are switched on, so turning a section off shrinks it.&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d0cee2;strokeColor=#56517e;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=2;spacingBottom=2;fontSize=12;arcSize=6;" vertex="1" parent="tenant">
+          <mxGeometry x="24" y="307" width="632" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="t_purview" value="&lt;div style='font-size:13px'&gt;&lt;b&gt;Purview audit log&lt;/b&gt;&lt;/div&gt;&lt;hr size='1' style='margin:3px 0 3px 0;border-color:#b6bec6'/&gt;&lt;div style='font-size:11px;line-height:132%'&gt;Receives a mirror of every audit entry, so the&lt;br/&gt;evidence outlives the platform and can be checked&lt;br/&gt;by someone who does not trust the platform&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d0cee2;strokeColor=#56517e;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=2;spacingBottom=2;fontSize=12;arcSize=6;" vertex="1" parent="tenant">
+          <mxGeometry x="24" y="442" width="632" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="t_licence" value="&lt;div style='font-size:13px'&gt;&lt;b&gt;Licences&lt;/b&gt;&lt;/div&gt;&lt;hr size='1' style='margin:3px 0 3px 0;border-color:#b6bec6'/&gt;&lt;div style='font-size:11px;line-height:132%'&gt;A control that needs an SKU the tenant does not own&lt;br/&gt;can never execute. It becomes a quote through Pax8&lt;br/&gt;and stays visible as a commercial action, not a&lt;br/&gt;failed technical task.&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d0cee2;strokeColor=#56517e;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=2;spacingBottom=2;fontSize=12;arcSize=6;" vertex="1" parent="tenant">
+          <mxGeometry x="24" y="577" width="632" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jumpStyle=arc;jumpSize=8;strokeColor=#3b6ea5;strokeWidth=2.2;fontSize=12;fontColor=#3b6ea5;labelBackgroundColor=#ffffff;endArrow=blockThin;endFill=1;exitPerimeter=1;entryPerimeter=1;exitX=1;exitY=0.35;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="people" target="p_web">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e14" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jumpStyle=arc;jumpSize=8;strokeColor=#1f6fbf;strokeWidth=2.2;fontSize=11;fontColor=#1f6fbf;labelBackgroundColor=#ffffff;endArrow=blockThin;endFill=1;exitPerimeter=1;entryPerimeter=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p_web" target="p_engine">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e15" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jumpStyle=arc;jumpSize=8;strokeColor=#b85450;strokeWidth=2.2;fontSize=11;fontColor=#b85450;labelBackgroundColor=#ffffff;endArrow=blockThin;endFill=1;exitPerimeter=1;entryPerimeter=1;exitX=0;exitY=0.7;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="p_web" target="p_agent">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="452" y="608" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e16" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jumpStyle=arc;jumpSize=8;strokeColor=#1f6fbf;strokeWidth=2.2;fontSize=11;fontColor=#1f6fbf;labelBackgroundColor=#ffffff;endArrow=blockThin;endFill=1;exitPerimeter=1;entryPerimeter=1;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0;entryY=0.7;entryDx=0;entryDy=0;" edge="1" parent="1" source="p_engine" target="p_catalog">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="909" y="708" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e17" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jumpStyle=arc;jumpSize=8;strokeColor=#1f6fbf;strokeWidth=2.2;fontSize=11;fontColor=#1f6fbf;labelBackgroundColor=#ffffff;endArrow=blockThin;endFill=1;exitPerimeter=1;entryPerimeter=1;exitX=1;exitY=0.75;exitDx=0;exitDy=0;entryX=0;entryY=0.35;entryDx=0;entryDy=0;" edge="1" parent="1" source="p_engine" target="p_exec">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e18" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jumpStyle=arc;jumpSize=8;strokeColor=#b85450;strokeWidth=2.2;fontSize=11;fontColor=#b85450;labelBackgroundColor=#ffffff;endArrow=blockThin;endFill=1;exitPerimeter=1;entryPerimeter=1;exitX=1;exitY=0.2;exitDx=0;exitDy=0;entryX=0.3;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="p_agent" target="p_exec">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="909" y="888" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e19" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jumpStyle=arc;jumpSize=8;strokeColor=#d79b00;strokeWidth=2.2;fontSize=11;fontColor=#d79b00;labelBackgroundColor=#ffffff;endArrow=blockThin;endFill=1;exitPerimeter=1;entryPerimeter=1;dashed=1;dashPattern=6 4;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.75;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="p_workers" target="p_engine">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="909" y="953" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e20" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jumpStyle=arc;jumpSize=8;strokeColor=#2d7d33;strokeWidth=2.2;fontSize=11;fontColor=#2d7d33;labelBackgroundColor=#ffffff;endArrow=blockThin;endFill=1;exitPerimeter=1;entryPerimeter=1;dashed=1;dashPattern=6 4;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="p_exec" target="p_sim">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e21" value="read-only checks, then &amp;mdash; once signed &amp;mdash; the change" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jumpStyle=arc;jumpSize=8;strokeColor=#2d7d33;strokeWidth=2.6;fontSize=12;fontColor=#2d7d33;labelBackgroundColor=#ffffff;endArrow=blockThin;endFill=1;exitPerimeter=1;entryPerimeter=1;exitX=1;exitY=0.05;exitDx=0;exitDy=0;entryX=0;entryY=0.22;entryDx=0;entryDy=0;" edge="1" parent="1" source="p_exec" target="tenant">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="929" y="675" />
+              <mxPoint x="1892" y="675" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e22" value="mirror of the evidence" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jumpStyle=arc;jumpSize=8;strokeColor=#7b4fa8;strokeWidth=2.2;fontSize=12;fontColor=#7b4fa8;labelBackgroundColor=#ffffff;endArrow=blockThin;endFill=1;exitPerimeter=1;entryPerimeter=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="p_audit" target="t_purview">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e23" value="licence gap &amp;rarr; a quote, not a failure" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jumpStyle=arc;jumpSize=8;strokeColor=#a67c00;strokeWidth=2.2;fontSize=12;fontColor=#a67c00;labelBackgroundColor=#ffffff;endArrow=blockThin;endFill=1;exitPerimeter=1;entryPerimeter=1;exitX=0.9;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="p_agent" target="t_licence">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1420" y="1048" />
+              <mxPoint x="1892" y="1048" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e24" value="onboarding and the consent script" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jumpStyle=arc;jumpSize=8;strokeColor=#3b6ea5;strokeWidth=2.0;fontSize=12;fontColor=#3b6ea5;labelBackgroundColor=#ffffff;endArrow=blockThin;endFill=1;exitPerimeter=1;entryPerimeter=1;dashed=1;dashPattern=6 4;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="p_web" target="t_consent">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="700" y="488" />
+              <mxPoint x="1892" y="488" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e25" value="scan results, gaps, approvals, rollback points" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jumpStyle=arc;jumpSize=8;strokeColor=#606060;strokeWidth=2.0;fontSize=12;fontColor=#606060;labelBackgroundColor=#ffffff;endArrow=blockThin;endFill=1;exitPerimeter=1;entryPerimeter=1;dashed=1;dashPattern=6 4;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="p_engine" target="sql">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="420" y="740" />
+              <mxPoint x="420" y="1163" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e26" value="credential fetched per run, never stored here" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jumpStyle=arc;jumpSize=8;strokeColor=#606060;strokeWidth=2.0;fontSize=12;fontColor=#606060;labelBackgroundColor=#ffffff;endArrow=blockThin;endFill=1;exitPerimeter=1;entryPerimeter=1;dashed=1;dashPattern=6 4;exitX=1;exitY=0.9;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p_exec" target="kv">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="929" y="834" />
+              <mxPoint x="929" y="1078" />
+              <mxPoint x="1340" y="1078" />
+            </Array>
+            <mxPoint x="180" y="118" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n27" value="Why it can be trusted with a customer tenant" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=15;fontColor=#55606b;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1234" width="900" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="n28" value="&lt;div style='font-size:14px'&gt;&lt;b&gt;Controls are data, not code&lt;/b&gt;&lt;/div&gt;&lt;hr size='1' style='margin:3px 0 3px 0;border-color:#b6bec6'/&gt;&lt;div style='font-size:12px;line-height:132%'&gt;A control is a row: its benchmark metadata, the auditor's wording, the check to run and the rules that decide pass or fail.&lt;br/&gt;So a new benchmark, a new section or a customer's own control is a data change &amp;mdash; not a release. The engine, the gates and the screens do not change.&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=2;spacingBottom=2;fontSize=12;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1268" width="620" height="114" as="geometry" />
+        </mxCell>
+        <mxCell id="n29" value="&lt;div style='font-size:14px'&gt;&lt;b&gt;Nothing reaches a tenant without a gate&lt;/b&gt;&lt;/div&gt;&lt;hr size='1' style='margin:3px 0 3px 0;border-color:#b6bec6'/&gt;&lt;div style='font-size:12px;line-height:132%'&gt;The first fix on any tenant always stops for a human. Medium and above needs a signature; critical or destructive needs two &lt;u&gt;different&lt;/u&gt; people; a wide-reaching change adds another.&lt;br/&gt;A missing licence blocks a fix even when it is approved, and every change is rehearsed before it runs.&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffcccc;strokeColor=#b85450;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=2;spacingBottom=2;fontSize=12;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry x="680" y="1268" width="620" height="114" as="geometry" />
+        </mxCell>
+        <mxCell id="n30" value="&lt;div style='font-size:14px'&gt;&lt;b&gt;Every change is reversible on purpose&lt;/b&gt;&lt;/div&gt;&lt;hr size='1' style='margin:3px 0 3px 0;border-color:#b6bec6'/&gt;&lt;div style='font-size:12px;line-height:132%'&gt;The exact settings a fix will change are re-read and hashed immediately before the change, then stored as the rollback point.&lt;br/&gt;A rollback replays them through the same connector, and refuses to run if something else has moved the setting since &amp;mdash; and where a change genuinely cannot be undone, the approver is told up front.&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=2;spacingBottom=2;fontSize=12;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry x="1320" y="1268" width="620" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="n31" value="&lt;div style='font-size:14px'&gt;&lt;b&gt;The evidence is the work&lt;/b&gt;&lt;/div&gt;&lt;hr size='1' style='margin:3px 0 3px 0;border-color:#b6bec6'/&gt;&lt;div style='font-size:12px;line-height:132%'&gt;Scan results are written once and never edited. A gap keeps its history across re-scans, so the same finding reopens on a regression instead of becoming a duplicate.&lt;br/&gt;Every step is sealed into a hash chain that can be verified and is mirrored into the customer's own immutable log.&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=2;spacingBottom=2;fontSize=12;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry x="1960" y="1268" width="620" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="n32" value="Standards: CIS Benchmarks for Microsoft 365 and Azure, mapped to NIST CSF v2. &amp;nbsp;&amp;bull;&amp;nbsp; For the detail behind any box on this page, carry on to the next pages: the end-to-end low-level view, the scan and remediation flows, the connectors, the type map, the data model, catalog authoring, and identity and audit." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=12;fontColor=#55606b;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1432" width="2400" height="44" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="01---End-to-end-(low-level,-with-functions)" name="01 - End-to-end (low level, with functions)">
     <mxGraphModel dx="2000" dy="1200" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="3800" pageHeight="3480" background="#ffffff" math="0" shadow="0">
       <root>
         <mxCell id="0" />
@@ -714,7 +960,7 @@
       </root>
     </mxGraphModel>
   </diagram>
-  <diagram id="01---Scan-flow-(low-level)" name="01 - Scan flow (low level)">
+  <diagram id="02---Scan-flow-(low-level)" name="02 - Scan flow (low level)">
     <mxGraphModel dx="2000" dy="1200" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="3080" pageHeight="2560" background="#ffffff" math="0" shadow="0">
       <root>
         <mxCell id="0" />
@@ -995,7 +1241,7 @@
       </root>
     </mxGraphModel>
   </diagram>
-  <diagram id="02---Remediation-+-safety-gates-(low-level)" name="02 - Remediation + safety gates (low level)">
+  <diagram id="03---Remediation-+-safety-gates-(low-level)" name="03 - Remediation + safety gates (low level)">
     <mxGraphModel dx="2000" dy="1200" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="3160" pageHeight="2320" background="#ffffff" math="0" shadow="0">
       <root>
         <mxCell id="0" />
@@ -1300,7 +1546,7 @@
       </root>
     </mxGraphModel>
   </diagram>
-  <diagram id="03---Executors-+-Simulation-mode-(low-level)" name="03 - Executors + Simulation mode (low level)">
+  <diagram id="04---Executors-+-Simulation-mode-(low-level)" name="04 - Executors + Simulation mode (low level)">
     <mxGraphModel dx="2000" dy="1200" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="3120" pageHeight="2000" background="#ffffff" math="0" shadow="0">
       <root>
         <mxCell id="0" />
@@ -1464,7 +1710,7 @@
       </root>
     </mxGraphModel>
   </diagram>
-  <diagram id="04---Type-map-+-method-signatures" name="04 - Type map + method signatures">
+  <diagram id="05---Type-map-+-method-signatures" name="05 - Type map + method signatures">
     <mxGraphModel dx="2000" dy="1200" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="3400" pageHeight="2260" background="#ffffff" math="0" shadow="0">
       <root>
         <mxCell id="0" />
@@ -1618,7 +1864,7 @@
       </root>
     </mxGraphModel>
   </diagram>
-  <diagram id="05---Data-model-(tables-+-columns)" name="05 - Data model (tables + columns)">
+  <diagram id="06---Data-model-(tables-+-columns)" name="06 - Data model (tables + columns)">
     <mxGraphModel dx="2000" dy="1200" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="3400" pageHeight="2160" background="#ffffff" math="0" shadow="0">
       <root>
         <mxCell id="0" />
@@ -1751,7 +1997,7 @@
       </root>
     </mxGraphModel>
   </diagram>
-  <diagram id="06---Catalog-authoring-+-workbook-import" name="06 - Catalog authoring + workbook import">
+  <diagram id="07---Catalog-authoring-+-workbook-import" name="07 - Catalog authoring + workbook import">
     <mxGraphModel dx="2000" dy="1200" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="3200" pageHeight="2100" background="#ffffff" math="0" shadow="0">
       <root>
         <mxCell id="0" />
@@ -1864,7 +2110,7 @@
       </root>
     </mxGraphModel>
   </diagram>
-  <diagram id="07---Identity,-secrets-+-audit-chain" name="07 - Identity, secrets + audit chain">
+  <diagram id="08---Identity,-secrets-+-audit-chain" name="08 - Identity, secrets + audit chain">
     <mxGraphModel dx="2000" dy="1200" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="3080" pageHeight="1900" background="#ffffff" math="0" shadow="0">
       <root>
         <mxCell id="0" />

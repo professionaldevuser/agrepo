@@ -6,7 +6,7 @@ import drawio_lib as D
 
 
 def build() -> D.Page:
-    page = D.Page("02 - Remediation + safety gates (low level)", width=3160, height=2320)
+    page = D.Page("03 - Remediation + safety gates (low level)", width=3160, height=2320)
 
     page.text("Remediation flow &mdash; plan, rehearse, sign, write, verify, roll back",
               40, 18, 1700, 32, D.title(23))

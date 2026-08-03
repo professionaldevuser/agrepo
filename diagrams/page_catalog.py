@@ -6,7 +6,7 @@ import drawio_lib as D
 
 
 def build() -> D.Page:
-    page = D.Page("06 - Catalog authoring + workbook import", width=3200, height=2100)
+    page = D.Page("07 - Catalog authoring + workbook import", width=3200, height=2100)
 
     page.text("Adding a control is a data change &mdash; the authoring and import pipeline",
               40, 18, 1800, 32, D.title(23))

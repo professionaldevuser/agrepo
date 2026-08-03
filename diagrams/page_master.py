@@ -63,7 +63,7 @@ LANE_GAP = 34
 
 
 def build() -> D.Page:
-    page = D.Page("00 - End-to-end (low level, with functions)", width=3800, height=3480)
+    page = D.Page("01 - End-to-end (low level, with functions)", width=3800, height=3480)
 
     page.text(
         "AG ONE Safe &mdash; end-to-end low-level architecture",

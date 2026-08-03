@@ -6,7 +6,7 @@ import drawio_lib as D
 
 
 def build() -> D.Page:
-    page = D.Page("03 - Executors + Simulation mode (low level)", width=3120, height=2000)
+    page = D.Page("04 - Executors + Simulation mode (low level)", width=3120, height=2000)
 
     page.text("Executors &mdash; the only code that touches a customer tenant",
               40, 18, 1700, 32, D.title(23))
