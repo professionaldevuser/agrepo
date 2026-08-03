@@ -16,6 +16,6 @@ pandoc "$src" \
   --from markdown+pipe_tables+implicit_figures+yaml_metadata_block \
   --to docx \
   --resource-path="$here" \
-  --toc --toc-depth=2 \
+  --reference-doc="$here/reference.docx" \
   -o "$out_docx"
 echo "wrote $out_docx"
