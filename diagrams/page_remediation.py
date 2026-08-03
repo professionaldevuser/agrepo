@@ -123,7 +123,10 @@ def build() -> D.Page:
     page.edge("ap_req", "ap_decide", "", flow)
     page.edge("ap_decide", "ap_distinct", "", flow)
     page.edge("ap_distinct", "ap_reject", "yes", bad)
-    page.edge("ap_distinct", "ap_sig", "no", ok)
+    page.edge("ap_distinct", "ap_sig", "no",
+              D.edge("#2d7d33", extra="exitX=1;exitY=0.5;exitDx=0;exitDy=0;"
+                                      "entryX=1;entryY=0.5;entryDx=0;entryDy=0;"),
+              waypoints=[(665, 1537)])
     page.edge("ap_sig", "ap_state", "", flow)
 
     # -------------------------------------------------------------- execute
@@ -173,15 +176,29 @@ def build() -> D.Page:
         "longer matches the stored state.",
     ], line_size=10), 30, 896, 640, 92, D.note(10), parent=p4)
 
-    page.edge("ap_state", "ex_lic", "task.Status = Approved", flow)
+    def port(ex, ey, nx, ny):
+        return (f"exitX={ex};exitY={ey};exitDx=0;exitDy=0;"
+                f"entryX={nx};entryY={ny};entryDx=0;entryDy=0;")
+
+    # free channels inside a phase group: children are inset 30 px, so the
+    # strip between the child edge and the group edge carries the main chain
+    # past any side box
+    right_b, left_b = 1405, 735
+
+    page.edge("ap_state", "ex_lic", "task.Status = Approved",
+              D.edge(D.C_REMED, extra=port(1, 0.5, 0, 0.5)),
+              waypoints=[(700, 1803), (700, 225)])
     page.edge("ex_lic", "ex_lic_no", "no", bad)
-    page.edge("ex_lic", "ex_appr", "yes", ok)
+    page.edge("ex_lic", "ex_appr", "yes", D.edge("#2d7d33", extra=port(1, 0.5, 1, 0.5)),
+              waypoints=[(right_b, 225)])
     page.edge("ex_appr", "ex_win", "yes", ok)
     page.edge("ex_win", "ex_queue", "no", D.edge(D.C_CATALOG))
-    page.edge("ex_win", "ex_snap", "yes / no window required", ok)
+    page.edge("ex_win", "ex_snap", "yes / no window required",
+              D.edge("#2d7d33", extra=port(1, 0.5, 1, 0.5)), waypoints=[(right_b, 499)])
     page.edge("ex_snap", "ex_write", "", flow)
     page.edge("ex_write", "ex_rec", "success", ok)
-    page.edge("ex_write", "ex_fail", "failure", bad)
+    page.edge("ex_write", "ex_fail", "failure",
+              D.edge("#b85450", extra=port(0, 0.5, 0, 0.5)), waypoints=[(left_b, 796)])
 
     # --------------------------------------------------------------- verify
     p5 = phase("p_verify", "5 &nbsp;VERIFY &mdash; the tenant, not the agent, decides",
@@ -202,7 +219,9 @@ def build() -> D.Page:
         "task is visible as Failed",
     ], line_size=9), 360, 226, 310, 62, D.box(D.FAILC), parent=p5)
 
-    page.edge("ex_rec", "v_scan", "", flow)
+    page.edge("ex_rec", "v_scan", "",
+              D.edge(D.C_REMED, extra=port(1, 0.5, 1, 0.5)),
+              waypoints=[(right_b, 896), (right_b, 1281)])
     page.edge("v_scan", "v_pass", "", flow)
     page.edge("v_pass", "v_ok", "Pass", ok)
     page.edge("v_pass", "v_bad", "Fail", bad)
@@ -237,16 +256,21 @@ def build() -> D.Page:
     page.edge("v_bad", "rb_start", "", flow_d)
     page.edge("rb_start", "rb_has", "", flow)
     page.edge("rb_has", "rb_none", "no", bad)
-    page.edge("rb_has", "rb_hash", "yes", ok)
+    page.edge("rb_has", "rb_hash", "yes",
+              D.edge("#2d7d33", extra=port(1, 0.5, 1, 0.5)), waypoints=[(right_b, 1693)])
     page.edge("rb_hash", "rb_drift", "no", bad)
-    page.edge("rb_hash", "rb_run", "yes", ok)
+    page.edge("rb_hash", "rb_run", "yes",
+              D.edge("#2d7d33", extra=port(1, 0.5, 1, 0.5)), waypoints=[(right_b, 1877)])
     page.edge("rb_run", "v_scan", "re-verify through the same targeted re-scan",
               D.edge(D.C_REMED, dashed=True,
                      extra="exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;"),
               waypoints=[(1500, 1900), (1500, 1290)])
 
     # ----------------------------------------------------------- gate ladder
-    page.node("ladder", D.card(
+    col = D.Stack(150, gap=26)
+
+
+    page.flow_node("ladder", D.card(
         "The safety model &mdash; gate, rule, and where it lives",
         [
             "<b>1 &nbsp;First remediation</b> &nbsp;The first fix on any tenant always stops at the human gate,",
@@ -266,25 +290,25 @@ def build() -> D.Page:
             "<b>9 &nbsp;Maintenance window</b> &nbsp;Batch waves execute only inside the tenant's window.",
             "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <i>MaintenanceWindowWorker</i>",
             "<b>10 Per-task isolation</b> &nbsp;One failure in a wave does not abort the rest.",
-        ], line_size=11), 1460, 150, 800, 470, D.box(D.GATE, fontsize=11))
+        ], line_size=11), 1780, col, 1330, D.box(D.GATE, fontsize=12))
 
-    page.node("tier", D.card("Impact tier is derived, not declared", [
+    page.flow_node("tier", D.card("Impact tier is derived, not declared", [
         "It combines the control's severity with whether the workbook's <b>User impact</b> column says "
         "anything other than \"No Impact\", and is forced to <b>Critical</b> for a destructive action.",
         "<hr size='1'/>tier &rarr; how many signatures &bull; whether a dry run is mandatory &bull; whether the "
         "change needs a maintenance window &bull; where the fix sits in the roadmap",
-    ], line_size=11), 1460, 650, 800, 150, D.box(D.APP, fontsize=11))
+    ], line_size=11), 1780, col, 1330, D.box(D.APP, fontsize=11))
 
-    page.node("sig_matrix", D.card("Signature count &mdash; worked examples", [
+    page.flow_node("sig_matrix", D.card("Signature count &mdash; worked examples", [
         "<b>Low</b>, no user impact, 3 objects, tenant has remediated before &rarr; <b>0 signatures</b> (auto)",
         "<b>Medium</b>, no user impact, 12 objects &rarr; <b>1 signature</b> (gate 2)",
         "<b>High</b>, user impact \"Users must re-authenticate\", 40 objects &rarr; <b>1 signature</b>",
         "<b>Critical</b> or destructive, any size &rarr; <b>2 distinct approvers</b> (gate 3)",
         "<b>High</b>, 900 impacted mailboxes &rarr; <b>2 approvers</b> &mdash; gate 4 added the second one",
         "Any severity, <u>first</u> remediation on the tenant &rarr; <b>human gate</b> regardless (gate 1)",
-    ], line_size=11), 1460, 830, 800, 160, D.box(D.NEUTRAL, fontsize=11))
+    ], line_size=11), 1780, col, 1330, D.box(D.NEUTRAL, fontsize=11))
 
-    page.node("batch", D.card("RemediationBatch &mdash; waves inside a maintenance window", [
+    page.flow_node("batch", D.card("RemediationBatch &mdash; waves inside a maintenance window", [
         "RemediationController.QueueBatch(tenantId, taskIds, windowId)",
         "MaintenanceWindowWorker.ExecuteAsync &mdash; PeriodicTimer(1 min)",
         "&nbsp;&nbsp; DueBatchesAsync(now) &rarr; batches whose window is open",
@@ -293,37 +317,37 @@ def build() -> D.Page:
         "&nbsp;&nbsp; failed task cannot take the wave with it",
         "&nbsp;&nbsp; EstimatedSeconds feeds window planning, so a wave that will",
         "&nbsp;&nbsp; not fit is not started",
-    ], mono_lines=True, line_size=10), 1460, 1020, 800, 160, D.box(D.WORKER, fontsize=11))
+    ], mono_lines=True, line_size=10), 1780, col, 1330, D.box(D.WORKER, fontsize=11))
 
-    page.node("audit_trail", D.card("What the audit chain records for one fix", [
+    page.flow_node("audit_trail", D.card("What the audit chain records for one fix", [
         "PlanCreated &rarr; DryRunCompleted &rarr; ApprovalRequested &rarr; ApprovalSigned (per signer)",
         "&rarr; SnapshotCaptured (with the hash) &rarr; RemediationExecuted &rarr; VerificationCompleted",
         "&rarr; RollbackExecuted (when it happens)",
         "<hr size='1'/>Each entry carries the actor, the correlation id, the rendered payload and the "
         "SHA-256 of the previous entry. <b>AuditLogService.VerifyChainAsync()</b> reports the first "
         "broken link; production mirrors the same records into Purview.",
-    ], line_size=11), 1460, 1210, 800, 180, D.box(D.EVAL, fontsize=11))
+    ], line_size=11), 1780, col, 1330, D.box(D.EVAL, fontsize=11))
 
-    page.node("mvp", D.card("Deliberate MVP boundary &mdash; the agent is deterministic", [
+    page.flow_node("mvp", D.card("Deliberate MVP boundary &mdash; the agent is deterministic", [
         "<b>PolicyDrivenRemediationAgent</b> is rules-based and auditable. An LLM reasoner can replace it "
         "behind <b>IRemediationAgent</b> without changing the pipeline or the safety gates &mdash; which is "
         "the right order to do it in, because the gates are what make a non-deterministic planner "
         "acceptable.",
-    ], line_size=11), 1460, 1420, 800, 130, D.note(11))
+    ], line_size=11), 1780, col, 1330, D.note(11))
 
-    page.node("noreverse", D.card("Rollback payload contract", [
+    page.flow_node("noreverse", D.card("Rollback payload contract", [
         "Rollback payloads reference the <u>snapshot's</u> captured values by name:",
         "<span style='font-family:Courier New'>Set-CsTeamsClientConfiguration -Identity Global -AllowDropBox {{AllowDropBox}} -AllowBox {{AllowBox}}</span>",
         "The snapshot is the audit action's own output, so its top-level properties are exactly the "
         "names available as tokens. That is why audit payloads for reversible controls should return a "
         "<b>flat object of the settings the fix changes</b>.",
-    ], line_size=11), 1460, 1580, 800, 160, D.box(D.EXEC, fontsize=11))
+    ], line_size=11), 1780, col, 1330, D.box(D.EXEC, fontsize=11))
 
-    page.node("accept", D.card("A control is not done until this has been observed", [
+    page.flow_node("accept", D.card("A control is not done until this has been observed", [
         "1 plan it &nbsp; 2 dry-run it &nbsp; 3 execute it &nbsp; 4 confirm the verification re-scan flips it to "
         "<b>Verified</b> &nbsp; 5 roll it back &nbsp; 6 confirm it returns to <b>Open</b>.",
         "In Simulation mode this whole sequence runs with no tenant at all, which is what makes it a "
         "CI test rather than a demo script.",
-    ], line_size=11), 1460, 1770, 800, 130, D.box(D.WARN, fontsize=11))
+    ], line_size=11), 1780, col, 1330, D.box(D.WARN, fontsize=11))
 
     return page

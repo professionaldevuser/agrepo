@@ -125,10 +125,16 @@ def note(fontsize=10) -> str:
 
 
 def decision(fontsize=10, fill_stroke=GATE) -> str:
+    """Branch node.
+
+    A wide rhombus wastes most of its area, so a fixed-size hexagon is used
+    instead: it still reads as a fork, and the question fits inside the shape.
+    """
     fill, stroke = fill_stroke
     return (
-        "rhombus;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;"
-        f"fillColor={fill};strokeColor={stroke};fontSize={fontsize};"
+        "shape=hexagon;perimeter=hexagonPerimeter2;fixedSize=1;size=22;"
+        "whiteSpace=wrap;html=1;align=center;verticalAlign=middle;"
+        f"fillColor={fill};strokeColor={stroke};fontSize={fontsize};fontStyle=1;"
     )
 
 
@@ -311,9 +317,27 @@ class Page:
         self._cells.append(cell)
         return ident
 
+    def flow_node(self, ident: str | None, label: str, x: int, stack: "Stack",
+                  w: int, style: str, parent: str = "1") -> str:
+        """Place a self-sizing card at the stack's cursor and advance it."""
+        h = fit(label, style, w)
+        return self.node(ident, label, x, stack.take(h), w, h, style, parent)
+
     def lane(self, ident: str, label: str, x: int, y: int, w: int, h: int,
              style: str, parent: str = "1") -> str:
         return self.node(ident, label, x, y, w, h, style, parent)
+
+    def resize(self, ident: str, w: int | None = None, h: int | None = None) -> None:
+        """Adjust a cell after its children have been placed (used for groups)."""
+        for cell in self._cells:
+            if cell.get("id") == ident:
+                geo = cell.find("mxGeometry")
+                if w is not None:
+                    geo.set("width", str(w))
+                if h is not None:
+                    geo.set("height", str(h))
+                return
+        raise KeyError(ident)
 
     def edge(self, source: str, target: str, label: str = "", style: str | None = None,
              ident: str | None = None, parent: str = "1",

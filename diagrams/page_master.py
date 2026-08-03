@@ -995,11 +995,19 @@ def _edges(page: D.Page, gap_y, top) -> list[tuple[str, str]]:
     uie = lambda extra="": D.edge(D.C_UI, dashed=True, extra=extra)
     fan = lambda extra="": D.edge("#9aa4ae", dashed=True, width=1.1, extra=extra)
     # ---------------------------------------------------------------- actors
-    E("a_eng", "c_assess", L("S1", "POST /Assessments/Run(tenantId, TargetLevel)"), scan())
-    E("a_eng", "c_remed", L("R1", "POST /Remediation/Plan &bull; DryRun &bull; RequestApproval &bull; Execute &bull; Rollback"), remed())
-    E("a_ciso", "c_appr", L("R9", "POST /Approvals/Decide(requestId, Approved, comment)"), remed())
-    E("a_aud", "c_audit", L("A1", "GET /Audit &bull; POST VerifyChain"), aud())
-    E("a_eng", "c_cat", L("C1", "POST /Catalog/LoadPacks &bull; ImportWorkbook"), cat())
+    # the five request paths share one 34 px band between the lanes, so they are
+    # staggered inside it and carry bare step ids
+    E("a_eng", "c_assess", L("S1", "POST /Assessments/Run(tenantId, TargetLevel)", short=True),
+      scan(_port(0.5, 1, 0.5, 0)), waypoints=[(397, g_uw - 12)])
+    E("a_eng", "c_remed",
+      L("R1", "POST /Remediation/Plan &bull; DryRun &bull; RequestApproval &bull; Execute &bull; Rollback", short=True),
+      remed(_port(0.5, 1, 0.5, 0)), waypoints=[(397, g_uw - 6)])
+    E("a_ciso", "c_appr", L("R9", "POST /Approvals/Decide(requestId, Approved, comment)", short=True),
+      remed(_port(0.5, 1, 0.5, 0)), waypoints=[(167, g_uw)])
+    E("a_aud", "c_audit", L("A1", "GET /Audit &bull; POST VerifyChain", short=True),
+      aud(_port(0.5, 1, 0.5, 0)), waypoints=[(657, g_uw + 6)])
+    E("a_eng", "c_cat", L("C1", "POST /Catalog/LoadPacks &bull; ImportWorkbook", short=True),
+      cat(_port(0.5, 1, 0.5, 0)), waypoints=[(397, g_uw + 12)])
     E("c_assess", "browser", L("S2", "302 &rarr; the page polls GET Status(id)"), uie())
 
     # ------------------------------------------------------------ scan path
@@ -1010,7 +1018,7 @@ def _edges(page: D.Page, gap_y, top) -> list[tuple[str, str]]:
     E("svc_assess", "db",
       L("S6", "LoadControlsAsync &mdash; enabled controls + actions + assertion rules", short=True),
       scan(_port(0.25, 1, 0.15, 0)), waypoints=[(185, g_ei - 10)])
-    E("db", "sql_cat", L("S7", "EF Core query"), scan(_port(0.3, 1, 0.3, 0)))
+    E("db", "sql_cat", L("S7", "EF Core query", short=True), scan(_port(0.3, 1, 0.3, 0)))
     E("svc_assess", "registry",
       L("S8", "registry.For(action.ExecutorType).ExecuteAsync(ExecutionRequest)", short=True),
       scan(_port(0.75, 1, 0.75, 0)))
@@ -1019,23 +1027,24 @@ def _edges(page: D.Page, gap_y, top) -> list[tuple[str, str]]:
         E("registry", target, "", fan(_port(0.5, 1, 0.5, 1)),
           waypoints=[(280, exec_bus)])
 
-    E("ps_exec", "exo_ext", L("S9", "pwsh child process &mdash; Live"), ext(_port(0.5, 1, 0.5, 0)))
+    E("ps_exec", "exo_ext", L("S9", "pwsh child process &mdash; Live", short=True), ext(_port(0.5, 1, 0.5, 0)))
     E("ps_exec", "emulator", L("S9a", "Simulation mode", short=True), ext_d(_port(1, 0.9, 0, 0.3)),
       waypoints=[(HW_A, top("exec") + 240)])
     E("seed", "emulator", L("S9b", "read state, merge write verbs back", short=True),
       ext_d(_port(0.5, 1, 0, 0.75)),
       waypoints=[(HW_A + 8, g_dx + 8), (HW_A + 8, top("exec") + 352)])
-    E("graph_exec", "graph_ext", L("S10", "GET {path}"), ext(_port(0.5, 1, 0.5, 0)))
-    E("arm_exec", "arm_ext", L("S11", "ARM REST via Lighthouse"), ext(_port(0.5, 1, 0.5, 0)))
-    E("arg_exec", "arg_ext", L("S12", "POST KQL query"), ext(_port(0.5, 1, 0.5, 0)))
-    E("http_exec", "partner_ext", L("S13", "partner API call"), ext(_port(0.5, 1, 0.5, 0)))
+    E("graph_exec", "graph_ext", L("S10", "GET {path}", short=True), ext(_port(0.5, 1, 0.5, 0)))
+    E("arm_exec", "arm_ext", L("S11", "ARM REST via Lighthouse", short=True), ext(_port(0.5, 1, 0.5, 0)))
+    E("arg_exec", "arg_ext", L("S12", "POST KQL query", short=True), ext(_port(0.5, 1, 0.5, 0)))
+    E("http_exec", "partner_ext", L("S13", "partner API call", short=True), ext(_port(0.5, 1, 0.5, 0)))
 
     E("graph_exec", "tok_prov", L("S14", "GetTokenAsync(tenantId, resource)", short=True),
       sec(_port(0.5, 0, 0.15, 1)),
       waypoints=[(1088, g_dx - 10), (HW_C, g_dx - 10), (HW_C, g_id + 10)])
     E("tok_prov", "entra_ext", L("S15", "client credentials + admin consent per tenant", short=True),
       sec(_port(0.05, 1, 0.05, 0)), waypoints=[(HW_C, g_id), (HW_C, g_xt)])
-    E("kv_prov", "kv_store", L("S15a", "secret URI &rarr; value"), sec(_port(0.5, 1, 0.5, 0)))
+    E("kv_prov", "kv_store", L("S15a", "secret URI &rarr; value", short=True),
+      sec(_port(0.5, 1, 0.5, 0)))
     E("kv_prov", "ps_exec",
       L("S15b", "secret injected as an env var on the child process", short=True),
       sec(_port(0.1, 1, 0.85, 0)), waypoints=[(HW_A - 8, g_id - 10), (HW_A - 8, g_dx - 10)])
@@ -1058,15 +1067,15 @@ def _edges(page: D.Page, gap_y, top) -> list[tuple[str, str]]:
       scan(_port(0.9, 1, 0.5, 0)), waypoints=[(432, g_ae - 10)])
     E("svc_assess", "db", L("S23", "PersistResultsAsync + UpsertFindingsAsync", short=True),
       scan(_port(0.5, 1, 0.5, 0)), waypoints=[(280, g_ei + 4)])
-    E("db", "sql_ops", L("S24", "ControlResults (immutable) + Findings"), scan(_port(0.7, 1, 0.3, 0)))
+    E("db", "sql_ops", L("S24", "ControlResults (immutable) + Findings", short=True), scan(_port(0.7, 1, 0.3, 0)))
 
     # --------------------------------------------------------- audit path
     E("svc_assess", "ev_audit", L("A2", "AppendAsync(AssessmentStarted / AssessmentCompleted)"),
       aud(_port(0.97, 1, 0.5, 0)), waypoints=[(451, g_ae - 4)])
-    E("ev_audit", "db", L("A3", "append-only insert"), aud(_port(0.2, 1, 0.85, 0)),
+    E("ev_audit", "db", L("A3", "append-only insert", short=True), aud(_port(0.2, 1, 0.85, 0)),
       waypoints=[(2994, g_ei + 12)])
-    E("db", "sql_audit", L("A4", "AuditLogEntries (PreviousHash, Hash)"), aud(_port(0.9, 1, 0.5, 0)))
-    E("ev_audit", "purview_mirror", L("A5", "MirrorAsync(entry)"), aud(_port(0.6, 1, 0.6, 0)))
+    E("db", "sql_audit", L("A4", "AuditLogEntries (PreviousHash, Hash)", short=True), aud(_port(0.9, 1, 0.5, 0)))
+    E("ev_audit", "purview_mirror", L("A5", "MirrorAsync(entry)", short=True), aud(_port(0.6, 1, 0.6, 0)))
     E("purview_mirror", "purview_ext",
       L("A6", "mirror into the customer's immutable log", short=True),
       aud(_port(0.05, 1, 0.05, 0)), waypoints=[(HW_D, g_id), (HW_D, g_xt)])
@@ -1102,7 +1111,7 @@ def _edges(page: D.Page, gap_y, top) -> list[tuple[str, str]]:
       remed(_port(0, 0.72, 1, 0.72)))
     E("w_win", "svc_remed", L("R16", "ExecuteAsync(taskId) inside the maintenance window"),
       remed(_port(0.35, 1, 0.75, 0)))
-    E("db", "sql_remed", L("R17", "tasks, executions, approvals, snapshots, escalations"),
+    E("db", "sql_remed", L("R17", "tasks, executions, approvals, snapshots, escalations", short=True),
       remed(_port(0.55, 1, 0.4, 0)))
     E("pax_client", "pax_ext", L("R18", "CreateQuoteAsync(sku, seats)", short=True),
       remed(_port(0.1, 1, 0.1, 0)), waypoints=[(HW_E, g_id), (HW_E, g_xt)])
@@ -1110,15 +1119,15 @@ def _edges(page: D.Page, gap_y, top) -> list[tuple[str, str]]:
     # ------------------------------------------------------- catalog path
     E("c_cat", "cat_loader", L("C2", "LoadPacksAsync(App_Data/catalog/*.json)", short=True),
       cat(_port(0.5, 1, 0.5, 0)), waypoints=[(2704, g_ww), (HW_D, g_ww), (HW_D, g_ei - 18)])
-    E("packs", "cat_loader", L("C3", "read the packs"), cat(_port(0.3, 0, 0.85, 1)))
+    E("packs", "cat_loader", L("C3", "read the packs", short=True), cat(_port(0.3, 0, 0.85, 1)))
     E("cat_loader", "db", L("C4", "upsert on (Benchmark, VendorReference)", short=True),
       cat(_port(0, 0.5, 1, 0.5)))
-    E("cat_loader", "seed", L("C5", "EmulatorSeedMerger.Merge(emulatorState)"),
+    E("cat_loader", "seed", L("C5", "EmulatorSeedMerger.Merge(emulatorState)", short=True),
       cat(_port(0.7, 1, 0.5, 0)), waypoints=[(1200, g_id - 12), (3108, g_id - 12)])
     E("c_cat", "importer", L("C6", "ImportWorkbook(IFormFile)", short=True),
       cat(_port(0.4, 1, 0.5, 0)), waypoints=[(2650, g_ww - 12), (HW_D - 14, g_ww - 12),
                                              (HW_D - 14, g_ei - 26), (1492, g_ei - 26)])
-    E("workbook", "importer", L("C7", "read the .xlsx"), cat(_port(0.5, 0, 0.15, 1)),
+    E("workbook", "importer", L("C7", "read the .xlsx", short=True), cat(_port(0.5, 0, 0.15, 1)),
       waypoints=[(3400, g_id - 24), (1350, g_id - 24)])
     E("importer", "sql_cat",
       L("C8", "upsert inventory + NIST mapping; assertions stay an engineering step", short=True),

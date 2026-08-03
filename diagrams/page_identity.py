@@ -16,6 +16,7 @@ def build() -> D.Page:
         40, 52, 2000, 40, D.subtitle(12))
 
     sec = D.edge(D.C_SECRET, dashed=True)
+    middle = D.Stack(130, gap=30)
     aud = D.edge(D.C_AUDIT)
     flow = D.edge(D.C_SCAN)
 
@@ -72,7 +73,7 @@ def build() -> D.Page:
         page.edge(a, b, "", flow)
 
     # ------------------------------------------------------- secret handling
-    page.node("secret", D.card("Where a tenant credential is, at every moment", [
+    page.flow_node("secret", D.card("Where a tenant credential is, at every moment", [
         "<b>at rest</b> &nbsp;Azure Key Vault only. The product database holds the URI, never the value.",
         "<b>in the app</b> &nbsp;fetched per execution by KeyVaultSecretProvider, held in a scoped cache, "
         "excluded from logging and from the transcript that goes into the audit trail.",
@@ -82,9 +83,9 @@ def build() -> D.Page:
         "ClientCredentialsTokenProvider; the token is cached per (tenant, resource) and never persisted.",
         "<b>never</b> &nbsp;in the catalog, in a ControlResult, in a RemediationExecution transcript, or in "
         "the audit payload.",
-    ], line_size=11), 1020, 130, 1000, 250, D.box(D.INFRA, fontsize=11))
+    ], line_size=11), 1020, middle, 1000, D.box(D.INFRA, fontsize=11))
 
-    page.node("injection", D.card("Payload injection defence &mdash; parameters are the only variable part", [
+    page.flow_node("injection", D.card("Payload injection defence &mdash; parameters are the only variable part", [
         "A catalog row is data, and data that is about to become a command is a threat model.",
         "<b>1</b> ParameterRenderer.Render substitutes only <b>{{name}}</b> tokens declared on the action.",
         "<b>2</b> PayloadSanitizer applies a per-runtime <b>allow-list</b>. For PowerShell it drops any value "
@@ -94,9 +95,9 @@ def build() -> D.Page:
         "rendering pass between approval and execution.",
         "<b>4</b> execution happens in a child process, so even a successful escape has no access to the "
         "web application's memory or its Key Vault client.",
-    ], line_size=11), 1020, 410, 1000, 250, D.box(D.GATE, fontsize=11))
+    ], line_size=11), 1020, middle, 1000, D.box(D.GATE, fontsize=11))
 
-    page.node("rbac", D.card("Roles and what each one may do", [
+    page.flow_node("rbac", D.card("Roles and what each one may do", [
         "<b>Auditor</b> &nbsp;read assessments, findings, evidence, the audit log, and run VerifyChain. "
         "No plan, no approve, no execute.",
         "<b>Engineer</b> &nbsp;onboard tenants, run scans, plan and dry-run fixes, request approval, "
@@ -106,9 +107,9 @@ def build() -> D.Page:
         "<hr size='1'/>The signer identity in an ApprovalSignature is the authenticated identity, and "
         "(RequestId, ApproverId) is unique in the database &mdash; so \"two distinct approvers\" is a "
         "constraint, not a convention.",
-    ], line_size=11), 1020, 690, 1000, 230, D.box(D.UI, fontsize=11))
+    ], line_size=11), 1020, middle, 1000, D.box(D.UI, fontsize=11))
 
-    page.node("nfr", D.card("Non-functional requirements and the design response", [
+    page.flow_node("nfr", D.card("Non-functional requirements and the design response", [
         "<b>Baseline scan under 15 minutes</b> &nbsp;bounded-concurrency fan-out; per-action timeouts; the "
         "scan runs on a hosted worker so the request returns immediately and the UI polls.",
         "<b>Token security</b> &nbsp;Key Vault only; never persisted in the product database; injected per "
@@ -121,7 +122,7 @@ def build() -> D.Page:
         "are marked non-reversible in the preview instead of failing at rollback time.",
         "<b>Zero unplanned downtime</b> &nbsp;dry run, blast-radius preview, approval gates, maintenance "
         "windows, and per-task isolation so one failure in a wave does not abort the rest.",
-    ], line_size=11), 1020, 950, 1000, 300, D.box(D.NEUTRAL, fontsize=11))
+    ], line_size=11), 1020, middle, 1000, D.box(D.NEUTRAL, fontsize=11))
 
     # ------------------------------------------------------------ hash chain
     chain = page.node("g_chain", "AuditLogService &mdash; the hash chain, entry by entry",
@@ -175,15 +176,23 @@ def build() -> D.Page:
         "by-product of doing the work rather than a separate exercise.",
     ], line_size=11), 2060, 1160, 980, 190, D.box(D.PASS, fontsize=11))
 
-    page.node("std", D.card("Standards mapping", [
+    page.flow_node("std", D.card("Standards mapping", [
         "Baseline: <b>CIS Benchmarks for Microsoft 365 and Azure</b>, mapped to <b>NIST CSF v2</b>.",
         "Every control carries CisCriticalSecurityControl plus NistCsfFunction and NistCsfCategory, so "
         "the same scan produces a CIS report and a NIST CSF coverage view without a second exercise.",
         "Posture is severity-weighted (RiskWeight &times; Severity), so the number moves for reasons a "
         "CISO can defend.",
-    ], line_size=11), 1020, 1290, 1000, 170, D.box(D.APP, fontsize=11))
+    ], line_size=11), 1020, middle, 1000, D.box(D.APP, fontsize=11))
 
-    page.edge("o5", "secret", "secret URI stored, value stays in the vault", sec)
-    page.edge("o7", "g_chain", "first link", aud)
+    page.edge("o5", "secret", "secret URI stored, value stays in the vault",
+              D.edge(D.C_SECRET, dashed=True,
+                     extra="exitX=1;exitY=0.5;exitDx=0;exitDy=0;"
+                           "entryX=0;entryY=0.5;entryDx=0;entryDy=0;"),
+              waypoints=[(1000, 700)])
+    page.edge("o7", "ch0", "first link of this tenant's chain",
+              D.edge(D.C_AUDIT, dashed=True,
+                     extra="exitX=1;exitY=0.5;exitDx=0;exitDy=0;"
+                           "entryX=0;entryY=0.5;entryDx=0;entryDy=0;"),
+              waypoints=[(1000, 1250), (2040, 1250)])
 
     return page
