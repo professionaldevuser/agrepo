@@ -10,7 +10,7 @@ UQ = "<span style='color:#82b366'><b>UQ</b></span>"
 
 
 def build() -> D.Page:
-    page = D.Page("06 - Data model (tables + columns)", width=3400, height=2160)
+    page = D.Page("Data model (tables + columns)", width=3400, height=2160)
 
     page.text("Data model &mdash; a control is a row, and the evidence is the schema",
               40, 18, 1700, 32, D.title(23))

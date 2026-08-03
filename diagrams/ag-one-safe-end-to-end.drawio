@@ -1,6 +1,116 @@
 <?xml version='1.0' encoding='utf-8'?>
-<mxfile host="app.diagrams.net" modified="2026-01-01T00:00:00.000Z" agent="AG ONE Safe diagram generator" version="24.7.17" type="device" pages="9">
-  <diagram id="00---How-it-works-(HLD)" name="00 - How it works (HLD)">
+<mxfile host="app.diagrams.net" modified="2026-01-01T00:00:00.000Z" agent="AG ONE Safe diagram generator" version="24.7.17" type="device" pages="11">
+  <diagram id="00---Executive-view" name="00 - Executive view">
+    <mxGraphModel dx="2000" dy="1200" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2300" pageHeight="1560" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="n1" value="AG ONE Safe &amp;mdash; what it does" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=30;fontStyle=1;fontColor=#22303c;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="1500" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="n2" value="A compliance tool tells you what is wrong. AG ONE Safe fixes it &amp;mdash; with a human signature on every change and a way back from every change." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=15;fontColor=#55606b;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="40" y="66" width="2100" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ring0" value="&lt;div style='font-size:17px'&gt;&lt;b&gt;1 &amp;nbsp;Connect&lt;/b&gt;&lt;/div&gt;&lt;hr size='1' style='margin:3px 0 3px 0;border-color:#b6bec6'/&gt;&lt;div style='font-size:13px;line-height:132%'&gt;The customer's Microsoft 365 and&lt;br/&gt;Azure tenant is connected once,&lt;br/&gt;with only the permissions the&lt;br/&gt;chosen controls actually need.&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=2;spacingBottom=2;fontSize=14;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry x="950" y="268" width="400" height="168" as="geometry" />
+        </mxCell>
+        <mxCell id="ring1" value="&lt;div style='font-size:17px'&gt;&lt;b&gt;2 &amp;nbsp;Measure&lt;/b&gt;&lt;/div&gt;&lt;hr size='1' style='margin:3px 0 3px 0;border-color:#b6bec6'/&gt;&lt;div style='font-size:13px;line-height:132%'&gt;Every control in the CIS benchmark&lt;br/&gt;is checked against the live tenant,&lt;br/&gt;read-only, in minutes rather than&lt;br/&gt;in a consulting engagement.&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=2;spacingBottom=2;fontSize=14;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry x="1441" y="472" width="400" height="168" as="geometry" />
+        </mxCell>
+        <mxCell id="ring2" value="&lt;div style='font-size:17px'&gt;&lt;b&gt;3 &amp;nbsp;Prioritise&lt;/b&gt;&lt;/div&gt;&lt;hr size='1' style='margin:3px 0 3px 0;border-color:#b6bec6'/&gt;&lt;div style='font-size:13px;line-height:132%'&gt;Gaps come back weighted by risk,&lt;br/&gt;each with a plain-English reason&lt;br/&gt;and the action that closes it &amp;mdash;&lt;br/&gt;a roadmap, not a 200-page report.&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=2;spacingBottom=2;fontSize=14;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry x="1441" y="880" width="400" height="168" as="geometry" />
+        </mxCell>
+        <mxCell id="ring3" value="&lt;div style='font-size:17px'&gt;&lt;b&gt;4 &amp;nbsp;Approve&lt;/b&gt;&lt;/div&gt;&lt;hr size='1' style='margin:3px 0 3px 0;border-color:#b6bec6'/&gt;&lt;div style='font-size:13px;line-height:132%'&gt;The platform proposes the fix and&lt;br/&gt;shows exactly what it will touch.&lt;br/&gt;A named human signs it. Critical or&lt;br/&gt;destructive changes need two.&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffcccc;strokeColor=#b85450;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=2;spacingBottom=2;fontSize=14;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry x="950" y="1084" width="400" height="168" as="geometry" />
+        </mxCell>
+        <mxCell id="ring4" value="&lt;div style='font-size:17px'&gt;&lt;b&gt;5 &amp;nbsp;Fix&lt;/b&gt;&lt;/div&gt;&lt;hr size='1' style='margin:3px 0 3px 0;border-color:#b6bec6'/&gt;&lt;div style='font-size:13px;line-height:132%'&gt;The change is made inside the&lt;br/&gt;tenant, in the maintenance window,&lt;br/&gt;after the current settings have&lt;br/&gt;been captured as a way back.&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=2;spacingBottom=2;fontSize=14;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry x="458" y="880" width="400" height="168" as="geometry" />
+        </mxCell>
+        <mxCell id="ring5" value="&lt;div style='font-size:17px'&gt;&lt;b&gt;6 &amp;nbsp;Prove &amp;amp; reverse&lt;/b&gt;&lt;/div&gt;&lt;hr size='1' style='margin:3px 0 3px 0;border-color:#b6bec6'/&gt;&lt;div style='font-size:13px;line-height:132%'&gt;The control is re-checked and only&lt;br/&gt;then marked fixed. If anything&lt;br/&gt;looks wrong, the captured settings&lt;br/&gt;are put back on request.&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=2;spacingBottom=2;fontSize=14;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry x="458" y="472" width="400" height="168" as="geometry" />
+        </mxCell>
+        <mxCell id="hub" value="&lt;div style='font-size:17px'&gt;&lt;b&gt;Everything is recorded&lt;/b&gt;&lt;/div&gt;&lt;hr size='1' style='margin:3px 0 3px 0;border-color:#b6bec6'/&gt;&lt;div style='font-size:13px;line-height:132%'&gt;Who asked, what ran, what came back, who&lt;br/&gt;approved it and what changed &amp;mdash; sealed so it&lt;br/&gt;cannot be edited afterwards, and copied into&lt;br/&gt;the customer's own records.&lt;br/&gt;&lt;b&gt;The audit evidence is a by-product of doing&lt;br/&gt;the work, not a separate exercise.&lt;/b&gt;&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=2;spacingBottom=2;fontSize=14;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry x="920" y="650" width="460" height="220" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="" style="edgeStyle=none;curved=1;html=1;strokeColor=#3a4149;strokeWidth=3;endArrow=blockThin;endFill=1;endSize=8;" edge="1" parent="1" source="ring0" target="ring1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1490" y="335" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e4" value="" style="edgeStyle=none;html=1;strokeColor=#7b4fa8;strokeWidth=1.6;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;" edge="1" parent="1" source="ring0" target="hub">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="" style="edgeStyle=none;curved=1;html=1;strokeColor=#3a4149;strokeWidth=3;endArrow=blockThin;endFill=1;endSize=8;" edge="1" parent="1" source="ring1" target="ring2">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1831" y="760" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" value="" style="edgeStyle=none;html=1;strokeColor=#7b4fa8;strokeWidth=1.6;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;" edge="1" parent="1" source="ring1" target="hub">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" value="" style="edgeStyle=none;curved=1;html=1;strokeColor=#3a4149;strokeWidth=3;endArrow=blockThin;endFill=1;endSize=8;" edge="1" parent="1" source="ring2" target="ring3">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1490" y="1184" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e8" value="" style="edgeStyle=none;html=1;strokeColor=#7b4fa8;strokeWidth=1.6;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;" edge="1" parent="1" source="ring2" target="hub">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" value="" style="edgeStyle=none;curved=1;html=1;strokeColor=#3a4149;strokeWidth=3;endArrow=blockThin;endFill=1;endSize=8;" edge="1" parent="1" source="ring3" target="ring4">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="809" y="1184" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e10" value="" style="edgeStyle=none;html=1;strokeColor=#7b4fa8;strokeWidth=1.6;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;" edge="1" parent="1" source="ring3" target="hub">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" value="" style="edgeStyle=none;curved=1;html=1;strokeColor=#3a4149;strokeWidth=3;endArrow=blockThin;endFill=1;endSize=8;" edge="1" parent="1" source="ring4" target="ring5">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="468" y="760" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e12" value="" style="edgeStyle=none;html=1;strokeColor=#7b4fa8;strokeWidth=1.6;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;" edge="1" parent="1" source="ring4" target="hub">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" value="" style="edgeStyle=none;curved=1;html=1;strokeColor=#3a4149;strokeWidth=3;endArrow=blockThin;endFill=1;endSize=8;" edge="1" parent="1" source="ring5" target="ring0">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="809" y="335" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e14" value="" style="edgeStyle=none;html=1;strokeColor=#7b4fa8;strokeWidth=1.6;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;" edge="1" parent="1" source="ring5" target="hub">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="loop_note" value="&lt;div style='font-size:14px'&gt;&lt;b&gt;The loop keeps running.&lt;/b&gt; Every re-scan re-checks the whole benchmark, so a setting that drifts back reopens the same gap instead of being missed.&lt;/div&gt;" style="shape=note;whiteSpace=wrap;html=1;size=16;darkOpacity=0.05;fillColor=#fff9b2;strokeColor=#d6b656;align=left;verticalAlign=top;fontSize=14;spacingLeft=6;spacingTop=2;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="850" y="1320" width="600" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="panel_left" value="&lt;div style='font-size:17px'&gt;&lt;b&gt;What the customer gets&lt;/b&gt;&lt;/div&gt;&lt;hr size='1' style='margin:3px 0 3px 0;border-color:#b6bec6'/&gt;&lt;div style='font-size:13px;line-height:132%'&gt;&amp;#8226; A CIS benchmark score for Microsoft 365 and Azure, and a NIST CSF v2 view of the same result&lt;br/&gt;&amp;#8226; A ranked list of what to fix, in business language&lt;br/&gt;&amp;#8226; The fixes actually applied, not just recommended&lt;br/&gt;&amp;#8226; Evidence for an auditor produced as the work happens&lt;br/&gt;&amp;#8226; A licence gap raised as a quote instead of a dead end&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=2;spacingBottom=2;fontSize=14;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry x="40" y="190" width="500" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="panel_right" value="&lt;div style='font-size:17px'&gt;&lt;b&gt;Why it is safe to let it change a live tenant&lt;/b&gt;&lt;/div&gt;&lt;hr size='1' style='margin:3px 0 3px 0;border-color:#b6bec6'/&gt;&lt;div style='font-size:13px;line-height:132%'&gt;&amp;#8226; Scanning only reads. Nothing is changed without an approval.&lt;br/&gt;&amp;#8226; Every fix is rehearsed before it runs, and the exact script is shown to the approver&lt;br/&gt;&amp;#8226; The settings a fix will change are captured first, so there is always a way back&lt;br/&gt;&amp;#8226; A fix that needs a licence the customer does not own can never run&lt;br/&gt;&amp;#8226; Changes run in the customer's maintenance window, one at a time&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffcccc;strokeColor=#b85450;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=2;spacingBottom=2;fontSize=14;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry x="1760" y="190" width="500" height="178" as="geometry" />
+        </mxCell>
+        <mxCell id="scale" value="&lt;div style='font-size:17px'&gt;&lt;b&gt;It scales by adding data, not code&lt;/b&gt;&lt;/div&gt;&lt;hr size='1' style='margin:3px 0 3px 0;border-color:#b6bec6'/&gt;&lt;div style='font-size:13px;line-height:132%'&gt;A control is a row in a database: what to check, how to check it, and what counts as a pass. Adding a benchmark section, a new cloud service or a customer's own control is a data change.&lt;br/&gt;So the same platform covers 59 controls today and 600 later without a rebuild.&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=2;spacingBottom=2;fontSize=14;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1260" width="500" height="142" as="geometry" />
+        </mxCell>
+        <mxCell id="demo" value="&lt;div style='font-size:17px'&gt;&lt;b&gt;It can be shown without a customer&lt;/b&gt;&lt;/div&gt;&lt;hr size='1' style='margin:3px 0 3px 0;border-color:#b6bec6'/&gt;&lt;div style='font-size:13px;line-height:132%'&gt;The same checks and fixes can run against a simulated tenant whose state really changes, so the whole loop &amp;mdash; fail, fix, prove, reverse &amp;mdash; is demonstrable in a meeting and testable automatically.&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=2;spacingBottom=2;fontSize=14;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry x="1760" y="1260" width="500" height="104" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="01---How-it-works-(HLD)" name="01 - How it works (HLD)">
     <mxGraphModel dx="2000" dy="1200" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2600" pageHeight="1516" background="#ffffff" math="0" shadow="0">
       <root>
         <mxCell id="0" />
@@ -246,7 +356,305 @@
       </root>
     </mxGraphModel>
   </diagram>
-  <diagram id="01---End-to-end-(low-level,-with-functions)" name="01 - End-to-end (low level, with functions)">
+  <diagram id="02---Flow---onboarding-to-fix-and-rollback" name="02 - Flow - onboarding to fix and rollback">
+    <mxGraphModel dx="2000" dy="1200" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="3260" pageHeight="1710" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="n1" value="From tenant onboarding to a verified fix &amp;mdash; and back out again" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=26;fontStyle=1;fontColor=#22303c;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="1800" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="n2" value="One pass through the loop, in order, with the actor for every step. Steps 1 to 20 run in sequence; steps 21 to 24 run only if someone asks for the change to be reversed. &lt;b&gt;The first write to the customer tenant is step 16&lt;/b&gt; &amp;mdash; everything before it either reads or rehearses." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=13;fontColor=#55606b;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="40" y="62" width="2400" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="ph0" value="&lt;b&gt;1 &amp;nbsp;Onboard the tenant&lt;/b&gt;" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#9aa4ae;align=center;verticalAlign=middle;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="150" y="186" width="400" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="ph1" value="&lt;b&gt;2 &amp;nbsp;Baseline scan&lt;/b&gt;" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#9aa4ae;align=center;verticalAlign=middle;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="580" y="186" width="400" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="ph2" value="&lt;b&gt;3 &amp;nbsp;Plan + rehearse&lt;/b&gt;" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#9aa4ae;align=center;verticalAlign=middle;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="1010" y="186" width="400" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="ph3" value="&lt;b&gt;4 &amp;nbsp;Approve&lt;/b&gt;" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#ffcccc;strokeColor=#9aa4ae;align=center;verticalAlign=middle;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="1440" y="186" width="400" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="ph4" value="&lt;b&gt;5 &amp;nbsp;Apply the fix&lt;/b&gt;" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#9aa4ae;align=center;verticalAlign=middle;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="1870" y="186" width="400" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="ph5" value="&lt;b&gt;6 &amp;nbsp;Verify&lt;/b&gt;" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#9aa4ae;align=center;verticalAlign=middle;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="2300" y="186" width="400" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="ph6" value="&lt;b&gt;7 &amp;nbsp;Roll back &amp;mdash; only if needed&lt;/b&gt;" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#9aa4ae;align=center;verticalAlign=middle;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="2730" y="186" width="400" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_eng" value="Cloud security&lt;br/&gt;engineer" style="swimlane;html=1;horizontal=0;startSize=34;whiteSpace=wrap;rounded=0;fillColor=#eef4fb;strokeColor=#9aa4ae;swimlaneFillColor=none;fontSize=14;fontStyle=1;fontColor=#3a4149;verticalAlign=middle;align=center;swimlaneLine=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="260" width="3120" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_ciso" value="CISO /&lt;br/&gt;approver" style="swimlane;html=1;horizontal=0;startSize=34;whiteSpace=wrap;rounded=0;fillColor=#fff4e8;strokeColor=#9aa4ae;swimlaneFillColor=none;fontSize=14;fontStyle=1;fontColor=#3a4149;verticalAlign=middle;align=center;swimlaneLine=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="480" width="3120" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_plat" value="AG ONE Safe&lt;br/&gt;platform" style="swimlane;html=1;horizontal=0;startSize=34;whiteSpace=wrap;rounded=0;fillColor=#edf7ec;strokeColor=#9aa4ae;swimlaneFillColor=none;fontSize=14;fontStyle=1;fontColor=#3a4149;verticalAlign=middle;align=center;swimlaneLine=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="700" width="3120" height="430" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_tenant" value="Customer tenant&lt;br/&gt;M365 / Azure" style="swimlane;html=1;horizontal=0;startSize=34;whiteSpace=wrap;rounded=0;fillColor=#efeef5;strokeColor=#9aa4ae;swimlaneFillColor=none;fontSize=14;fontStyle=1;fontColor=#3a4149;verticalAlign=middle;align=center;swimlaneLine=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1160" width="3120" height="210" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_audit" value="Audit chain" style="swimlane;html=1;horizontal=0;startSize=34;whiteSpace=wrap;rounded=0;fillColor=#f4effa;strokeColor=#9aa4ae;swimlaneFillColor=none;fontSize=14;fontStyle=1;fontColor=#3a4149;verticalAlign=middle;align=center;swimlaneLine=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1400" width="3120" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="s1" value="&lt;div style='font-size:13px'&gt;&lt;b&gt;&lt;b&gt;1&lt;/b&gt; &amp;nbsp;Register the tenant&lt;/b&gt;&lt;/div&gt;&lt;hr size='1' style='margin:3px 0 3px 0;border-color:#b6bec6'/&gt;&lt;div style='font-size:11px;line-height:132%'&gt;Display name, directory id, the reference to&lt;br/&gt;the credential in Key Vault, and the target&lt;br/&gt;maturity level (L1 or L2)&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=2;spacingBottom=2;fontSize=12;arcSize=6;" vertex="1" parent="lane_eng">
+          <mxGeometry x="110" y="34" width="400" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="s2" value="&lt;div style='font-size:13px'&gt;&lt;b&gt;&lt;b&gt;2&lt;/b&gt; &amp;nbsp;Work out the smallest permission set&lt;/b&gt;&lt;/div&gt;&lt;hr size='1' style='margin:3px 0 3px 0;border-color:#b6bec6'/&gt;&lt;div style='font-size:11px;line-height:132%'&gt;The consent list is built from the permissions&lt;br/&gt;the &lt;u&gt;enabled&lt;/u&gt; controls actually need, so turning a&lt;br/&gt;benchmark section off shrinks the ask&lt;br/&gt;An onboarding script is generated from it&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=2;spacingBottom=2;fontSize=12;arcSize=6;" vertex="1" parent="lane_plat">
+          <mxGeometry x="110" y="34" width="400" height="106" as="geometry" />
+        </mxCell>
+        <mxCell id="s3" value="&lt;div style='font-size:13px'&gt;&lt;b&gt;&lt;b&gt;3&lt;/b&gt; &amp;nbsp;Consent granted once&lt;/b&gt;&lt;/div&gt;&lt;hr size='1' style='margin:3px 0 3px 0;border-color:#b6bec6'/&gt;&lt;div style='font-size:11px;line-height:132%'&gt;A global admin consents to that permission set&lt;br/&gt;Azure subscriptions are delegated through&lt;br/&gt;Lighthouse with a purpose-built role&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d0cee2;strokeColor=#56517e;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=2;spacingBottom=2;fontSize=12;arcSize=6;" vertex="1" parent="lane_tenant">
+          <mxGeometry x="110" y="34" width="400" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="s4" value="&lt;div style='font-size:13px'&gt;&lt;b&gt;&lt;b&gt;4&lt;/b&gt; &amp;nbsp;Prove the connection works&lt;/b&gt;&lt;/div&gt;&lt;hr size='1' style='margin:3px 0 3px 0;border-color:#b6bec6'/&gt;&lt;div style='font-size:11px;line-height:132%'&gt;A reachability and consent probe per workload:&lt;br/&gt;Graph, Exchange Online, Teams, SharePoint, ARM&lt;br/&gt;Anything amber is shown as one connector&lt;br/&gt;problem, not sixty failed controls&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=2;spacingBottom=2;fontSize=12;arcSize=6;" vertex="1" parent="lane_plat">
+          <mxGeometry x="110" y="234" width="400" height="106" as="geometry" />
+        </mxCell>
+        <mxCell id="a1" value="&lt;div style='font-size:13px'&gt;&lt;b&gt;Tenant onboarded&lt;/b&gt;&lt;/div&gt;&lt;hr size='1' style='margin:3px 0 3px 0;border-color:#b6bec6'/&gt;&lt;div style='font-size:11px;line-height:132%'&gt;actor, permissions requested, delegation state&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=2;spacingBottom=2;fontSize=12;arcSize=6;" vertex="1" parent="lane_audit">
+          <mxGeometry x="110" y="34" width="400" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="s5" value="&lt;div style='font-size:13px'&gt;&lt;b&gt;&lt;b&gt;5&lt;/b&gt; &amp;nbsp;Start the baseline scan&lt;/b&gt;&lt;/div&gt;&lt;hr size='1' style='margin:3px 0 3px 0;border-color:#b6bec6'/&gt;&lt;div style='font-size:11px;line-height:132%'&gt;Choose the target level; the request returns&lt;br/&gt;straight away and the page polls for progress&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=2;spacingBottom=2;fontSize=12;arcSize=6;" vertex="1" parent="lane_eng">
+          <mxGeometry x="540" y="34" width="400" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="s6" value="&lt;div style='font-size:13px'&gt;&lt;b&gt;&lt;b&gt;6&lt;/b&gt; &amp;nbsp;Run every enabled control&lt;/b&gt;&lt;/div&gt;&lt;hr size='1' style='margin:3px 0 3px 0;border-color:#b6bec6'/&gt;&lt;div style='font-size:11px;line-height:132%'&gt;Each control carries its own check and its own&lt;br/&gt;pass/fail rules, read out of the catalog&lt;br/&gt;Eight run at a time, each with a timeout&lt;br/&gt;Read-only: this phase changes nothing&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=2;spacingBottom=2;fontSize=12;arcSize=6;" vertex="1" parent="lane_plat">
+          <mxGeometry x="540" y="34" width="400" height="106" as="geometry" />
+        </mxCell>
+        <mxCell id="s7" value="&lt;div style='font-size:13px'&gt;&lt;b&gt;&lt;b&gt;7&lt;/b&gt; &amp;nbsp;Current configuration returned&lt;/b&gt;&lt;/div&gt;&lt;hr size='1' style='margin:3px 0 3px 0;border-color:#b6bec6'/&gt;&lt;div style='font-size:11px;line-height:132%'&gt;PowerShell for Exchange Online, Teams and&lt;br/&gt;SharePoint; Graph and Azure APIs for the rest&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d0cee2;strokeColor=#56517e;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=2;spacingBottom=2;fontSize=12;arcSize=6;" vertex="1" parent="lane_tenant">
+          <mxGeometry x="540" y="34" width="400" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="s8" value="&lt;div style='font-size:13px'&gt;&lt;b&gt;&lt;b&gt;8&lt;/b&gt; &amp;nbsp;Verdict, reason, and the gap list&lt;/b&gt;&lt;/div&gt;&lt;hr size='1' style='margin:3px 0 3px 0;border-color:#b6bec6'/&gt;&lt;div style='font-size:11px;line-height:132%'&gt;Pass, fail, or excluded with a stated reason&lt;br/&gt;Severity-weighted posture score, and a gap for&lt;br/&gt;each failure carrying the reason and the action&lt;br/&gt;A gap that already existed keeps its history&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=2;spacingBottom=2;fontSize=12;arcSize=6;" vertex="1" parent="lane_plat">
+          <mxGeometry x="540" y="234" width="400" height="106" as="geometry" />
+        </mxCell>
+        <mxCell id="a2" value="&lt;div style='font-size:13px'&gt;&lt;b&gt;Scan started / completed&lt;/b&gt;&lt;/div&gt;&lt;hr size='1' style='margin:3px 0 3px 0;border-color:#b6bec6'/&gt;&lt;div style='font-size:11px;line-height:132%'&gt;score, counts by outcome, evidence per control&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=2;spacingBottom=2;fontSize=12;arcSize=6;" vertex="1" parent="lane_audit">
+          <mxGeometry x="540" y="34" width="400" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="s9" value="&lt;div style='font-size:13px'&gt;&lt;b&gt;&lt;b&gt;9&lt;/b&gt; &amp;nbsp;Pick a gap and ask for a plan&lt;/b&gt;&lt;/div&gt;&lt;hr size='1' style='margin:3px 0 3px 0;border-color:#b6bec6'/&gt;&lt;div style='font-size:11px;line-height:132%'&gt;From the roadmap, ordered by risk and effort&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=2;spacingBottom=2;fontSize=12;arcSize=6;" vertex="1" parent="lane_eng">
+          <mxGeometry x="970" y="34" width="400" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="s10" value="&lt;div style='font-size:13px'&gt;&lt;b&gt;&lt;b&gt;10&lt;/b&gt; &amp;nbsp;The agent writes the fix&lt;/b&gt;&lt;/div&gt;&lt;hr size='1' style='margin:3px 0 3px 0;border-color:#b6bec6'/&gt;&lt;div style='font-size:11px;line-height:132%'&gt;The exact script or API call, rendered in full&lt;br/&gt;What it will touch: how many objects, which&lt;br/&gt;ones, their current value and the new value&lt;br/&gt;How many approvals it needs, and whether it&lt;br/&gt;can be reversed&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=2;spacingBottom=2;fontSize=12;arcSize=6;" vertex="1" parent="lane_plat">
+          <mxGeometry x="970" y="34" width="400" height="122" as="geometry" />
+        </mxCell>
+        <mxCell id="s11" value="&lt;div style='font-size:13px'&gt;&lt;b&gt;&lt;b&gt;11&lt;/b&gt; &amp;nbsp;Rehearsal only&lt;/b&gt;&lt;/div&gt;&lt;hr size='1' style='margin:3px 0 3px 0;border-color:#b6bec6'/&gt;&lt;div style='font-size:11px;line-height:132%'&gt;The fix runs in preview mode where the product&lt;br/&gt;supports it; writes are refused outright&lt;br/&gt;&lt;b&gt;Still nothing has been changed&lt;/b&gt;&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d0cee2;strokeColor=#56517e;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=2;spacingBottom=2;fontSize=12;arcSize=6;" vertex="1" parent="lane_tenant">
+          <mxGeometry x="970" y="34" width="400" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="s12" value="&lt;div style='font-size:13px'&gt;&lt;b&gt;&lt;b&gt;12&lt;/b&gt; &amp;nbsp;Rehearsal result attached to the task&lt;/b&gt;&lt;/div&gt;&lt;hr size='1' style='margin:3px 0 3px 0;border-color:#b6bec6'/&gt;&lt;div style='font-size:11px;line-height:132%'&gt;The approver sees the same script that will run,&lt;br/&gt;byte for byte &amp;mdash; not a description of it&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=2;spacingBottom=2;fontSize=12;arcSize=6;" vertex="1" parent="lane_plat">
+          <mxGeometry x="970" y="234" width="400" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="a3" value="&lt;div style='font-size:13px'&gt;&lt;b&gt;Plan created / rehearsed&lt;/b&gt;&lt;/div&gt;&lt;hr size='1' style='margin:3px 0 3px 0;border-color:#b6bec6'/&gt;&lt;div style='font-size:11px;line-height:132%'&gt;rendered script, blast radius, approvals required&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=2;spacingBottom=2;fontSize=12;arcSize=6;" vertex="1" parent="lane_audit">
+          <mxGeometry x="970" y="34" width="400" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="s13" value="&lt;div style='font-size:13px'&gt;&lt;b&gt;&lt;b&gt;13&lt;/b&gt; &amp;nbsp;Review and sign&lt;/b&gt;&lt;/div&gt;&lt;hr size='1' style='margin:3px 0 3px 0;border-color:#b6bec6'/&gt;&lt;div style='font-size:11px;line-height:132%'&gt;Severity, what it touches, the script, and&lt;br/&gt;whether it can be undone&lt;br/&gt;One signature normally; &lt;b&gt;two different people&lt;/b&gt;&lt;br/&gt;for a critical or destructive change&lt;br/&gt;Rejecting sends it back to step 9&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=2;spacingBottom=2;fontSize=12;arcSize=6;" vertex="1" parent="lane_ciso">
+          <mxGeometry x="1400" y="34" width="400" height="122" as="geometry" />
+        </mxCell>
+        <mxCell id="s14" value="&lt;div style='font-size:13px'&gt;&lt;b&gt;&lt;b&gt;14&lt;/b&gt; &amp;nbsp;Gates re-checked at the moment of writing&lt;/b&gt;&lt;/div&gt;&lt;hr size='1' style='margin:3px 0 3px 0;border-color:#b6bec6'/&gt;&lt;div style='font-size:11px;line-height:132%'&gt;Approval present and still valid &amp;bull; licence owned&lt;br/&gt;&amp;bull; first fix on this tenant always stops for a&lt;br/&gt;human &amp;bull; inside the maintenance window&lt;br/&gt;A missing licence blocks the fix even though it&lt;br/&gt;was approved, and becomes a quote instead&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=2;spacingBottom=2;fontSize=12;arcSize=6;" vertex="1" parent="lane_plat">
+          <mxGeometry x="1400" y="34" width="400" height="122" as="geometry" />
+        </mxCell>
+        <mxCell id="a4" value="&lt;div style='font-size:13px'&gt;&lt;b&gt;Approval requested / signed&lt;/b&gt;&lt;/div&gt;&lt;hr size='1' style='margin:3px 0 3px 0;border-color:#b6bec6'/&gt;&lt;div style='font-size:11px;line-height:132%'&gt;each signer recorded separately&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=2;spacingBottom=2;fontSize=12;arcSize=6;" vertex="1" parent="lane_audit">
+          <mxGeometry x="1400" y="34" width="400" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="s15" value="&lt;div style='font-size:13px'&gt;&lt;b&gt;&lt;b&gt;15&lt;/b&gt; &amp;nbsp;Capture the way back&lt;/b&gt;&lt;/div&gt;&lt;hr size='1' style='margin:3px 0 3px 0;border-color:#b6bec6'/&gt;&lt;div style='font-size:11px;line-height:132%'&gt;The settings the fix is about to change are&lt;br/&gt;re-read now &amp;mdash; never from a cached scan &amp;mdash; and&lt;br/&gt;stored with a fingerprint (SHA-256)&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=2;spacingBottom=2;fontSize=12;arcSize=6;" vertex="1" parent="lane_plat">
+          <mxGeometry x="1830" y="34" width="400" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="s16" value="&lt;div style='font-size:13px'&gt;&lt;b&gt;&lt;b&gt;16&lt;/b&gt; &amp;nbsp;The change is applied&lt;/b&gt;&lt;/div&gt;&lt;hr size='1' style='margin:3px 0 3px 0;border-color:#b6bec6'/&gt;&lt;div style='font-size:11px;line-height:132%'&gt;The approved script runs in an isolated process&lt;br/&gt;with a hard timeout, or the approved API call is&lt;br/&gt;made through the delegated permission&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d0cee2;strokeColor=#56517e;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=2;spacingBottom=2;fontSize=12;arcSize=6;" vertex="1" parent="lane_tenant">
+          <mxGeometry x="1830" y="34" width="400" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="s17" value="&lt;div style='font-size:13px'&gt;&lt;b&gt;&lt;b&gt;17&lt;/b&gt; &amp;nbsp;Outcome recorded against the task&lt;/b&gt;&lt;/div&gt;&lt;hr size='1' style='margin:3px 0 3px 0;border-color:#b6bec6'/&gt;&lt;div style='font-size:11px;line-height:132%'&gt;Success, output, duration, who ran it&lt;br/&gt;A failure leaves the gap open and does not stop&lt;br/&gt;the other fixes in the same wave&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=2;spacingBottom=2;fontSize=12;arcSize=6;" vertex="1" parent="lane_plat">
+          <mxGeometry x="1830" y="234" width="400" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="a5" value="&lt;div style='font-size:13px'&gt;&lt;b&gt;Snapshot captured / fix applied&lt;/b&gt;&lt;/div&gt;&lt;hr size='1' style='margin:3px 0 3px 0;border-color:#b6bec6'/&gt;&lt;div style='font-size:11px;line-height:132%'&gt;fingerprint of the previous state, full transcript&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=2;spacingBottom=2;fontSize=12;arcSize=6;" vertex="1" parent="lane_audit">
+          <mxGeometry x="1830" y="34" width="400" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="s18" value="&lt;div style='font-size:13px'&gt;&lt;b&gt;&lt;b&gt;18&lt;/b&gt; &amp;nbsp;Re-check the control&lt;/b&gt;&lt;/div&gt;&lt;hr size='1' style='margin:3px 0 3px 0;border-color:#b6bec6'/&gt;&lt;div style='font-size:11px;line-height:132%'&gt;The same check, the same rules, run again&lt;br/&gt;against the tenant &amp;mdash; the platform never marks&lt;br/&gt;its own work as done&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=2;spacingBottom=2;fontSize=12;arcSize=6;" vertex="1" parent="lane_plat">
+          <mxGeometry x="2260" y="34" width="400" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="s19" value="&lt;div style='font-size:13px'&gt;&lt;b&gt;&lt;b&gt;19&lt;/b&gt; &amp;nbsp;New state returned&lt;/b&gt;&lt;/div&gt;&lt;hr size='1' style='margin:3px 0 3px 0;border-color:#b6bec6'/&gt;&lt;div style='font-size:11px;line-height:132%'&gt;The evidence for the auditor is this answer,&lt;br/&gt;not the agent's claim&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d0cee2;strokeColor=#56517e;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=2;spacingBottom=2;fontSize=12;arcSize=6;" vertex="1" parent="lane_tenant">
+          <mxGeometry x="2260" y="34" width="400" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="s20" value="&lt;div style='font-size:13px'&gt;&lt;b&gt;&lt;b&gt;20&lt;/b&gt; &amp;nbsp;Pass &amp;rarr; the gap is closed as verified&lt;/b&gt;&lt;/div&gt;&lt;hr size='1' style='margin:3px 0 3px 0;border-color:#b6bec6'/&gt;&lt;div style='font-size:11px;line-height:132%'&gt;Fail &amp;rarr; the gap stays open and the task is&lt;br/&gt;marked failed, with the way back still held&lt;br/&gt;The next full scan re-checks it anyway&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=2;spacingBottom=2;fontSize=12;arcSize=6;" vertex="1" parent="lane_plat">
+          <mxGeometry x="2260" y="234" width="400" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="a6" value="&lt;div style='font-size:13px'&gt;&lt;b&gt;Verification completed&lt;/b&gt;&lt;/div&gt;&lt;hr size='1' style='margin:3px 0 3px 0;border-color:#b6bec6'/&gt;&lt;div style='font-size:11px;line-height:132%'&gt;before and after, and the deciding evidence&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=2;spacingBottom=2;fontSize=12;arcSize=6;" vertex="1" parent="lane_audit">
+          <mxGeometry x="2260" y="34" width="400" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="s21" value="&lt;div style='font-size:13px'&gt;&lt;b&gt;&lt;b&gt;21&lt;/b&gt; &amp;nbsp;Ask for the change to be reversed&lt;/b&gt;&lt;/div&gt;&lt;hr size='1' style='margin:3px 0 3px 0;border-color:#b6bec6'/&gt;&lt;div style='font-size:11px;line-height:132%'&gt;Available whether the fix passed or failed,&lt;br/&gt;for as long as the way back still matches&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=2;spacingBottom=2;fontSize=12;arcSize=6;" vertex="1" parent="lane_ciso">
+          <mxGeometry x="2690" y="34" width="400" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="s22" value="&lt;div style='font-size:13px'&gt;&lt;b&gt;&lt;b&gt;22&lt;/b&gt; &amp;nbsp;Check, then replay the captured settings&lt;/b&gt;&lt;/div&gt;&lt;hr size='1' style='margin:3px 0 3px 0;border-color:#b6bec6'/&gt;&lt;div style='font-size:11px;line-height:132%'&gt;If something else has moved the setting since,&lt;br/&gt;the rollback is &lt;b&gt;refused&lt;/b&gt; rather than making a&lt;br/&gt;second unplanned change&lt;br/&gt;Otherwise the captured values are put back&lt;br/&gt;through the same connector that made the change&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=2;spacingBottom=2;fontSize=12;arcSize=6;" vertex="1" parent="lane_plat">
+          <mxGeometry x="2690" y="34" width="400" height="122" as="geometry" />
+        </mxCell>
+        <mxCell id="s23" value="&lt;div style='font-size:13px'&gt;&lt;b&gt;&lt;b&gt;23&lt;/b&gt; &amp;nbsp;Original settings restored&lt;/b&gt;&lt;/div&gt;&lt;hr size='1' style='margin:3px 0 3px 0;border-color:#b6bec6'/&gt;&lt;div style='font-size:11px;line-height:132%'&gt;Then re-verified the same way as step 18&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d0cee2;strokeColor=#56517e;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=2;spacingBottom=2;fontSize=12;arcSize=6;" vertex="1" parent="lane_tenant">
+          <mxGeometry x="2690" y="34" width="400" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="s24" value="&lt;div style='font-size:13px'&gt;&lt;b&gt;&lt;b&gt;24&lt;/b&gt; &amp;nbsp;The gap reopens&lt;/b&gt;&lt;/div&gt;&lt;hr size='1' style='margin:3px 0 3px 0;border-color:#b6bec6'/&gt;&lt;div style='font-size:11px;line-height:132%'&gt;Back to the roadmap with its full history intact,&lt;br/&gt;ready to be planned again&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=2;spacingBottom=2;fontSize=12;arcSize=6;" vertex="1" parent="lane_plat">
+          <mxGeometry x="2690" y="234" width="400" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="a7" value="&lt;div style='font-size:13px'&gt;&lt;b&gt;Rollback executed&lt;/b&gt;&lt;/div&gt;&lt;hr size='1' style='margin:3px 0 3px 0;border-color:#b6bec6'/&gt;&lt;div style='font-size:11px;line-height:132%'&gt;who asked, what was restored, and the re-check&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=2;spacingBottom=2;fontSize=12;arcSize=6;" vertex="1" parent="lane_audit">
+          <mxGeometry x="2690" y="34" width="400" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jumpStyle=arc;jumpSize=8;strokeColor=#3a4149;strokeWidth=2.4;fontSize=11;fontColor=#3a4149;labelBackgroundColor=#ffffff;endArrow=blockThin;endFill=1;exitPerimeter=1;entryPerimeter=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="s1" target="s2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jumpStyle=arc;jumpSize=8;strokeColor=#3a4149;strokeWidth=2.4;fontSize=11;fontColor=#3a4149;labelBackgroundColor=#ffffff;endArrow=blockThin;endFill=1;exitPerimeter=1;entryPerimeter=1;exitX=1;exitY=0.35;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="s2" target="s3">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="557" y="1000" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jumpStyle=arc;jumpSize=8;strokeColor=#3a4149;strokeWidth=2.4;fontSize=11;fontColor=#3a4149;labelBackgroundColor=#ffffff;endArrow=blockThin;endFill=1;exitPerimeter=1;entryPerimeter=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="s3" target="s4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jumpStyle=arc;jumpSize=8;strokeColor=#3a4149;strokeWidth=2.4;fontSize=11;fontColor=#3a4149;labelBackgroundColor=#ffffff;endArrow=blockThin;endFill=1;exitPerimeter=1;entryPerimeter=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="s4" target="s5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jumpStyle=arc;jumpSize=8;strokeColor=#3a4149;strokeWidth=2.4;fontSize=11;fontColor=#3a4149;labelBackgroundColor=#ffffff;endArrow=blockThin;endFill=1;exitPerimeter=1;entryPerimeter=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="s5" target="s6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jumpStyle=arc;jumpSize=8;strokeColor=#3a4149;strokeWidth=2.4;fontSize=11;fontColor=#3a4149;labelBackgroundColor=#ffffff;endArrow=blockThin;endFill=1;exitPerimeter=1;entryPerimeter=1;exitX=1;exitY=0.35;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="s6" target="s7">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="987" y="1000" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e9" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jumpStyle=arc;jumpSize=8;strokeColor=#3a4149;strokeWidth=2.4;fontSize=11;fontColor=#3a4149;labelBackgroundColor=#ffffff;endArrow=blockThin;endFill=1;exitPerimeter=1;entryPerimeter=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="s7" target="s8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jumpStyle=arc;jumpSize=8;strokeColor=#3a4149;strokeWidth=2.4;fontSize=11;fontColor=#3a4149;labelBackgroundColor=#ffffff;endArrow=blockThin;endFill=1;exitPerimeter=1;entryPerimeter=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="s8" target="s9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jumpStyle=arc;jumpSize=8;strokeColor=#3a4149;strokeWidth=2.4;fontSize=11;fontColor=#3a4149;labelBackgroundColor=#ffffff;endArrow=blockThin;endFill=1;exitPerimeter=1;entryPerimeter=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="s9" target="s10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jumpStyle=arc;jumpSize=8;strokeColor=#3a4149;strokeWidth=2.4;fontSize=11;fontColor=#3a4149;labelBackgroundColor=#ffffff;endArrow=blockThin;endFill=1;exitPerimeter=1;entryPerimeter=1;exitX=1;exitY=0.35;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="s10" target="s11">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1417" y="1000" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e13" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jumpStyle=arc;jumpSize=8;strokeColor=#3a4149;strokeWidth=2.4;fontSize=11;fontColor=#3a4149;labelBackgroundColor=#ffffff;endArrow=blockThin;endFill=1;exitPerimeter=1;entryPerimeter=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="s11" target="s12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e14" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jumpStyle=arc;jumpSize=8;strokeColor=#3a4149;strokeWidth=2.4;fontSize=11;fontColor=#3a4149;labelBackgroundColor=#ffffff;endArrow=blockThin;endFill=1;exitPerimeter=1;entryPerimeter=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="s12" target="s13">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e15" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jumpStyle=arc;jumpSize=8;strokeColor=#3a4149;strokeWidth=2.4;fontSize=11;fontColor=#3a4149;labelBackgroundColor=#ffffff;endArrow=blockThin;endFill=1;exitPerimeter=1;entryPerimeter=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="s13" target="s14">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e16" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jumpStyle=arc;jumpSize=8;strokeColor=#3a4149;strokeWidth=2.4;fontSize=11;fontColor=#3a4149;labelBackgroundColor=#ffffff;endArrow=blockThin;endFill=1;exitPerimeter=1;entryPerimeter=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="s14" target="s15">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e17" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jumpStyle=arc;jumpSize=8;strokeColor=#3a4149;strokeWidth=2.4;fontSize=11;fontColor=#3a4149;labelBackgroundColor=#ffffff;endArrow=blockThin;endFill=1;exitPerimeter=1;entryPerimeter=1;exitX=1;exitY=0.35;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="s15" target="s16">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2277" y="1000" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e18" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jumpStyle=arc;jumpSize=8;strokeColor=#3a4149;strokeWidth=2.4;fontSize=11;fontColor=#3a4149;labelBackgroundColor=#ffffff;endArrow=blockThin;endFill=1;exitPerimeter=1;entryPerimeter=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="s16" target="s17">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e19" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jumpStyle=arc;jumpSize=8;strokeColor=#3a4149;strokeWidth=2.4;fontSize=11;fontColor=#3a4149;labelBackgroundColor=#ffffff;endArrow=blockThin;endFill=1;exitPerimeter=1;entryPerimeter=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="s17" target="s18">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e20" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jumpStyle=arc;jumpSize=8;strokeColor=#3a4149;strokeWidth=2.4;fontSize=11;fontColor=#3a4149;labelBackgroundColor=#ffffff;endArrow=blockThin;endFill=1;exitPerimeter=1;entryPerimeter=1;exitX=1;exitY=0.35;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="s18" target="s19">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2707" y="1000" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e21" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jumpStyle=arc;jumpSize=8;strokeColor=#3a4149;strokeWidth=2.4;fontSize=11;fontColor=#3a4149;labelBackgroundColor=#ffffff;endArrow=blockThin;endFill=1;exitPerimeter=1;entryPerimeter=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="s19" target="s20">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e22" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jumpStyle=arc;jumpSize=8;strokeColor=#b85450;strokeWidth=2.2;fontSize=11;fontColor=#b85450;labelBackgroundColor=#ffffff;endArrow=blockThin;endFill=1;exitPerimeter=1;entryPerimeter=1;dashed=1;dashPattern=6 4;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="s20" target="s21">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e23" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jumpStyle=arc;jumpSize=8;strokeColor=#b85450;strokeWidth=2.2;fontSize=11;fontColor=#b85450;labelBackgroundColor=#ffffff;endArrow=blockThin;endFill=1;exitPerimeter=1;entryPerimeter=1;dashed=1;dashPattern=6 4;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="s21" target="s22">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e24" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jumpStyle=arc;jumpSize=8;strokeColor=#b85450;strokeWidth=2.2;fontSize=11;fontColor=#b85450;labelBackgroundColor=#ffffff;endArrow=blockThin;endFill=1;exitPerimeter=1;entryPerimeter=1;dashed=1;dashPattern=6 4;exitX=1;exitY=0.35;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="s22" target="s23">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="3137" y="1000" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e25" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jumpStyle=arc;jumpSize=8;strokeColor=#b85450;strokeWidth=2.2;fontSize=11;fontColor=#b85450;labelBackgroundColor=#ffffff;endArrow=blockThin;endFill=1;exitPerimeter=1;entryPerimeter=1;dashed=1;dashPattern=6 4;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="s23" target="s24">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e26" value="rejected &amp;rarr; re-plan" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jumpStyle=arc;jumpSize=8;strokeColor=#b85450;strokeWidth=2.0;fontSize=11;fontColor=#b85450;labelBackgroundColor=#ffffff;endArrow=blockThin;endFill=1;exitPerimeter=1;entryPerimeter=1;dashed=1;dashPattern=6 4;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="s13" target="s9">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1640" y="246" />
+              <mxPoint x="1210" y="246" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e27" value="failed &amp;rarr; the gap stays open" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jumpStyle=arc;jumpSize=8;strokeColor=#b85450;strokeWidth=2.0;fontSize=11;fontColor=#b85450;labelBackgroundColor=#ffffff;endArrow=blockThin;endFill=1;exitPerimeter=1;entryPerimeter=1;dashed=1;dashPattern=6 4;exitX=0.85;exitY=0;exitDx=0;exitDy=0;entryX=0.85;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="s20" target="s18">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e28" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jumpStyle=arc;jumpSize=8;strokeColor=#7b4fa8;strokeWidth=1.4;fontSize=10;fontColor=#7b4fa8;labelBackgroundColor=#ffffff;endArrow=blockThin;endFill=1;exitPerimeter=1;entryPerimeter=1;dashed=1;dashPattern=6 4;exitX=1;exitY=0.65;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;endArrow=open;endFill=0;" edge="1" parent="1" source="s4" target="a1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="572" y="1265" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e29" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jumpStyle=arc;jumpSize=8;strokeColor=#7b4fa8;strokeWidth=1.4;fontSize=10;fontColor=#7b4fa8;labelBackgroundColor=#ffffff;endArrow=blockThin;endFill=1;exitPerimeter=1;entryPerimeter=1;dashed=1;dashPattern=6 4;exitX=1;exitY=0.65;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;endArrow=open;endFill=0;" edge="1" parent="1" source="s8" target="a2">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1002" y="1265" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e30" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jumpStyle=arc;jumpSize=8;strokeColor=#7b4fa8;strokeWidth=1.4;fontSize=10;fontColor=#7b4fa8;labelBackgroundColor=#ffffff;endArrow=blockThin;endFill=1;exitPerimeter=1;entryPerimeter=1;dashed=1;dashPattern=6 4;exitX=1;exitY=0.65;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;endArrow=open;endFill=0;" edge="1" parent="1" source="s12" target="a3">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1432" y="1265" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e31" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jumpStyle=arc;jumpSize=8;strokeColor=#7b4fa8;strokeWidth=1.4;fontSize=10;fontColor=#7b4fa8;labelBackgroundColor=#ffffff;endArrow=blockThin;endFill=1;exitPerimeter=1;entryPerimeter=1;dashed=1;dashPattern=6 4;exitX=1;exitY=0.65;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;endArrow=open;endFill=0;" edge="1" parent="1" source="s17" target="a5">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2292" y="1265" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e32" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jumpStyle=arc;jumpSize=8;strokeColor=#7b4fa8;strokeWidth=1.4;fontSize=10;fontColor=#7b4fa8;labelBackgroundColor=#ffffff;endArrow=blockThin;endFill=1;exitPerimeter=1;entryPerimeter=1;dashed=1;dashPattern=6 4;exitX=1;exitY=0.65;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;endArrow=open;endFill=0;" edge="1" parent="1" source="s20" target="a6">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2722" y="1265" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e33" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jumpStyle=arc;jumpSize=8;strokeColor=#7b4fa8;strokeWidth=1.4;fontSize=10;fontColor=#7b4fa8;labelBackgroundColor=#ffffff;endArrow=blockThin;endFill=1;exitPerimeter=1;entryPerimeter=1;dashed=1;dashPattern=6 4;exitX=1;exitY=0.65;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;endArrow=open;endFill=0;" edge="1" parent="1" source="s24" target="a7">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="3152" y="1265" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e34" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jumpStyle=arc;jumpSize=8;strokeColor=#7b4fa8;strokeWidth=1.4;fontSize=10;fontColor=#7b4fa8;labelBackgroundColor=#ffffff;endArrow=blockThin;endFill=1;exitPerimeter=1;entryPerimeter=1;dashed=1;dashPattern=6 4;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;endArrow=open;endFill=0;" edge="1" parent="1" source="s14" target="a4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="note_read" value="&lt;div style='font-size:14px'&gt;&lt;b&gt;Where the line is drawn&lt;/b&gt;&lt;/div&gt;&lt;hr size='1' style='margin:3px 0 3px 0;border-color:#b6bec6'/&gt;&lt;div style='font-size:12px;line-height:132%'&gt;Steps 1 to 12 only read from the tenant. The first write happens at step 16, after a named human has signed step 13 and after the way back has been captured at step 15.&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffcccc;strokeColor=#b85450;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=2;spacingBottom=2;fontSize=12;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry x="150" y="1570" width="1480" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="note_batch" value="&lt;div style='font-size:14px'&gt;&lt;b&gt;The same flow, many fixes&lt;/b&gt;&lt;/div&gt;&lt;hr size='1' style='margin:3px 0 3px 0;border-color:#b6bec6'/&gt;&lt;div style='font-size:12px;line-height:132%'&gt;Steps 9 to 20 run per gap. A wave of approved fixes can be queued for the customer's maintenance window and executed one task at a time, so one failure never takes the wave with it.&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=2;spacingBottom=2;fontSize=12;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry x="1660" y="1570" width="1490" height="62" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="03---End-to-end-(low-level,-with-functions)" name="03 - End-to-end (low level, with functions)">
     <mxGraphModel dx="2000" dy="1200" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="3800" pageHeight="3480" background="#ffffff" math="0" shadow="0">
       <root>
         <mxCell id="0" />
@@ -960,7 +1368,7 @@
       </root>
     </mxGraphModel>
   </diagram>
-  <diagram id="02---Scan-flow-(low-level)" name="02 - Scan flow (low level)">
+  <diagram id="04---Scan-flow-(low-level)" name="04 - Scan flow (low level)">
     <mxGraphModel dx="2000" dy="1200" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="3080" pageHeight="2560" background="#ffffff" math="0" shadow="0">
       <root>
         <mxCell id="0" />
@@ -1241,7 +1649,7 @@
       </root>
     </mxGraphModel>
   </diagram>
-  <diagram id="03---Remediation-+-safety-gates-(low-level)" name="03 - Remediation + safety gates (low level)">
+  <diagram id="05---Remediation-+-safety-gates-(low-level)" name="05 - Remediation + safety gates (low level)">
     <mxGraphModel dx="2000" dy="1200" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="3160" pageHeight="2320" background="#ffffff" math="0" shadow="0">
       <root>
         <mxCell id="0" />
@@ -1546,7 +1954,7 @@
       </root>
     </mxGraphModel>
   </diagram>
-  <diagram id="04---Executors-+-Simulation-mode-(low-level)" name="04 - Executors + Simulation mode (low level)">
+  <diagram id="06---Executors-+-Simulation-mode-(low-level)" name="06 - Executors + Simulation mode (low level)">
     <mxGraphModel dx="2000" dy="1200" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="3120" pageHeight="2000" background="#ffffff" math="0" shadow="0">
       <root>
         <mxCell id="0" />
@@ -1710,7 +2118,7 @@
       </root>
     </mxGraphModel>
   </diagram>
-  <diagram id="05---Type-map-+-method-signatures" name="05 - Type map + method signatures">
+  <diagram id="07---Type-map-+-method-signatures" name="07 - Type map + method signatures">
     <mxGraphModel dx="2000" dy="1200" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="3400" pageHeight="2260" background="#ffffff" math="0" shadow="0">
       <root>
         <mxCell id="0" />
@@ -1864,7 +2272,7 @@
       </root>
     </mxGraphModel>
   </diagram>
-  <diagram id="06---Data-model-(tables-+-columns)" name="06 - Data model (tables + columns)">
+  <diagram id="08---Data-model-(tables-+-columns)" name="08 - Data model (tables + columns)">
     <mxGraphModel dx="2000" dy="1200" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="3400" pageHeight="2160" background="#ffffff" math="0" shadow="0">
       <root>
         <mxCell id="0" />
@@ -1997,7 +2405,7 @@
       </root>
     </mxGraphModel>
   </diagram>
-  <diagram id="07---Catalog-authoring-+-workbook-import" name="07 - Catalog authoring + workbook import">
+  <diagram id="09---Catalog-authoring-+-workbook-import" name="09 - Catalog authoring + workbook import">
     <mxGraphModel dx="2000" dy="1200" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="3200" pageHeight="2100" background="#ffffff" math="0" shadow="0">
       <root>
         <mxCell id="0" />
@@ -2110,7 +2518,7 @@
       </root>
     </mxGraphModel>
   </diagram>
-  <diagram id="08---Identity,-secrets-+-audit-chain" name="08 - Identity, secrets + audit chain">
+  <diagram id="10---Identity,-secrets-+-audit-chain" name="10 - Identity, secrets + audit chain">
     <mxGraphModel dx="2000" dy="1200" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="3080" pageHeight="1900" background="#ffffff" math="0" shadow="0">
       <root>
         <mxCell id="0" />

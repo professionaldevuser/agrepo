@@ -22,7 +22,7 @@ def _step_style(fill_stroke, fontsize=12) -> str:
 
 
 def build() -> D.Page:
-    page = D.Page("00 - How it works (HLD)", width=PAGE_W, height=PAGE_H)
+    page = D.Page("How it works (HLD)", width=PAGE_W, height=PAGE_H)
 
     page.text("AG ONE Safe &mdash; how it works", 40, 18, 1400, 38, D.title(26))
     page.text(

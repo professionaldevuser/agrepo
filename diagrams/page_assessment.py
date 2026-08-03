@@ -6,7 +6,7 @@ import drawio_lib as D
 
 
 def build() -> D.Page:
-    page = D.Page("02 - Scan flow (low level)", width=3080, height=2560)
+    page = D.Page("Scan flow (low level)", width=3080, height=2560)
 
     page.text("Assessment flow &mdash; every branch, every function",
               40, 18, 1500, 32, D.title(23))

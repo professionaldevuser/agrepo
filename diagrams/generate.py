@@ -15,7 +15,9 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import drawio_lib as D  # noqa: E402
+import page_exec  # noqa: E402
 import page_hld  # noqa: E402
+import page_flow  # noqa: E402
 import page_master  # noqa: E402
 import page_assessment  # noqa: E402
 import page_remediation  # noqa: E402
@@ -26,7 +28,9 @@ import page_catalog  # noqa: E402
 import page_identity  # noqa: E402
 
 BUILDERS = [
+    page_exec,
     page_hld,
+    page_flow,
     page_master,
     page_assessment,
     page_remediation,
@@ -43,8 +47,10 @@ def main() -> int:
         os.path.dirname(os.path.abspath(__file__)), "ag-one-safe-end-to-end.drawio")
 
     mxfile = D.MxFile()
-    for module in BUILDERS:
-        mxfile.add(module.build())
+    for index, module in enumerate(BUILDERS):
+        page = module.build()
+        page.name = f"{index:02d} - {page.name}"   # numbering follows this list
+        mxfile.add(page)
     mxfile.write(out)
 
     print(f"wrote {out}")

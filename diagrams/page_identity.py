@@ -6,7 +6,7 @@ import drawio_lib as D
 
 
 def build() -> D.Page:
-    page = D.Page("08 - Identity, secrets + audit chain", width=3080, height=1900)
+    page = D.Page("Identity, secrets + audit chain", width=3080, height=1900)
 
     page.text("Multi-tenant access, secret handling and the immutable audit chain",
               40, 18, 1700, 32, D.title(23))

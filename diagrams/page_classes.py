@@ -6,7 +6,7 @@ import drawio_lib as D
 
 
 def build() -> D.Page:
-    page = D.Page("05 - Type map + method signatures", width=3400, height=2260)
+    page = D.Page("Type map + method signatures", width=3400, height=2260)
 
     page.text("Project and type map &mdash; the dependency direction is inward",
               40, 18, 1700, 32, D.title(23))
