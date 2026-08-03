@@ -220,6 +220,51 @@ def card_height(n_lines: int, header_lines: int = 1, line_px: int = 14,
 
 
 # ---------------------------------------------------------------------------
+# label measurement (approximate, used to size boxes and to catch overflow)
+# ---------------------------------------------------------------------------
+
+import html as _html  # noqa: E402
+import math as _math  # noqa: E402
+import re as _re  # noqa: E402
+
+_TAG = _re.compile(r"<[^>]+>")
+_FONT_IN_STYLE = _re.compile(r"fontSize=(\d+)")
+_FONT_IN_DIV = _re.compile(r"font-size:(\d+)px")
+
+
+def label_height(value: str, style: str, width: float) -> float:
+    """Rough rendered height of an HTML label. Deliberately pessimistic."""
+    if not value:
+        return 0.0
+    match = _FONT_IN_STYLE.search(style)
+    base_size = int(match.group(1)) if match else 12
+    usable = max(40.0, width - 18)
+    parts = _re.split(r"<hr[^>]*>", value)
+
+    def block(chunk: str, default_size: int) -> float:
+        if not chunk.strip():
+            return 0.0
+        sizes = _FONT_IN_DIV.findall(chunk)
+        size = int(sizes[0]) if sizes else default_size
+        total = 0.0
+        for line in _re.split(r"<br\s*/?>", chunk):
+            text = _html.unescape(_TAG.sub("", line)).replace("\u00a0", " ")
+            char_w = size * (0.62 if "Courier" in line else 0.52)
+            rows = max(1, _math.ceil(len(text) * char_w / usable)) if text else 1
+            total += rows * size * 1.42
+        return total
+
+    height = sum(block(part, base_size) for part in parts)
+    return height + 10 * (len(parts) - 1) + 14
+
+
+def fit(value: str, style: str, width: float, minimum: float = 0) -> int:
+    """Height that will hold the label, rounded up to a tidy multiple."""
+    needed = max(minimum, label_height(value, style, width))
+    return int(_math.ceil(needed / 2.0) * 2)
+
+
+# ---------------------------------------------------------------------------
 # model
 # ---------------------------------------------------------------------------
 
@@ -251,8 +296,10 @@ class Page:
 
     # -- public API --------------------------------------------------------
     def node(self, ident: str | None, label: str, x: int, y: int, w: int, h: int,
-             style: str, parent: str = "1", vertex_group: bool = False) -> str:
+             style: str, parent: str = "1", grow: bool = True) -> str:
         ident = ident or self._next_id("n")
+        if grow and label and not any(t in style for t in ("swimlane", "umlActor", "text;")):
+            h = max(h, fit(label, style, w))
         cell = ET.Element("mxCell", {
             "id": ident,
             "value": label,

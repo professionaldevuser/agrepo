@@ -63,7 +63,7 @@ LANE_GAP = 34
 
 
 def build() -> D.Page:
-    page = D.Page("00 - End-to-end (low level, with functions)", width=3800, height=3040)
+    page = D.Page("00 - End-to-end (low level, with functions)", width=3800, height=3480)
 
     page.text(
         "AG ONE Safe &mdash; end-to-end low-level architecture",
@@ -260,7 +260,7 @@ def build() -> D.Page:
 
     # ------------------------------------------------------------------ app
     AY, AH = 44, 250          # row 1
-    AY2, AH2 = 318, 200       # row 2
+    AY2, AH2 = 330, 200       # row 2
 
     page.node("svc_assess", D.card("AssessmentService : IAssessmentService", [
         "<b>RunAsync(ScanRequest, ct) &rarr; AssessmentResultDto</b>",
@@ -903,8 +903,42 @@ def build() -> D.Page:
     ], sub="commercial loop", mono_lines=True, line_size=9),
         col(8), TY, span(1), TH, D.box(D.EXT), parent=L["ext"])
 
-    _edges(page, gap_y, top)
+    index = _edges(page, gap_y, top)
+    _connector_key(page, index, y=lane_bounds["ext"][1] + 44)
     return page
+
+
+def _connector_key(page: D.Page, index: list[tuple[str, str]], y: int) -> None:
+    """Foot-of-page key, so the short connector labels are not a mystery."""
+    def order_key(step: str) -> tuple[int, str]:
+        digits = "".join(c for c in step if c.isdigit())
+        return int(digits or 0), step[len(step[0]) + len(digits):]
+
+    groups: dict[str, list[str]] = {"S": [], "R": [], "A": [], "C": [], "H": []}
+    for step, description in sorted(index, key=lambda pair: order_key(pair[0])):
+        groups[step[0]].append(f"<b>{step}</b>&nbsp; {description}")
+
+    titles = {
+        "S": ("Scan path", D.C_SCAN),
+        "R": ("Remediation path", D.C_REMED),
+        "A": ("Audit path", D.C_AUDIT),
+        "C": ("Catalog / import path", D.C_CATALOG),
+        "H": ("Health probe", D.C_SECRET),
+    }
+    order = ["S", "R", "A", "C", "H"]
+    widths = {"S": 1060, "R": 1060, "A": 620, "C": 620, "H": 300}
+
+    page.text("Connector key &mdash; connectors that only had a column gap to label carry the bare step id",
+              40, y - 30, 1600, 24, D.subtitle(13))
+    x = 40
+    for key in order:
+        lines = groups[key]
+        if not lines:
+            continue
+        title_text, colour = titles[key]
+        page.node(None, D.card(f"<font color='{colour}'>{title_text}</font>", lines, line_size=10),
+                  x, y, widths[key], 0, D.box(D.NEUTRAL, fontsize=11))
+        x += widths[key] + 20
 
 
 def _port(exit_x=None, exit_y=None, entry_x=None, entry_y=None) -> str:
@@ -917,7 +951,19 @@ def _port(exit_x=None, exit_y=None, entry_x=None, entry_y=None) -> str:
     return frag
 
 
-def _edges(page: D.Page, gap_y, top) -> None:
+def _edges(page: D.Page, gap_y, top) -> list[tuple[str, str]]:
+    """Draw every connector and return the (id, description) index for the key.
+
+    Connectors that run between two adjacent cards only have the 24 px column
+    gap to put a label in, so those carry the bare step id and the wording lives
+    in the index panel at the foot of the page.
+    """
+    index: list[tuple[str, str]] = []
+
+    def L(step: str, description: str, short: bool = False) -> str:
+        index.append((step, description))
+        return step if short else f"{step} {description}"
+
     # gap bands between lanes; several connectors share a band at different y
     g_uw = gap_y("ui", "web")
     g_ww = gap_y("web", "worker")
@@ -930,7 +976,7 @@ def _edges(page: D.Page, gap_y, top) -> None:
 
     # in-lane buses (free bands inside a lane, used for same-lane fan-out)
     app_top_bus = top("app") + 26
-    app_row_bus = top("app") + 306
+    app_row_bus = top("app") + 320
     eval_bus = top("eval") + 258
     exec_bus = top("exec") + 266
 
@@ -948,126 +994,138 @@ def _edges(page: D.Page, gap_y, top) -> None:
     sec = lambda extra="": D.edge(D.C_SECRET, dashed=True, extra=extra)
     uie = lambda extra="": D.edge(D.C_UI, dashed=True, extra=extra)
     fan = lambda extra="": D.edge("#9aa4ae", dashed=True, width=1.1, extra=extra)
-
     # ---------------------------------------------------------------- actors
-    E("a_eng", "c_assess", "S1 POST /Assessments/Run(tenantId, TargetLevel)", scan())
-    E("a_eng", "c_remed", "R1 POST /Remediation/Plan &bull; DryRun &bull; Execute &bull; Rollback", remed())
-    E("a_ciso", "c_appr", "R9 POST /Approvals/Decide(requestId, Approved, comment)", remed())
-    E("a_aud", "c_audit", "A1 GET /Audit &bull; POST VerifyChain", aud())
-    E("a_eng", "c_cat", "C1 POST /Catalog/LoadPacks &bull; ImportWorkbook", cat())
-    E("c_assess", "browser", "S2 302 &rarr; poll GET Status(id)", uie())
+    E("a_eng", "c_assess", L("S1", "POST /Assessments/Run(tenantId, TargetLevel)"), scan())
+    E("a_eng", "c_remed", L("R1", "POST /Remediation/Plan &bull; DryRun &bull; RequestApproval &bull; Execute &bull; Rollback"), remed())
+    E("a_ciso", "c_appr", L("R9", "POST /Approvals/Decide(requestId, Approved, comment)"), remed())
+    E("a_aud", "c_audit", L("A1", "GET /Audit &bull; POST VerifyChain"), aud())
+    E("a_eng", "c_cat", L("C1", "POST /Catalog/LoadPacks &bull; ImportWorkbook"), cat())
+    E("c_assess", "browser", L("S2", "302 &rarr; the page polls GET Status(id)"), uie())
 
     # ------------------------------------------------------------ scan path
-    E("c_assess", "q_scan", "S3 Enqueue(ScanRequest)", scan())
-    E("q_scan", "w_scan", "S4 ReadAllAsync(ct)", scan())
-    E("w_scan", "svc_assess", "S5 IAssessmentService.RunAsync(req, ct)", scan())
+    E("c_assess", "q_scan", L("S3", "IScanQueue.Enqueue(ScanRequest)"), scan())
+    E("q_scan", "w_scan", L("S4", "ReadAllAsync(ct)"), scan())
+    E("w_scan", "svc_assess", L("S5", "IAssessmentService.RunAsync(req, ct)"), scan())
 
-    E("svc_assess", "db", "S6 LoadControlsAsync &mdash; enabled controls + actions + assertion rules",
+    E("svc_assess", "db",
+      L("S6", "LoadControlsAsync &mdash; enabled controls + actions + assertion rules", short=True),
       scan(_port(0.25, 1, 0.15, 0)), waypoints=[(185, g_ei - 10)])
-    E("db", "sql_cat", "S7 EF Core query", scan(_port(0.3, 1, 0.3, 0)))
+    E("db", "sql_cat", L("S7", "EF Core query"), scan(_port(0.3, 1, 0.3, 0)))
     E("svc_assess", "registry",
-      "S8 registry.For(action.ExecutorType).ExecuteAsync(ExecutionRequest)",
+      L("S8", "registry.For(action.ExecutorType).ExecuteAsync(ExecutionRequest)", short=True),
       scan(_port(0.75, 1, 0.75, 0)))
 
     for target in ("ps_exec", "graph_exec", "arm_exec", "arg_exec", "http_exec", "man_exec"):
         E("registry", target, "", fan(_port(0.5, 1, 0.5, 1)),
           waypoints=[(280, exec_bus)])
 
-    E("ps_exec", "exo_ext", "S9 pwsh child process &mdash; Live", ext(_port(0.5, 1, 0.5, 0)))
-    E("ps_exec", "emulator", "S9a Simulation", ext_d(_port(1, 0.9, 0, 0.3)),
+    E("ps_exec", "exo_ext", L("S9", "pwsh child process &mdash; Live"), ext(_port(0.5, 1, 0.5, 0)))
+    E("ps_exec", "emulator", L("S9a", "Simulation mode", short=True), ext_d(_port(1, 0.9, 0, 0.3)),
       waypoints=[(HW_A, top("exec") + 240)])
-    E("seed", "emulator", "S9b read state / merge write verbs", ext_d(_port(0.5, 1, 0, 0.75)),
+    E("seed", "emulator", L("S9b", "read state, merge write verbs back", short=True),
+      ext_d(_port(0.5, 1, 0, 0.75)),
       waypoints=[(HW_A + 8, g_dx + 8), (HW_A + 8, top("exec") + 352)])
-    E("graph_exec", "graph_ext", "S10 GET {path}", ext(_port(0.5, 1, 0.5, 0)))
-    E("arm_exec", "arm_ext", "S11 ARM REST via Lighthouse", ext(_port(0.5, 1, 0.5, 0)))
-    E("arg_exec", "arg_ext", "S12 POST KQL query", ext(_port(0.5, 1, 0.5, 0)))
-    E("http_exec", "partner_ext", "S13 partner API call", ext(_port(0.5, 1, 0.5, 0)))
+    E("graph_exec", "graph_ext", L("S10", "GET {path}"), ext(_port(0.5, 1, 0.5, 0)))
+    E("arm_exec", "arm_ext", L("S11", "ARM REST via Lighthouse"), ext(_port(0.5, 1, 0.5, 0)))
+    E("arg_exec", "arg_ext", L("S12", "POST KQL query"), ext(_port(0.5, 1, 0.5, 0)))
+    E("http_exec", "partner_ext", L("S13", "partner API call"), ext(_port(0.5, 1, 0.5, 0)))
 
-    E("graph_exec", "tok_prov", "S14 GetTokenAsync(tenantId, resource)",
-      sec(_port(0.5, 0, 0.15, 1)), waypoints=[(1088, g_dx - 10), (HW_C, g_dx - 10), (HW_C, g_id + 10)])
-    E("tok_prov", "entra_ext", "S15 client credentials + admin consent",
+    E("graph_exec", "tok_prov", L("S14", "GetTokenAsync(tenantId, resource)", short=True),
+      sec(_port(0.5, 0, 0.15, 1)),
+      waypoints=[(1088, g_dx - 10), (HW_C, g_dx - 10), (HW_C, g_id + 10)])
+    E("tok_prov", "entra_ext", L("S15", "client credentials + admin consent per tenant", short=True),
       sec(_port(0.05, 1, 0.05, 0)), waypoints=[(HW_C, g_id), (HW_C, g_xt)])
-    E("kv_prov", "kv_store", "secret URI &rarr; value", sec(_port(0.5, 1, 0.5, 0)))
-    E("kv_prov", "ps_exec", "S9c secret injected as an env var on the child process",
+    E("kv_prov", "kv_store", L("S15a", "secret URI &rarr; value"), sec(_port(0.5, 1, 0.5, 0)))
+    E("kv_prov", "ps_exec",
+      L("S15b", "secret injected as an env var on the child process", short=True),
       sec(_port(0.1, 1, 0.85, 0)), waypoints=[(HW_A - 8, g_id - 10), (HW_A - 8, g_dx - 10)])
 
     E("ps_exec", "svc_assess",
-      "S16 ExecutionResult { Success, Json, Transcript, DurationMs, ExitCode }",
+      L("S16", "ExecutionResult { Success, Json, Transcript, DurationMs, ExitCode }", short=True),
       scan(_port(0.15, 0, 0.9, 1)), waypoints=[(HW_A - 8, g_dx + 10), (HW_A - 8, g_ae + 10)])
 
-    E("svc_assess", "ev_eval", "S17 Evaluate(json, rules, AssertionLogic)",
+    E("svc_assess", "ev_eval", L("S17", "Evaluate(json, rules, AssertionLogic)"),
       scan(_port(0.5, 1, 0.3, 0)))
-    E("ev_eval", "ev_path", "S18 Resolve(path)", scan(_port(1, 0.35, 0, 0.35)))
-    E("ev_eval", "ev_ops", "S19 operator", scan(_port(0.6, 1, 0.5, 1)),
-      waypoints=[(760, eval_bus)])
-    E("ev_eval", "ev_msg", "S20 Format(failure, hint)", scan(_port(0.75, 1, 0.5, 1)),
-      waypoints=[(790, eval_bus + 6)])
-    E("ev_eval", "svc_assess", "S21 Outcome &bull; Reason &bull; RequiredAction",
+    E("ev_eval", "ev_path", L("S18", "Resolve(root, rule.Path)", short=True),
+      scan(_port(1, 0.35, 0, 0.35)))
+    E("ev_eval", "ev_ops", L("S19", "apply rule.Operator", short=True),
+      scan(_port(0.6, 1, 0.5, 1)), waypoints=[(760, eval_bus)])
+    E("ev_eval", "ev_msg", L("S20", "Format(rule.FailureMessage) + rule.Hint", short=True),
+      scan(_port(0.75, 1, 0.5, 1)), waypoints=[(790, eval_bus + 6)])
+    E("ev_eval", "svc_assess", L("S21", "Outcome &bull; Reason &bull; RequiredAction"),
       scan_d(_port(0.1, 0, 0.62, 1)))
-    E("svc_assess", "ev_score", "S22 Compute(results) &rarr; posture", scan(_port(0.9, 1, 0.5, 0)),
-      waypoints=[(432, g_ae - 10)])
-    E("svc_assess", "db", "S23 PersistResultsAsync + UpsertFindingsAsync",
+    E("svc_assess", "ev_score", L("S22", "Compute(results) &rarr; posture"),
+      scan(_port(0.9, 1, 0.5, 0)), waypoints=[(432, g_ae - 10)])
+    E("svc_assess", "db", L("S23", "PersistResultsAsync + UpsertFindingsAsync", short=True),
       scan(_port(0.5, 1, 0.5, 0)), waypoints=[(280, g_ei + 4)])
-    E("db", "sql_ops", "S24 ControlResults (immutable) + Findings", scan(_port(0.7, 1, 0.3, 0)))
+    E("db", "sql_ops", L("S24", "ControlResults (immutable) + Findings"), scan(_port(0.7, 1, 0.3, 0)))
 
     # --------------------------------------------------------- audit path
-    E("svc_assess", "ev_audit", "A2 AppendAsync(AssessmentStarted / AssessmentCompleted)",
+    E("svc_assess", "ev_audit", L("A2", "AppendAsync(AssessmentStarted / AssessmentCompleted)"),
       aud(_port(0.97, 1, 0.5, 0)), waypoints=[(451, g_ae - 4)])
-    E("ev_audit", "db", "A3 append-only insert", aud(_port(0.2, 1, 0.85, 0)),
+    E("ev_audit", "db", L("A3", "append-only insert"), aud(_port(0.2, 1, 0.85, 0)),
       waypoints=[(2994, g_ei + 12)])
-    E("db", "sql_audit", "A4 AuditLogEntries (PreviousHash, Hash)", aud(_port(0.9, 1, 0.5, 0)))
-    E("ev_audit", "purview_mirror", "A5 MirrorAsync(entry)", aud(_port(0.6, 1, 0.6, 0)))
-    E("purview_mirror", "purview_ext", "A6 mirror into the customer's immutable log",
+    E("db", "sql_audit", L("A4", "AuditLogEntries (PreviousHash, Hash)"), aud(_port(0.9, 1, 0.5, 0)))
+    E("ev_audit", "purview_mirror", L("A5", "MirrorAsync(entry)"), aud(_port(0.6, 1, 0.6, 0)))
+    E("purview_mirror", "purview_ext",
+      L("A6", "mirror into the customer's immutable log", short=True),
       aud(_port(0.05, 1, 0.05, 0)), waypoints=[(HW_D, g_id), (HW_D, g_xt)])
 
     # --------------------------------------------------- remediation path
-    E("c_remed", "svc_remed", "R2 PlanAsync(findingId, ct)", remed(_port(0.5, 1, 0.5, 0)),
+    E("c_remed", "svc_remed", L("R2", "PlanAsync(findingId, ct)"), remed(_port(0.5, 1, 0.5, 0)),
       waypoints=[(1492, g_wa)])
-    E("c_appr", "appr_svc", "R10 RecordDecisionAsync(requestId, decision, approverId)",
+    E("c_appr", "appr_svc", L("R10", "RecordDecisionAsync(requestId, decision, approverId)"),
       remed(_port(0.5, 1, 0.5, 0)))
-    E("svc_remed", "agent", "R3 PlanAsync(finding, ct)", remed(_port(1, 0.3, 0, 0.3)))
-    E("agent", "blast", "R4 Analyze(evidence, parameters)", remed(_port(1, 0.35, 0, 0.35)))
-    E("agent", "policy", "R5 RequiresApproval / RequiredSignatures",
+    E("svc_remed", "agent", L("R3", "IRemediationAgent.PlanAsync(finding, ct)", short=True),
+      remed(_port(1, 0.3, 0, 0.3)))
+    E("agent", "blast", L("R4", "Analyze(evidence, parameters)", short=True),
+      remed(_port(1, 0.35, 0, 0.35)))
+    E("agent", "policy", L("R5", "RequiresApproval / RequiredSignatures", short=True),
       remed(_port(0.5, 1, 0.5, 0)), waypoints=[(1896, app_row_bus)])
-    E("policy", "gates", "R6 thresholds", remed(_port(1, 0.5, 0, 0.79)))
-    E("blast", "gates", "R7 blast radius &gt; 250 &rarr; +1 approver",
+    E("policy", "gates", L("R6", "gate thresholds", short=True), remed(_port(1, 0.5, 0, 0.79)))
+    E("blast", "gates", L("R7", "blast radius &gt; 250 &rarr; +1 approver", short=True),
       remed(_port(0.5, 1, 0, 0.55)), waypoints=[(1700, app_row_bus)])
-    E("svc_remed", "param", "R8 Render(payload, parameters) + sanitise",
+    E("svc_remed", "param", L("R8", "Render(payload, parameters) + sanitise", short=True),
       remed(_port(0.6, 1, 0.5, 0)), waypoints=[(1088, app_row_bus)])
-    E("appr_svc", "svc_remed", "R11 IsSatisfied(request) &rarr; execution unlocked",
+    E("appr_svc", "svc_remed", L("R11", "IsSatisfied(request) &rarr; execution unlocked", short=True),
       remed_d(_port(0.5, 0, 0.25, 0)), waypoints=[(1896, app_top_bus), (589, app_top_bus)])
-    E("svc_remed", "snap_svc", "R12 CaptureAsync(task) &rarr; SHA-256 snapshot",
+    E("svc_remed", "snap_svc", L("R12", "CaptureAsync(task) &rarr; SHA-256 snapshot", short=True),
       remed(_port(0.25, 1, 0.25, 0)))
-    E("snap_svc", "db", "R13 ConfigurationSnapshot { Payload, Sha256 }",
+    E("snap_svc", "db", L("R13", "ConfigurationSnapshot { Payload, Sha256 }", short=True),
       remed(_port(0.95, 1, 0.95, 0)), waypoints=[(HW_A + 8, g_ae - 4), (HW_A + 8, g_ei - 4)])
     E("svc_remed", "registry",
-      "R14 ExecuteAsync &mdash; DryRun &rarr; Snapshot &rarr; Remediate &rarr; Rollback",
-      remed(_port(0, 0.9, 0.3, 0)), waypoints=[(200, top("app") + 269)])
-    E("svc_remed", "svc_assess", "R15 RunForControlAsync(control) &mdash; verification re-scan",
+      L("R14", "ExecuteAsync &mdash; DryRun &rarr; Snapshot &rarr; Remediate &rarr; Rollback", short=True),
+      remed(_port(0.05, 1, 0.3, 0)),
+      waypoints=[(513, top("app") + 320), (200, top("app") + 320)])
+    E("svc_remed", "svc_assess",
+      L("R15", "RunForControlAsync(control) &mdash; verification re-scan", short=True),
       remed(_port(0, 0.72, 1, 0.72)))
-    E("w_win", "svc_remed", "R16 ExecuteAsync(taskId) inside the maintenance window",
+    E("w_win", "svc_remed", L("R16", "ExecuteAsync(taskId) inside the maintenance window"),
       remed(_port(0.35, 1, 0.75, 0)))
-    E("db", "sql_remed", "R17 tasks, executions, approvals, snapshots, escalations",
+    E("db", "sql_remed", L("R17", "tasks, executions, approvals, snapshots, escalations"),
       remed(_port(0.55, 1, 0.4, 0)))
-    E("pax_client", "pax_ext", "R18 CreateQuoteAsync(sku, seats)",
+    E("pax_client", "pax_ext", L("R18", "CreateQuoteAsync(sku, seats)", short=True),
       remed(_port(0.1, 1, 0.1, 0)), waypoints=[(HW_E, g_id), (HW_E, g_xt)])
 
     # ------------------------------------------------------- catalog path
-    E("c_cat", "cat_loader", "C2 LoadPacksAsync(App_Data/catalog/*.json)",
+    E("c_cat", "cat_loader", L("C2", "LoadPacksAsync(App_Data/catalog/*.json)", short=True),
       cat(_port(0.5, 1, 0.5, 0)), waypoints=[(2704, g_ww), (HW_D, g_ww), (HW_D, g_ei - 18)])
-    E("packs", "cat_loader", "C3 read packs", cat(_port(0.3, 0, 0.85, 1)))
-    E("cat_loader", "db", "C4 upsert on (Benchmark, VendorReference)", cat(_port(0, 0.5, 1, 0.5)))
-    E("cat_loader", "seed", "C5 EmulatorSeedMerger.Merge(emulatorState)",
+    E("packs", "cat_loader", L("C3", "read the packs"), cat(_port(0.3, 0, 0.85, 1)))
+    E("cat_loader", "db", L("C4", "upsert on (Benchmark, VendorReference)", short=True),
+      cat(_port(0, 0.5, 1, 0.5)))
+    E("cat_loader", "seed", L("C5", "EmulatorSeedMerger.Merge(emulatorState)"),
       cat(_port(0.7, 1, 0.5, 0)), waypoints=[(1200, g_id - 12), (3108, g_id - 12)])
-    E("c_cat", "importer", "C6 ImportWorkbook(IFormFile)",
+    E("c_cat", "importer", L("C6", "ImportWorkbook(IFormFile)", short=True),
       cat(_port(0.4, 1, 0.5, 0)), waypoints=[(2650, g_ww - 12), (HW_D - 14, g_ww - 12),
                                              (HW_D - 14, g_ei - 26), (1492, g_ei - 26)])
-    E("workbook", "importer", "C7 read .xlsx", cat(_port(0.5, 0, 0.15, 1)),
+    E("workbook", "importer", L("C7", "read the .xlsx"), cat(_port(0.5, 0, 0.15, 1)),
       waypoints=[(3400, g_id - 24), (1350, g_id - 24)])
-    E("importer", "db", "C8 upsert inventory + NIST mapping, assertions left to an engineer",
-      cat(_port(0, 0.85, 1, 0.85)))
+    E("importer", "sql_cat",
+      L("C8", "upsert inventory + NIST mapping; assertions stay an engineering step", short=True),
+      cat(_port(0.5, 1, 0.8, 0)), waypoints=[(1492, g_id + 12), (720, g_id + 12)])
 
     # ------------------------------------------------------------- health
-    E("probe", "registry", "H1 IsAvailableAsync(ct) per workload",
+    E("probe", "registry", L("H1", "IsAvailableAsync(ct) per workload", short=True),
       sec(_port(0.1, 1, 0.15, 0)), waypoints=[(150, g_id - 12)])
 
+    return index
