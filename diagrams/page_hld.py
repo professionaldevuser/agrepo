@@ -1,15 +1,10 @@
-"""Page 0 - high-level design: how AG ONE Safe works, on one canvas.
-
-Deliberately no method names, no columns and no request descriptors. This page
-answers "what is it, what does it talk to, and how does a gap become a verified
-fix"; every other page in the file answers "how, exactly".
-"""
+"""Page 1 - high-level design: marketplace, the SAFE deployment, and the tenant."""
 
 from __future__ import annotations
 
 import drawio_lib as D
 
-PAGE_W, PAGE_H = 2600, 1780
+PAGE_W = 3040
 
 
 def _step_style(fill_stroke, fontsize=12) -> str:
@@ -22,326 +17,293 @@ def _step_style(fill_stroke, fontsize=12) -> str:
 
 
 def build() -> D.Page:
-    page = D.Page("How it works (HLD)", width=PAGE_W, height=PAGE_H)
+    page = D.Page("How it works (HLD)", width=PAGE_W, height=2200)
 
-    page.text("AG ONE Safe &mdash; how it works", 40, 18, 1400, 38, D.title(26))
+    page.text("AG ONE SAFE &mdash; high-level design", 40, 18, 1500, 38, D.title(27))
     page.text(
-        "Traditional GRC tooling stops at a report. AG ONE Safe closes the loop: it measures a customer tenant against the "
-        "CIS benchmarks, turns the gaps into a prioritised roadmap, plans the fix, gets a human to sign it, applies it inside "
-        "the tenant, and proves it worked &mdash; with a rollback point taken before every change.",
-        40, 58, 2200, 52, D.subtitle(13))
+        "Two deployments, one journey: the <b>AG ONE Marketplace</b> sells the product, creates the tenant and sets the "
+        "tier; <b>AG ONE SAFE</b> is a separate app service that onboards the customer's Entra tenant, assesses them "
+        "against the shared control library, and remediates &mdash; advisory first, agentic with an Approver's signature. "
+        "One SAFE database holds every tenant, segregated by tenant and tier.",
+        40, 60, 2500, 60, D.subtitle(13))
 
-    # ------------------------------------------------------------ the loop
-    page.text("The loop", 40, 126, 400, 24, D.subtitle(15))
+    # ------------------------------------------------------------- the loop
+    page.text("The journey", 40, 132, 400, 24, D.subtitle(15))
 
     steps = [
-        ("1 &nbsp;Onboard the tenant", D.UI, [
-            "Admin consent, scoped to the",
-            "controls that are switched on",
-            "Credential goes to Key Vault",
+        ("1 &nbsp;Subscribe (Marketplace)", D.UI, [
+            "Customer chooses AG ONE SAFE and a tier",
+            "Subscription creates the tenant, sets the",
+            "entitlement, and lists the product",
         ]),
-        ("2 &nbsp;Baseline scan", D.APP, [
-            "Every enabled CIS control is",
-            "checked, read-only, in parallel",
-            "Minutes, not days",
+        ("2 &nbsp;Launch (hand-off)", D.UI, [
+            "Launching from AG ONE opens the SAFE app",
+            "service, carrying the tenant, the tier and",
+            "the signed-in user's role",
         ]),
-        ("3 &nbsp;Gap analysis + roadmap", D.APP, [
-            "Severity-weighted posture score",
-            "Each gap carries a plain-English",
-            "reason and the required action",
+        ("3 &nbsp;Connect + consent", D.INFRA, [
+            "Connector to the customer's Entra ID",
+            "Admin consents to a permission set built",
+            "from the controls the tier includes",
         ]),
-        ("4 &nbsp;Plan + blast radius", D.WORKER, [
-            "The agent writes the fix and",
-            "shows what it will touch",
-            "Rehearsed first, nothing written",
+        ("4 &nbsp;Load the control scope", D.INFRA, [
+            "Predefined library, already in the database",
+            "Filtered by tier; grouped by category;",
+            "each control carries its execution type",
         ]),
-        ("5 &nbsp;Human approval", D.GATE, [
-            "One signature, or two distinct",
-            "approvers for a critical or",
-            "destructive change",
+        ("5 &nbsp;Assess", D.APP, [
+            "Each control runs by its type &mdash; PowerShell,",
+            "Graph API or MCP &mdash; read-only",
+            "Pass / Fail with the reason and the evidence",
         ]),
-        ("6 &nbsp;Fix applied in the tenant", D.EXEC, [
-            "Current state snapshotted and",
-            "hashed <u>before</u> the change",
-            "Inside the maintenance window",
+        ("6 &nbsp;Remediate", D.GATE, [
+            "<b>Advisory</b>: AI-written guidance, no change",
+            "<b>Agentic</b>: AI plan &rarr; Approver signs &rarr;",
+            "applied with a rollback point held",
         ]),
-        ("7 &nbsp;Verification re-scan", D.PASS, [
-            "The tenant decides, not the",
-            "agent: the control is re-checked",
-            "and only then marked verified",
-        ]),
-        ("8 &nbsp;Rollback if needed", D.WARN, [
-            "The snapshot is replayed through",
-            "the same connector, and refused",
-            "if the state has drifted since",
+        ("7 &nbsp;Report", D.PASS, [
+            "Posture by tier, category and framework",
+            "Pass/fail per control with its reason",
+            "Downloadable evidence pack",
         ]),
     ]
-
-    x, w, gap = 40, 300, 12
-    labels = [D.card(title, lines, line_size=11, title_size=13) for title, _, lines in steps]
+    x, w, gap = 40, 410, 12
+    labels = [D.card(t, lines, line_size=11, title_size=13) for t, _, lines in steps]
     step_h = max(D.fit(label, _step_style(D.UI), w) for label in labels)
     ids = []
     for index, ((title, palette, _), label) in enumerate(zip(steps, labels)):
-        ids.append(page.node(f"step{index}", label, x + index * (w + gap), 156, w, step_h,
+        ids.append(page.node(f"jn{index}", label, x + index * (w + gap), 162, w, step_h,
                              _step_style(palette), grow=False))
+    for index in range(len(steps) - 1):
+        page.edge(ids[index], ids[index + 1], "", D.edge("#3a4149", width=2.0))
 
-    audit_y = 156 + step_h + 52
+    audit_y = 162 + step_h + 46
     page.node("audit_bar", D.card(
-        "Every step above writes to the same append-only, hash-chained audit log",
-        ["Who did it, what ran, what it returned, who approved it &mdash; each entry sealed with the SHA-256 of the one before it, "
-         "and mirrored into the customer's own immutable log. <b>The compliance evidence is a by-product of doing the work, "
-         "not a separate exercise.</b>"],
+        "Every step above writes to the same append-only, hash-chained audit trail",
+        ["Who did it, what ran, what came back, who approved it, what changed and what was restored &mdash; each entry "
+         "sealed with the fingerprint of the one before it. <b>The evidence in the report is a by-product of doing the "
+         "work, not a separate exercise.</b>"],
         line_size=12, title_size=14),
-        40, audit_y, 8 * w + 7 * gap, 96, D.box(D.EVAL, fontsize=12))
-    bar_w = 8 * w + 7 * gap
+        40, audit_y, 7 * w + 6 * gap, 86, D.box(D.EVAL, fontsize=12))
+    bar_w = 7 * w + 6 * gap
     for index, ident in enumerate(ids):
-        # drop straight into the bar under its own step, rather than all eight
-        # arrows converging on the bar's midpoint
         entry_x = round((index * (w + gap) + w / 2) / bar_w, 3)
         page.edge(ident, "audit_bar", "", D.edge(
             D.C_AUDIT, dashed=True, width=1.2,
             extra="exitX=0.5;exitY=1;exitDx=0;exitDy=0;"
-                  f"entryX={entry_x};entryY=0;entryDx=0;entryDy=0;"
-                  "endArrow=open;endFill=0;"))
+                  f"entryX={entry_x};entryY=0;entryDx=0;entryDy=0;endArrow=open;endFill=0;"))
 
-    # ------------------------------------------------------- container view
+    # ---------------------------------------------------------- the pieces
     top = audit_y + 150
     page.text("The pieces", 40, top - 34, 400, 24, D.subtitle(15))
 
-    people = page.node("people", "People", 40, top, 360, 300,
+    people = page.node("people", "Customer users &mdash; two roles", 40, top, 420, 340,
                        D.group("#ffffff", "#6c8ebf", 13))
-    page.node("a_ciso", "CISO", 56, 56, 34, 62, D.actor(12), parent=people)
-    page.node("a_eng", "Engineer", 163, 56, 34, 62, D.actor(12), parent=people)
-    page.node("a_aud", "Auditor", 270, 56, 34, 62, D.actor(12), parent=people)
-    page.node("people_note",
-              "<div style='font-size:11px;line-height:136%'>The <b>engineer</b> onboards tenants, runs scans and "
-              "plans fixes. The <b>CISO</b> signs a fix and can order a rollback. The <b>auditor</b> reads the "
-              "evidence and can verify the log, and can do nothing else.<br/>One deployment serves every customer "
-              "tenant, and the role is enforced on every screen.</div>",
-              20, 156, 320, 128, D.note(11), parent=people)
+    page.node("a_admin", "Admin", 90, 56, 34, 62, D.actor(13), parent=people)
+    page.node("a_appr", "Approver", 260, 56, 34, 62, D.actor(13), parent=people)
+    page.node("roles_note",
+              "<div style='font-size:11px;line-height:138%'><b>Admin</b> &mdash; connects the tenant and consents, "
+              "loads the control scope, <b>runs the assessment</b>, reads results, asks for advisory or agentic "
+              "remediation, downloads reports.<br/><br/><b>Approver</b> &mdash; reviews what an agentic fix will change "
+              "and signs or rejects it. Nothing agentic reaches the tenant without that signature, and an Admin cannot "
+              "approve their own request.</div>",
+              20, 150, 380, 170, D.note(11), parent=people)
+
+    mkt = page.node("marketplace", "AG ONE Marketplace &nbsp;&mdash;&nbsp; existing platform", 500, top, 620, 340,
+                    D.group("#ffffff", "#9673a6", 13))
+    page.node("m_catalog", D.card("Product catalogue", [
+        "AG ONE SAFE listed with its three tiers",
+    ], line_size=11, title_size=13), 24, 52, 572, 62, D.box(D.EVAL, fontsize=12), parent=mkt)
+    page.node("m_sub", D.card("Subscription", [
+        "Purchase creates the <b>tenant</b> and records the",
+        "<b>tier entitlement</b> and the subscription state",
+    ], line_size=11, title_size=13), 24, 130, 572, 76, D.box(D.EVAL, fontsize=12), parent=mkt)
+    page.node("m_launch", D.card("Product launcher", [
+        "\"AG ONE SAFE\" appears in the customer's",
+        "dashboard; launching hands off to the SAFE",
+        "app service with tenant, tier and role",
+    ], line_size=11, title_size=13), 24, 222, 572, 90, D.box(D.EVAL, fontsize=12), parent=mkt)
 
     plat = page.node("platform",
-                     "AG ONE Safe platform &nbsp;&mdash;&nbsp; ASP.NET Core 8, one multi-tenant deployment",
-                     440, top, 1400, 620, D.group("#ffffff", "#82b366", 14))
+                     "AG ONE SAFE &nbsp;&mdash;&nbsp; separate app service deployment (ASP.NET Core 8), multi-tenant",
+                     1160, top, 1420, 690, D.group("#ffffff", "#82b366", 14))
 
     def inner(ident, title, lines, lx, ly, lw, lh, palette):
         return page.node(ident, D.card(title, lines, line_size=11, title_size=13),
                          lx, ly, lw, lh, D.box(palette, fontsize=12), parent=plat)
 
+    # column 0 ends with the connectors, so the arrow into the customer tenant
+    # below is a straight vertical line
     inner("p_web", "Web UI + API", [
-        "Where a scan is started, a gap is read,",
-        "a fix is planned and an approval is signed.",
-        "Role-gated, and it never writes to a",
-        "customer tenant itself.",
-    ], 24, 52, 430, 130, D.UI)
+        "Where the tenant is connected, the scope is",
+        "confirmed, the assessment is run, results are",
+        "read, remediation is requested and signed, and",
+        "reports are downloaded. Role-gated: Admin or",
+        "Approver.",
+    ], 24, 52, 430, 150, D.UI)
 
-    inner("p_engine", "Scan engine", [
-        "Runs each control's own check, applies that",
-        "control's own pass/fail rules, and records the",
-        "verdict with a written reason.",
-        "<b>It knows nothing about any specific control</b> &mdash;",
-        "which is why the 600th control is an insert.",
-    ], 24, 212, 430, 160, D.APP)
+    inner("p_engine", "Assessment engine", [
+        "Runs each control's own check by its type and",
+        "applies that control's own pass/fail rules.",
+        "Records the verdict, the reason and the",
+        "evidence. <b>Knows nothing about any specific",
+        "control</b> &mdash; which is why 117 becomes 600",
+        "without touching it.",
+    ], 24, 232, 430, 170, D.APP)
 
-    inner("p_agent", "Remediation agent + safety gates", [
-        "Writes the fix, previews what it will touch,",
-        "decides how many approvals it needs, takes a",
-        "rollback point, applies the change, re-scans to",
-        "prove it, and rolls back on request.",
-        "Rules-based today; an AI planner can replace it",
-        "behind the same gates.",
-    ], 24, 402, 430, 175, D.WORKER)
+    inner("p_conn", "Connectors &mdash; by control type", [
+        "<b>PowerShell</b> Exchange Online, Teams,",
+        "SharePoint (out of process, hard timeout)",
+        "<b>Graph API</b> Entra ID, policies, devices",
+        "<b>MCP</b> tool calls to MCP-exposed services",
+        "Azure Resource Manager and partner APIs use the",
+        "same contract; a new provider is one class.",
+    ], 24, 432, 430, 190, D.EXEC)
 
-    inner("p_catalog", "Control catalog &mdash; data, not code", [
-        "One row per CIS control: the benchmark metadata,",
-        "the auditor's verbatim wording, the check to run,",
-        "and the rules that turn the answer into pass or fail.",
-        "Ships with 59 curated controls; the customer's",
-        "workbook imports the rest of the inventory.",
-    ], 484, 52, 430, 160, D.INFRA)
+    inner("p_library", "Control library (data, not code)", [
+        "117 CIS-aligned controls, mapped to NIST, held",
+        "once and reused for every customer.",
+        "Each row carries its <b>category</b>, its <b>execution",
+        "type</b> (PowerShell / Graph API / MCP), the check",
+        "to run, the rules that decide pass or fail, and",
+        "the remediation and rollback payloads.",
+    ], 484, 52, 430, 170, D.INFRA)
 
-    inner("p_exec", "Connectors to the tenant", [
-        "PowerShell (Exchange Online, Teams, SharePoint),",
-        "Microsoft Graph, Azure Resource Manager,",
-        "Azure Resource Graph, partner APIs, and",
-        "\"manual\" for what cannot be automated yet.",
-        "Supporting a new one is a single class.",
-    ], 484, 242, 430, 160, D.EXEC)
+    inner("p_remed", "Remediation orchestrator", [
+        "<b>Advisory</b> &mdash; asks the AI for guidance and",
+        "steps; writes nothing to the tenant.",
+        "<b>Agentic</b> &mdash; takes the AI's plan, enforces the",
+        "approval gates, captures the rollback point,",
+        "applies the change, re-assesses the control,",
+        "and rolls back on request.",
+    ], 484, 252, 430, 190, D.GATE)
+
+    inner("p_reports", "Reporting", [
+        "Posture by tier, category and framework;",
+        "pass/fail per control with its reason; what was",
+        "advised, changed, verified or rolled back.",
+        "Downloadable evidence pack for an auditor.",
+    ], 484, 472, 430, 150, D.PASS)
+
+    inner("p_tenancy", "Tenancy + entitlement", [
+        "One deployment, every customer. Each request is",
+        "scoped to its tenant, and the tier decides which",
+        "controls and which capabilities are in scope:",
+        "assess (T1), advise (T2), act (T3).",
+    ], 944, 52, 430, 150, D.WORKER)
 
     inner("p_workers", "Background workers", [
-        "Scans run off the request, so a 500-control",
-        "baseline finishes in about a minute of wall time.",
-        "Batched fixes wait for the tenant's",
-        "maintenance window and run task by task.",
-    ], 484, 432, 430, 145, D.WORKER)
-
-    inner("p_report", "Posture, roadmap + evidence", [
-        "Severity-weighted score rather than a control",
-        "count, gap analysis a CISO can read, CIS &rarr; NIST",
-        "CSF v2 coverage, and exportable evidence per",
-        "control: the outcome, the reason, and the exact",
-        "command that produced it.",
-    ], 944, 52, 430, 160, D.EVAL)
+        "Assessments run off the request thread;",
+        "scheduled re-assessment per tenant; approved",
+        "agentic fixes wait for the maintenance window",
+        "and run one task at a time.",
+    ], 944, 232, 430, 150, D.WORKER)
 
     inner("p_sim", "Simulated tenant", [
-        "The same catalog checks and fixes can run",
-        "against a per-tenant state file instead of a real",
-        "customer, and that state really changes.",
-        "So the whole loop &mdash; fail, fix, verify, roll back &mdash;",
-        "is demonstrable in a sales meeting and testable",
-        "in CI, with no customer tenant involved.",
-    ], 944, 242, 430, 175, D.WARN)
+        "The same checks and fixes run against a state",
+        "file whose state really changes &mdash; demonstrable",
+        "and testable with no customer tenant.",
+    ], 944, 412, 430, 120, D.WARN)
 
-    inner("p_audit", "Audit chain", [
+    inner("p_audit", "Audit + evidence", [
         "Append-only, hash-chained, verifiable, and",
         "mirrored into the customer's own log.",
-    ], 944, 442, 430, 90, D.EVAL)
+        "It is what the report is built from.",
+    ], 944, 562, 430, 110, D.EVAL)
 
-    stores_y = top + 660
-    page.node("sql", D.card("Platform database", [
-        "Controls, scan results, gaps, tasks,",
-        "approvals, rollback points, audit chain",
-    ], line_size=11, title_size=13), 440, stores_y, 620, 110, D.store(D.DATA, 12))
-    page.node("kv", D.card("Azure Key Vault", [
-        "Tenant credentials. The database holds",
-        "only a reference, never the secret.",
-    ], line_size=11, title_size=13), 1100, stores_y, 480, 110, D.store(D.DATA, 12))
-    page.node("stores_note",
-              "<div style='font-size:11px;line-height:136%'>Runs on SQL Server, or on a file database for a "
-              "self-contained demo.</div>",
-              1620, stores_y, 220, 110, D.note(11))
+    ai = page.node("ai", "In-house AI &nbsp;&mdash;&nbsp; internal service", 2620, top, 380, 690,
+                   D.group("#ffffff", "#d79b00", 13))
+    page.node("ai_adv", D.card("Advisory generation", [
+        "Turns a failed control, its evidence and its",
+        "benchmark wording into guidance an engineer",
+        "can act on: what is wrong, why it matters, and",
+        "the exact steps or script to fix it.",
+    ], line_size=11, title_size=13), 20, 52, 340, 130, D.box(D.WARN, fontsize=12), parent=ai)
+    page.node("ai_plan", D.card("Agentic planning", [
+        "Proposes the change, works out what it will",
+        "touch and how reversible it is, and hands the",
+        "plan to the Approver.",
+    ], line_size=11, title_size=13), 20, 200, 340, 110, D.box(D.WARN, fontsize=12), parent=ai)
+    page.node("ai_bound", D.card("Boundary", [
+        "The AI <b>never</b> executes anything and never holds",
+        "a tenant credential. Execution goes through the",
+        "platform's own connectors, behind the same",
+        "approval gates, with the same rollback point and",
+        "the same audit trail.",
+        "Every prompt and response is recorded with the",
+        "task, so an advisory can be reviewed later.",
+    ], line_size=11, title_size=13), 20, 330, 340, 200, D.box(D.GATE, fontsize=12), parent=ai)
 
-    tenant = page.node("tenant", "Customer tenant", 1880, top, 680, 730,
-                       D.group("#ffffff", "#56517e", 14))
+    stores_y = top + 730
+    tenant = page.node("tenant", "Customer tenant", 1160, stores_y, 620, 360,
+                       D.group("#ffffff", "#56517e", 13))
+    page.node("t_entra", D.card("Entra ID", [
+        "The connector target. Admin consent grants the",
+        "permission set the tier's controls need.",
+    ], line_size=11, title_size=13), 24, 52, 572, 76, D.box(D.EXT, fontsize=12), parent=tenant)
+    page.node("t_m365", D.card("Microsoft 365 workloads", [
+        "Exchange Online, Teams, SharePoint, Defender &mdash;",
+        "read for assessment, written only by an approved",
+        "agentic fix",
+    ], line_size=11, title_size=13), 24, 144, 572, 90, D.box(D.EXT, fontsize=12), parent=tenant)
+    page.node("t_azure", D.card("Azure + MCP-exposed services", [
+        "Azure subscriptions through a delegated role;",
+        "MCP tool endpoints for anything that exposes one",
+    ], line_size=11, title_size=13), 24, 250, 572, 84, D.box(D.EXT, fontsize=12), parent=tenant)
 
-    def ext(ident, title, lines, ly, lh):
-        return page.node(ident, D.card(title, lines, line_size=11, title_size=13),
-                         24, ly, 632, lh, D.box(D.EXT, fontsize=12), parent=tenant)
+    page.node("sql", D.card("SAFE database &mdash; one database, all tiers", [
+        "Control library: categories, execution types, CIS and NIST mappings",
+        "Tenants and tier entitlements &bull; assessments, results and gaps",
+        "Advisories &bull; agentic tasks, approvals and rollback points",
+        "Audit chain &bull; report requests",
+        "<hr size='1'/>Every row is scoped to a tenant; the tier decides what is in scope.",
+    ], line_size=11, title_size=13), 1820, stores_y, 700, 0, D.store(D.DATA, 12))
+    page.node("kv", D.card("Key Vault", [
+        "One credential per customer",
+        "tenant. The database holds a",
+        "reference, never the secret.",
+    ], line_size=11, title_size=13), 2560, stores_y, 440, 0, D.store(D.DATA, 12))
 
-    ext("t_m365", "Microsoft 365", [
-        "Exchange Online, Teams, SharePoint, Entra ID,",
-        "Defender &mdash; the settings the CIS benchmark covers",
-    ], 52, 90)
-    ext("t_azure", "Azure subscriptions", [
-        "Reached through Azure Lighthouse with a",
-        "purpose-built role that covers only the resource",
-        "types the catalog actually touches",
-    ], 172, 105)
-    ext("t_consent", "Entra ID consent", [
-        "One app registration, consented per customer.",
-        "The permission ask is built from the controls that",
-        "are switched on, so turning a section off shrinks it.",
-    ], 307, 105)
-    ext("t_purview", "Purview audit log", [
-        "Receives a mirror of every audit entry, so the",
-        "evidence outlives the platform and can be checked",
-        "by someone who does not trust the platform",
-    ], 442, 105)
-    ext("t_licence", "Licences", [
-        "A control that needs an SKU the tenant does not own",
-        "can never execute. It becomes a quote through Pax8",
-        "and stays visible as a commercial action, not a",
-        "failed technical task.",
-    ], 577, 120)
-
-    # ------------------------------------------------------------- edges
-    # Inside the platform the wiring is obvious from the boxes, so those arrows
-    # stay unlabelled and run in the 30 px channels between the three columns.
-    # Only the arrows that cross a boundary - people, tenant, stores - carry text.
-    def wire(colour, dashed=False, size=11, width=2.2, extra=""):
+    # -------------------------------------------------------------- edges
+    def wire(colour, dashed=False, width=2.2, size=12, extra=""):
         return D.edge(colour, dashed=dashed, width=width, fontsize=size, extra=extra)
 
     def ports(ex, ey, nx, ny):
         return (f"exitX={ex};exitY={ey};exitDx=0;exitDy=0;"
                 f"entryX={nx};entryY={ny};entryDx=0;entryDy=0;")
 
-    left_margin, mid_channel, right_channel = 452, 909, 929
-    outside_left, tenant_margin = 420, 1892
-    top_band, row_band, below_row2 = top + 40, top + 227, top + 600
+    page.edge("people", "marketplace", "buy a tier",
+              wire(D.C_UI, extra=ports(1, 0.25, 0, 0.25)))
+    page.edge("m_launch", "p_web", "hand-off: tenant + tier + role",
+              wire("#9673a6", extra=ports(1, 0.5, 0, 0.8)))
+    page.edge("people", "p_web", "assess, remediate, approve, download",
+              wire(D.C_UI, extra=ports(0.85, 0, 0.35, 0)),
+              waypoints=[(397, top - 16), (1334, top - 16)])
 
-    page.edge("people", "p_web", "", 
-              D.edge(D.C_UI, width=2.2, fontsize=12, extra=ports(1, 0.35, 0, 0.5)))
+    for src_id, tgt_id, colour, extra in (
+            ("p_web", "p_engine", D.C_SCAN, ports(0.5, 1, 0.5, 0)),
+            ("p_engine", "p_conn", D.C_SCAN, ports(0.5, 1, 0.5, 0)),
+            ("p_engine", "p_library", D.C_SCAN, ports(1, 0.3, 0, 0.7)),
+            ("p_web", "p_remed", D.C_REMED, ports(1, 0.6, 0, 0.15)),
+            ("p_remed", "p_conn", D.C_REMED, ports(0, 0.5, 1, 0.25)),
+            ("p_audit", "p_reports", D.C_AUDIT, ports(0, 0.5, 1, 0.6)),
+    ):
+        page.edge(src_id, tgt_id, "", wire(colour, extra=extra))
 
-    page.edge("p_web", "p_engine", "", wire(D.C_SCAN, extra=ports(0.5, 1, 0.5, 0)))
-    page.edge("p_web", "p_agent", "", wire(D.C_REMED, extra=ports(0, 0.7, 0, 0.5)),
-              waypoints=[(left_margin, top + 160)])
-    page.edge("p_engine", "p_catalog", "", wire(D.C_SCAN, extra=ports(1, 0.3, 0, 0.7)),
-              waypoints=[(mid_channel, top + 260)])
-    page.edge("p_engine", "p_exec", "", wire(D.C_SCAN, extra=ports(1, 0.75, 0, 0.35)))
-    page.edge("p_agent", "p_exec", "", wire(D.C_REMED, extra=ports(1, 0.2, 0.3, 1)),
-              waypoints=[(mid_channel, top + 440)])
-    page.edge("p_workers", "p_engine", "", wire("#d79b00", dashed=True,
-                                                extra=ports(0, 0.5, 0.75, 1)),
-              waypoints=[(mid_channel, top + 505)])
-    page.edge("p_exec", "p_sim", "", wire(D.C_EXT, dashed=True, extra=ports(1, 0.5, 0, 0.5)))
+    page.edge("p_remed", "ai_adv", "advisory and plan requests",
+              wire("#d79b00", dashed=True, extra=ports(0.9, 0, 0.5, 0)),
+              waypoints=[(2031, top + 20), (2810, top + 20)])
+    page.edge("p_conn", "tenant", "reads for assessment; writes only what an Approver signed",
+              wire(D.C_EXT, width=2.6, extra=ports(0.5, 1, 0.5, 0)))
+    page.edge("p_conn", "p_sim", "or the simulated tenant",
+              wire(D.C_EXT, dashed=True, extra=ports(1, 0.9, 0, 0.9)),
+              waypoints=[(1629, top + 600)])
+    page.edge("p_audit", "sql", "",
+              wire(D.C_SECRET, dashed=True, extra=ports(0.6, 1, 0.3, 0)))
+    page.edge("p_conn", "kv", "credential per run",
+              wire(D.C_SECRET, dashed=True, extra=ports(0.95, 1, 0.5, 0)),
+              waypoints=[(1592, top + 706), (2780, top + 706)])
 
-    page.edge("p_exec", "tenant", "read-only checks, then &mdash; once signed &mdash; the change",
-              D.edge(D.C_EXT, width=2.6, fontsize=12, extra=ports(1, 0.05, 0, 0.22)),
-              waypoints=[(right_channel, row_band), (tenant_margin, row_band)])
-    page.edge("p_audit", "t_purview", "mirror of the evidence",
-              D.edge(D.C_AUDIT, width=2.2, fontsize=12, extra=ports(1, 0.5, 0, 0.5)))
-    page.edge("p_agent", "t_licence", "licence gap &rarr; a quote, not a failure",
-              D.edge(D.C_CATALOG, width=2.2, fontsize=12, extra=ports(0.9, 1, 0, 0.5)),
-              waypoints=[(1420, below_row2), (tenant_margin, below_row2)])
-    page.edge("p_web", "t_consent", "onboarding and the consent script",
-              D.edge(D.C_UI, dashed=True, width=2.0, fontsize=12, extra=ports(0.5, 0, 0, 0.5)),
-              waypoints=[(700, top_band), (tenant_margin, top_band)])
-
-    page.edge("p_engine", "sql", "scan results, gaps, approvals, rollback points",
-              D.edge(D.C_SECRET, dashed=True, width=2.0, fontsize=12,
-                     extra=ports(0, 0.5, 0, 0.5)),
-              waypoints=[(outside_left, top + 292), (outside_left, stores_y + 55)])
-    page.edge("p_exec", "kv", "credential fetched per run, never stored here",
-              D.edge(D.C_SECRET, dashed=True, width=2.0, fontsize=12,
-                     extra=ports(1, 0.9, 0.5, 0)),
-              waypoints=[(right_channel, top + 386), (right_channel, stores_y - 30),
-                         (1340, stores_y - 30)],
-              label_offset=(180, 118))
-
-    # ------------------------------------------------------- why it works
-    why_y = stores_y + 160
-    page.text("Why it can be trusted with a customer tenant", 40, why_y - 34, 900, 24,
-              D.subtitle(15))
-
-    cards = [
-        ("Controls are data, not code", D.INFRA, [
-            "A control is a row: its benchmark metadata, the auditor's wording, the check to run and the rules that "
-            "decide pass or fail.",
-            "So a new benchmark, a new section or a customer's own control is a data change &mdash; not a release. "
-            "The engine, the gates and the screens do not change.",
-        ]),
-        ("Nothing reaches a tenant without a gate", D.GATE, [
-            "The first fix on any tenant always stops for a human. Medium and above needs a signature; critical or "
-            "destructive needs two <u>different</u> people; a wide-reaching change adds another.",
-            "A missing licence blocks a fix even when it is approved, and every change is rehearsed before it runs.",
-        ]),
-        ("Every change is reversible on purpose", D.PASS, [
-            "The exact settings a fix will change are re-read and hashed immediately before the change, then stored "
-            "as the rollback point.",
-            "A rollback replays them through the same connector, and refuses to run if something else has moved the "
-            "setting since &mdash; and where a change genuinely cannot be undone, the approver is told up front.",
-        ]),
-        ("The evidence is the work", D.EVAL, [
-            "Scan results are written once and never edited. A gap keeps its history across re-scans, so the same "
-            "finding reopens on a regression instead of becoming a duplicate.",
-            "Every step is sealed into a hash chain that can be verified and is mirrored into the customer's own "
-            "immutable log.",
-        ]),
-    ]
-    cw, card_h = 620, 0
-    for index, (title, palette, lines) in enumerate(cards):
-        label = D.card(title, lines, line_size=12, title_size=14)
-        style = D.box(palette, fontsize=12)
-        card_h = max(card_h, D.fit(label, style, cw))
-        page.node(None, label, 40 + index * (cw + 20), why_y, cw, card_h, style,
-                  grow=False)
-
-    footer_y = why_y + card_h + 34
-    page.text(
-        "Standards: CIS Benchmarks for Microsoft 365 and Azure, mapped to NIST CSF v2. &nbsp;&bull;&nbsp; "
-        "For the detail behind any box on this page, carry on to the next pages: the end-to-end low-level view, the scan and "
-        "remediation flows, the connectors, the type map, the data model, catalog authoring, and identity and audit.",
-        40, footer_y, 2400, 44, D.subtitle(12))
-    page.height = footer_y + 84
-
+    page.height = max(page.bottom_of("sql"), page.bottom_of("kv"),
+                      page.bottom_of("tenant")) + 70
     return page

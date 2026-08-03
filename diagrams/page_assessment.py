@@ -151,7 +151,8 @@ def build() -> D.Page:
         "RequiredAction&nbsp;&nbsp;<i>// the rule's hint</i>",
         "EvidenceJson&nbsp;&nbsp;&nbsp;&nbsp;<i>// exactly what the tenant returned</i>",
         "Transcript&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>// the exact command that ran</i>",
-        "DurationMs, ExecutedAt, ExecutorType, Mode",
+        "DurationMs, ExecutedAt, ExecutionType, Mode",
+        "CategoryId&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>// results group by category on screen</i>",
     ], mono_lines=True), 40, 1094, 722, 170, D.box(D.APP))
     n("b_note", D.card("Why the branches matter", [
         "Error and Manual are <u>not</u> failures and <u>not</u> passes: they leave the score's "
@@ -239,7 +240,7 @@ def build() -> D.Page:
         "<b>Fail</b> &nbsp;&nbsp;&nbsp;&nbsp;denominator only; raises / refreshes a Finding",
         "<b>Error</b> &nbsp;&nbsp;excluded; reported separately",
         "<b>Manual</b> excluded; stays in the roadmap",
-        "<b>Skipped</b> excluded, with an explicit out-of-scope reason",
+        "<b>Skipped</b> excluded &mdash; above the tier, or excluded from scope",
     ], line_size=10), nx, 330, nw, 130, D.box(D.NEUTRAL))
 
     page.node("n_nfr", D.card("How the &lt; 15 minute baseline NFR is met", [
@@ -251,10 +252,11 @@ def build() -> D.Page:
         "&#8226; all writes happen once, on the calling thread, after the wave",
     ], line_size=10), nx, 490, nw, 160, D.note(10))
 
-    page.node("n_target", D.card("Target maturity", [
-        "A control above the tenant's chosen level is recorded as <b>Skipped</b> with an "
-        "explicit out-of-scope reason. It stays visible but does not move the score, so "
-        "switching a customer from Level 1 to Level 2 changes the score for a defensible reason.",
+    page.node("n_target", D.card("Tier scope", [
+        "A control above the tenant's tier, or in a category the Admin excluded, is recorded as "
+        "<b>Skipped</b> with an explicit reason. It stays visible but does not move the score, so a "
+        "tier upgrade changes the score for a defensible reason &mdash; and the skipped controls are "
+        "exactly the upgrade conversation.",
     ], line_size=10), nx, 680, nw, 110, D.note(10))
 
     page.node("n_findings", D.card("Findings outlive assessments", [

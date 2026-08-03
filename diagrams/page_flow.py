@@ -1,254 +1,275 @@
-"""Page 2 - one flow, tenant onboarding through to a verified fix and rollback.
+"""Page 2 - one flow: marketplace purchase through to a downloaded report.
 
-A cross-functional flow: who does what, in order, across five lanes. The steps
-are numbered once, end to end, so the same numbering can be quoted in a document
-or a demo script.
+A cross-functional flow with one lane per actor. Steps are numbered once, end to
+end, so the same numbering can be quoted in the document or a demo script.
+Advisory and agentic remediation are shown as the two branches of step 16.
 """
 
 from __future__ import annotations
 
 import drawio_lib as D
 
-LANE_X, LANE_W = 40, 3120
+LANE_X, LANE_W = 40, 3540
 PHASES = [
-    ("1 &nbsp;Onboard the tenant", "#dae8fc"),
-    ("2 &nbsp;Baseline scan", "#d5e8d4"),
-    ("3 &nbsp;Plan + rehearse", "#ffe6cc"),
-    ("4 &nbsp;Approve", "#ffcccc"),
-    ("5 &nbsp;Apply the fix", "#f8cecc"),
-    ("6 &nbsp;Verify", "#d5e8d4"),
-    ("7 &nbsp;Roll back &mdash; only if needed", "#fff2cc"),
+    ("1 &nbsp;Subscribe<br/>AG ONE Marketplace", "#e1d5e7"),
+    ("2 &nbsp;Launch<br/>hand-off to SAFE", "#dae8fc"),
+    ("3 &nbsp;Connect + consent<br/>connector approval flow", "#dae8fc"),
+    ("4 &nbsp;Control scope<br/>library by tier", "#fff2cc"),
+    ("5 &nbsp;Assess<br/>by control type", "#d5e8d4"),
+    ("6 &nbsp;Results<br/>pass / fail + why", "#e1d5e7"),
+    ("7 &nbsp;Remediate<br/>advisory or agentic", "#ffcccc"),
+    ("8 &nbsp;Report<br/>generate + download", "#d5e8d4"),
 ]
 COL_W, COL_GAP = 400, 30
 LANES = [
-    ("eng", "Cloud security<br/>engineer", 190),
-    ("ciso", "CISO /<br/>approver", 190),
-    ("plat", "AG ONE Safe<br/>platform", 430),
-    ("tenant", "Customer tenant<br/>M365 / Azure", 210),
-    ("audit", "Audit chain", 130),
+    ("admin", "Customer<br/><b>Admin</b>", 200),
+    ("approver", "Customer<br/><b>Approver</b>", 190),
+    ("agone", "AG ONE<br/>Marketplace", 200),
+    ("ai", "In-house AI", 200),
+    ("safe", "AG ONE SAFE<br/>app service", 430),
+    ("tenant", "Customer tenant<br/>Entra / M365 / Azure", 210),
+    ("audit", "Audit chain<br/>&amp; reports", 140),
 ]
-LANE_TOP, LANE_GAP = 260, 30
+LANE_TOP, LANE_GAP = 290, 30
 
 
 def col(index: int) -> int:
-    return 150 + index * (COL_W + COL_GAP)
+    return 170 + index * (COL_W + COL_GAP)
 
 
 def build() -> D.Page:
-    page = D.Page("Flow - onboarding to fix and rollback", width=3260, height=1660)
+    page = D.Page("Flow - marketplace to report", width=3700, height=2000)
 
-    page.text("From tenant onboarding to a verified fix &mdash; and back out again",
-              40, 20, 1800, 36, D.title(26))
+    page.text("End-to-end flow &mdash; from the AG ONE Marketplace to a downloaded report",
+              40, 20, 2000, 36, D.title(26))
     page.text(
-        "One pass through the loop, in order, with the actor for every step. Steps 1 to 20 run in sequence; "
-        "steps 21 to 24 run only if someone asks for the change to be reversed. <b>The first write to the customer tenant "
-        "is step 16</b> &mdash; everything before it either reads or rehearses.",
-        40, 62, 2400, 44, D.subtitle(13))
+        "Steps 1 to 16 and 22 to 23 are the same for every customer. Step 16 forks: <b>advisory</b> remediation changes "
+        "nothing and is available from Tier 2; <b>agentic</b> remediation is available from Tier 3 and reaches the tenant "
+        "only after an Approver signs it. <b>The only write to a customer tenant in this whole flow is step 19.</b>",
+        40, 62, 2600, 46, D.subtitle(13))
 
-    # phase headers
     for index, (label, colour) in enumerate(PHASES):
-        page.node(f"ph{index}", f"<b>{label}</b>", col(index), 186, COL_W, 46,
-                  f"rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor={colour};"
-                  "strokeColor=#9aa4ae;align=center;verticalAlign=middle;fontSize=15;",
+        page.node(f"ph{index}", f"<b>{label}</b>", col(index), 196, COL_W, 62,
+                  f"rounded=1;arcSize=16;whiteSpace=wrap;html=1;fillColor={colour};"
+                  "strokeColor=#9aa4ae;align=center;verticalAlign=middle;fontSize=14;",
                   grow=False)
 
+    lane_kind = {"admin": "ui", "approver": "worker", "agone": "eval", "safe": "app",
+                 "ai": "worker", "tenant": "ext", "audit": "eval"}
     lanes, bounds = {}, {}
     y = LANE_TOP
     for key, label, h in LANES:
         ident = f"lane_{key}"
-        page.lane(ident, label, LANE_X, y, LANE_W, h, D.lane("app" if key == "plat" else
-                                                             "ui" if key == "eng" else
-                                                             "worker" if key == "ciso" else
-                                                             "ext" if key == "tenant" else "eval",
-                                                             fontsize=14))
+        page.lane(ident, label, LANE_X, y, LANE_W, h, D.lane(lane_kind[key], fontsize=13))
         lanes[key], bounds[key] = ident, (y, y + h)
         y += h + LANE_GAP
 
-    def step(ident, lane, phase, title, lines, row=0, palette=None, h=0):
-        palette = palette or {
-            "eng": D.UI, "ciso": D.WORKER, "plat": D.APP,
-            "tenant": D.EXT, "audit": D.EVAL,
-        }[lane]
-        local_x = col(phase) - LANE_X
-        local_y = 34 + row * 200
+    palette = {"admin": D.UI, "approver": D.GATE, "agone": D.EVAL, "safe": D.APP,
+               "ai": D.WARN, "tenant": D.EXT, "audit": D.EVAL}
+
+    def step(ident, lane, phase, title, lines, row=0, fill=None, h=0):
         return page.node(ident, D.card(title, lines, line_size=11, title_size=13),
-                         local_x, local_y, COL_W, h, D.box(palette, fontsize=12),
-                         parent=lanes[lane])
+                         col(phase) - LANE_X, 34 + row * 200, COL_W, h,
+                         D.box(fill or palette[lane], fontsize=12), parent=lanes[lane])
 
-    # ------------------------------------------------------------ 1 onboard
-    step("s1", "eng", 0, "<b>1</b> &nbsp;Register the tenant", [
-        "Display name, directory id, the reference to",
-        "the credential in Key Vault, and the target",
-        "maturity level (L1 or L2)",
+    # -------------------------------------------------------- 1 subscribe
+    step("s1", "admin", 0, "<b>1</b> &nbsp;Choose AG ONE SAFE and a tier", [
+        "The customer browses the AG ONE Marketplace,",
+        "picks AG ONE SAFE and selects <b>Tier 1, 2 or 3</b>",
     ])
-    step("s2", "plat", 0, "<b>2</b> &nbsp;Work out the smallest permission set", [
-        "The consent list is built from the permissions",
-        "the <u>enabled</u> controls actually need, so turning a",
-        "benchmark section off shrinks the ask",
-        "An onboarding script is generated from it",
+    step("s2", "agone", 0, "<b>2</b> &nbsp;Subscribe", [
+        "The purchase creates the customer as a <b>new",
+        "tenant</b>, records the <b>tier entitlement</b> and the",
+        "subscription state, and lists &quot;AG ONE SAFE&quot; in",
+        "their product dashboard",
     ])
-    step("s3", "tenant", 0, "<b>3</b> &nbsp;Consent granted once", [
-        "A global admin consents to that permission set",
-        "Azure subscriptions are delegated through",
-        "Lighthouse with a purpose-built role",
-    ])
-    step("s4", "plat", 0, "<b>4</b> &nbsp;Prove the connection works", [
-        "A reachability and consent probe per workload:",
-        "Graph, Exchange Online, Teams, SharePoint, ARM",
-        "Anything amber is shown as one connector",
-        "problem, not sixty failed controls",
+    step("s3", "safe", 0, "<b>3</b> &nbsp;Tenant provisioned in SAFE", [
+        "SAFE receives the tenant and its tier, creates",
+        "the tenant record, and derives the control scope",
+        "and the capabilities the tier allows",
+        "Global settings stay shared; tenant settings are",
+        "created empty, ready for onboarding",
     ], row=1)
-    step("a1", "audit", 0, "Tenant onboarded", [
-        "actor, permissions requested, delegation state",
+    step("a1", "audit", 0, "Tenant provisioned", [
+        "subscription reference, tier, who purchased it",
     ])
 
-    # --------------------------------------------------------------- 2 scan
-    step("s5", "eng", 1, "<b>5</b> &nbsp;Start the baseline scan", [
-        "Choose the target level; the request returns",
-        "straight away and the page polls for progress",
+    # ----------------------------------------------------------- 2 launch
+    step("s4", "admin", 1, "<b>4</b> &nbsp;Launch the product", [
+        "From the AG ONE dashboard the Admin opens",
+        "AG ONE SAFE",
     ])
-    step("s6", "plat", 1, "<b>6</b> &nbsp;Run every enabled control", [
-        "Each control carries its own check and its own",
-        "pass/fail rules, read out of the catalog",
-        "Eight run at a time, each with a timeout",
-        "Read-only: this phase changes nothing",
+    step("s5", "agone", 1, "<b>5</b> &nbsp;Hand off to the SAFE deployment", [
+        "AG ONE passes the signed-in identity, the tenant",
+        "and the tier to the SAFE app service, which is a",
+        "separate deployment",
+        "The user arrives as <b>Admin</b> or <b>Approver</b> &mdash; there",
+        "are no other roles",
     ])
-    step("s7", "tenant", 1, "<b>7</b> &nbsp;Current configuration returned", [
-        "PowerShell for Exchange Online, Teams and",
-        "SharePoint; Graph and Azure APIs for the rest",
+    step("a2", "audit", 1, "Product launched", [
+        "identity, tenant, tier, role",
     ])
-    step("s8", "plat", 1, "<b>8</b> &nbsp;Verdict, reason, and the gap list", [
-        "Pass, fail, or excluded with a stated reason",
-        "Severity-weighted posture score, and a gap for",
-        "each failure carrying the reason and the action",
-        "A gap that already existed keeps its history",
+
+    # ---------------------------------------------------------- 3 connect
+    step("s6", "admin", 2, "<b>6</b> &nbsp;Start the Entra connector", [
+        "The Admin starts onboarding and chooses the",
+        "workloads in scope for the tier",
+    ])
+    step("s7", "safe", 2, "<b>7</b> &nbsp;Build the consent request", [
+        "The permission set is assembled from the",
+        "permissions the <b>controls in the tier's scope</b>",
+        "actually need &mdash; nothing wider",
+        "SAFE generates the consent URL / script and the",
+        "delegated-role definition for Azure",
+    ])
+    step("s8", "tenant", 2, "<b>8</b> &nbsp;Admin consents", [
+        "The customer's Global Administrator approves the",
+        "permission set for the SAFE application",
+        "Azure subscriptions are delegated for the Azure",
+        "controls",
+    ])
+    step("s9", "safe", 2, "<b>9</b> &nbsp;Verify the connection", [
+        "A reachability and consent probe per connector:",
+        "Graph, Exchange Online, Teams, SharePoint, Azure,",
+        "MCP endpoints",
+        "Credential reference stored in Key Vault; anything",
+        "amber shows as one connector problem, not 117",
+        "failed controls",
     ], row=1)
-    step("a2", "audit", 1, "Scan started / completed", [
-        "score, counts by outcome, evidence per control",
+    step("a3", "audit", 2, "Consent granted / connectors verified", [
+        "permissions requested and granted, probe results",
     ])
 
-    # --------------------------------------------------------------- 3 plan
-    step("s9", "eng", 2, "<b>9</b> &nbsp;Pick a gap and ask for a plan", [
-        "From the roadmap, ordered by risk and effort",
+    # ------------------------------------------------------------ 4 scope
+    step("s10", "safe", 3, "<b>10</b> &nbsp;Load the predefined controls", [
+        "The library is already in the SAFE database &mdash; no",
+        "authoring needed at onboarding",
+        "Selected by <b>tier</b>, presented by <b>category</b>, each",
+        "control carrying its <b>execution type</b>:",
+        "PowerShell &bull; Graph API &bull; MCP",
     ])
-    step("s10", "plat", 2, "<b>10</b> &nbsp;The agent writes the fix", [
-        "The exact script or API call, rendered in full",
-        "What it will touch: how many objects, which",
-        "ones, their current value and the new value",
-        "How many approvals it needs, and whether it",
-        "can be reversed",
+    step("s11", "admin", 3, "<b>11</b> &nbsp;Confirm the scope", [
+        "The Admin reviews the categories in scope and can",
+        "exclude a category or an individual control, which",
+        "narrows the permission ask on the next consent",
     ])
-    step("s11", "tenant", 2, "<b>11</b> &nbsp;Rehearsal only", [
-        "The fix runs in preview mode where the product",
-        "supports it; writes are refused outright",
-        "<b>Still nothing has been changed</b>",
+    step("a4", "audit", 3, "Scope confirmed", [
+        "controls in scope, exclusions and who made them",
     ])
-    step("s12", "plat", 2, "<b>12</b> &nbsp;Rehearsal result attached to the task", [
-        "The approver sees the same script that will run,",
-        "byte for byte &mdash; not a description of it",
+
+    # ----------------------------------------------------------- 5 assess
+    step("s12", "admin", 4, "<b>12</b> &nbsp;Run the assessment", [
+        "The Admin starts it; the request returns straight",
+        "away and the page polls for progress",
+        "Can also run on a schedule",
+    ])
+    step("s13", "safe", 4, "<b>13</b> &nbsp;Execute every control in scope", [
+        "One engine, three runtimes, chosen per control:",
+        "&nbsp;&nbsp;<b>PowerShell</b> &rarr; script in an isolated process",
+        "&nbsp;&nbsp;<b>Graph API</b> &rarr; request descriptor over HTTPS",
+        "&nbsp;&nbsp;<b>MCP</b> &rarr; tool call to an MCP server",
+        "Run in parallel with a per-control timeout.",
+        "<b>Read-only: this phase changes nothing</b>",
+    ])
+    step("s14", "tenant", 4, "<b>14</b> &nbsp;Current configuration returned", [
+        "Whatever the control asked for, as JSON &mdash; the",
+        "evidence behind the verdict",
+    ])
+    step("a5", "audit", 4, "Assessment started / completed", [
+        "duration, counts by outcome, evidence per control",
+    ])
+
+    # ---------------------------------------------------------- 6 results
+    step("s15", "safe", 5, "<b>15</b> &nbsp;Verdict, reason and evidence", [
+        "Each control's own rules decide <b>Pass</b> or <b>Fail</b>.",
+        "A failure carries <b>why it failed</b> in plain English,",
+        "the value that was found, and the action that",
+        "would close it.",
+        "Not-applicable and unreachable controls are",
+        "reported separately, never as a pass.",
+    ])
+    step("s16", "admin", 5, "<b>16</b> &nbsp;Review the results", [
+        "Posture by category and by framework, the failed",
+        "controls ranked by risk, and the evidence behind",
+        "each one",
+        "The Admin decides what to do with each failure",
+    ])
+    step("a6", "audit", 5, "Results published", [
+        "posture, gaps opened, gaps closed since last run",
+    ])
+
+    # -------------------------------------------------------- 7 remediate
+    step("s17", "admin", 6, "<b>17</b> &nbsp;Choose how to fix it", [
+        "<b>Advisory</b> &mdash; tell me how (Tier 2+)",
+        "<b>Agentic</b> &mdash; do it for me (Tier 3)",
+        "Either way the failure, its evidence and the",
+        "control's own remediation guidance go to the AI",
+    ])
+    step("s18", "ai", 6, "<b>18</b> &nbsp;AI produces the remediation", [
+        "<b>Advisory</b>: what is wrong, why it matters, the",
+        "exact steps or script, and the expected result &mdash;",
+        "delivered as guidance, <u>nothing is changed</u>",
+        "<b>Agentic</b>: a plan &mdash; the change to make, what it",
+        "will touch, how reversible it is, and how many",
+        "approvals it needs",
+    ])
+    step("s19", "approver", 6, "<b>19</b> &nbsp;Approve the agentic change", [
+        "The Approver sees the plan, the objects it will",
+        "touch and the exact command that will run, then",
+        "signs or rejects it",
+        "Two different approvers for a critical or",
+        "destructive change; an Admin cannot approve their",
+        "own request; rejecting returns it to step 17",
+    ])
+    step("s20", "safe", 6, "<b>20</b> &nbsp;Apply it, then prove it", [
+        "Gates re-checked at the moment of writing: signed,",
+        "licensed, in the maintenance window, tier allows it",
+        "The current settings are captured and fingerprinted",
+        "as the rollback point <u>before</u> the change",
+        "The change runs through the same connector the",
+        "control uses, then the control is <b>re-assessed</b>",
     ], row=1)
-    step("a3", "audit", 2, "Plan created / rehearsed", [
-        "rendered script, blast radius, approvals required",
+    step("s21", "tenant", 6, "<b>21</b> &nbsp;The change is applied, then re-read", [
+        "The one write in this flow. The tenant's own answer",
+        "on the re-read is what marks the control fixed &mdash;",
+        "not the platform's claim",
+        "<b>Rollback</b>: the captured settings are replayed, and",
+        "refused if something else has moved them since",
+    ])
+    step("a7", "audit", 6, "Advisory issued / approved / applied / rolled back", [
+        "AI prompt and response, signer, script, before and after",
     ])
 
-    # ------------------------------------------------------------ 4 approve
-    step("s13", "ciso", 3, "<b>13</b> &nbsp;Review and sign", [
-        "Severity, what it touches, the script, and",
-        "whether it can be undone",
-        "One signature normally; <b>two different people</b>",
-        "for a critical or destructive change",
-        "Rejecting sends it back to step 9",
+    # ----------------------------------------------------------- 8 report
+    step("s22", "admin", 7, "<b>22</b> &nbsp;Ask for the report, then download it", [
+        "For the whole tenant, a date range, or a single",
+        "category. Re-assess on a schedule and the next",
+        "report shows the movement.",
     ])
-    step("s14", "plat", 3, "<b>14</b> &nbsp;Gates re-checked at the moment of writing", [
-        "Approval present and still valid &bull; licence owned",
-        "&bull; first fix on this tenant always stops for a",
-        "human &bull; inside the maintenance window",
-        "A missing licence blocks the fix even though it",
-        "was approved, and becomes a quote instead",
+    step("s23", "safe", 7, "<b>23</b> &nbsp;Build it from the record and return it", [
+        "Posture by tier, category and framework &bull; pass/fail",
+        "per control with its reason and evidence &bull; what was",
+        "advised, changed, verified or rolled back, and by whom",
+        "&bull; the CIS and NIST mapping behind every line",
+        "Returned as PDF or spreadsheet, with a",
+        "machine-readable evidence pack alongside it",
     ])
-    step("a4", "audit", 3, "Approval requested / signed", [
-        "each signer recorded separately",
-    ])
-
-    # -------------------------------------------------------------- 5 apply
-    step("s15", "plat", 4, "<b>15</b> &nbsp;Capture the way back", [
-        "The settings the fix is about to change are",
-        "re-read now &mdash; never from a cached scan &mdash; and",
-        "stored with a fingerprint (SHA-256)",
-    ])
-    step("s16", "tenant", 4, "<b>16</b> &nbsp;The change is applied", [
-        "The approved script runs in an isolated process",
-        "with a hard timeout, or the approved API call is",
-        "made through the delegated permission",
-    ])
-    step("s17", "plat", 4, "<b>17</b> &nbsp;Outcome recorded against the task", [
-        "Success, output, duration, who ran it",
-        "A failure leaves the gap open and does not stop",
-        "the other fixes in the same wave",
-    ], row=1)
-    step("a5", "audit", 4, "Snapshot captured / fix applied", [
-        "fingerprint of the previous state, full transcript",
+    step("a8", "audit", 7, "Report generated / downloaded", [
+        "who generated it, what range, what it covered",
     ])
 
-    # ------------------------------------------------------------- 6 verify
-    step("s18", "plat", 5, "<b>18</b> &nbsp;Re-check the control", [
-        "The same check, the same rules, run again",
-        "against the tenant &mdash; the platform never marks",
-        "its own work as done",
-    ])
-    step("s19", "tenant", 5, "<b>19</b> &nbsp;New state returned", [
-        "The evidence for the auditor is this answer,",
-        "not the agent's claim",
-    ])
-    step("s20", "plat", 5, "<b>20</b> &nbsp;Pass &rarr; the gap is closed as verified", [
-        "Fail &rarr; the gap stays open and the task is",
-        "marked failed, with the way back still held",
-        "The next full scan re-checks it anyway",
-    ], row=1)
-    step("a6", "audit", 5, "Verification completed", [
-        "before and after, and the deciding evidence",
-    ])
-
-    # ----------------------------------------------------------- 7 rollback
-    step("s21", "ciso", 6, "<b>21</b> &nbsp;Ask for the change to be reversed", [
-        "Available whether the fix passed or failed,",
-        "for as long as the way back still matches",
-    ])
-    step("s22", "plat", 6, "<b>22</b> &nbsp;Check, then replay the captured settings", [
-        "If something else has moved the setting since,",
-        "the rollback is <b>refused</b> rather than making a",
-        "second unplanned change",
-        "Otherwise the captured values are put back",
-        "through the same connector that made the change",
-    ])
-    step("s23", "tenant", 6, "<b>23</b> &nbsp;Original settings restored", [
-        "Then re-verified the same way as step 18",
-    ])
-    step("s24", "plat", 6, "<b>24</b> &nbsp;The gap reopens", [
-        "Back to the roadmap with its full history intact,",
-        "ready to be planned again",
-    ], row=1)
-    step("a7", "audit", 6, "Rollback executed", [
-        "who asked, what was restored, and the re-check",
-    ])
-
-    # ------------------------------------------------------------- sequence
-    # A hop that has a box sitting between its two ends is routed down the 30 px
-    # gap to the right of its column rather than over that box. Sequence hops use
-    # the left half of the gap, audit spokes the right half.
+    # --------------------------------------------------------- sequence
     def gap_x(phase: int, offset: int = 0) -> int:
         return col(phase) + COL_W + 15 + offset
-
-    # y values the bypass channels turn at: level with the box being passed
-    bypass_y = bounds["plat"][0] + 300
-    spoke_y = (bounds["tenant"][0] + bounds["tenant"][1]) // 2
 
     def port(ex, ey, nx, ny) -> str:
         return (f"exitX={ex};exitY={ey};exitDx=0;exitDy=0;"
                 f"entryX={nx};entryY={ny};entryDx=0;entryDy=0;")
 
-    def hop(src, tgt, kind, phase=0, colour="#3a4149", dashed=False, label="",
-            width=2.4):
+    bypass_y = bounds["safe"][0] + 300
+    spoke_y = (bounds["tenant"][0] + bounds["tenant"][1]) // 2
+
+    def hop(src, tgt, kind, phase=0, colour="#3a4149", dashed=False, label="", width=2.4):
         style = D.edge(colour, dashed=dashed, width=width, fontsize=11)
         if kind == "down":
             page.edge(src, tgt, label, style + port(0.5, 1, 0.5, 0))
@@ -262,56 +283,73 @@ def build() -> D.Page:
         else:
             raise ValueError(kind)
 
-    sequence = [
-        ("s1", "s2", "down", 0), ("s2", "s3", "gap", 0), ("s3", "s4", "up", 0),
-        ("s4", "s5", "next", 0),
-        ("s5", "s6", "down", 1), ("s6", "s7", "gap", 1), ("s7", "s8", "up", 1),
-        ("s8", "s9", "next", 1),
-        ("s9", "s10", "down", 2), ("s10", "s11", "gap", 2), ("s11", "s12", "up", 2),
-        ("s12", "s13", "next", 2),
-        ("s13", "s14", "down", 3), ("s14", "s15", "next", 3),
-        ("s15", "s16", "gap", 4), ("s16", "s17", "up", 4), ("s17", "s18", "next", 4),
-        ("s18", "s19", "gap", 5), ("s19", "s20", "up", 5),
-    ]
-    for src, tgt, kind, phase in sequence:
+    for src, tgt, kind, phase in [
+        ("s1", "s2", "down", 0), ("s2", "s3", "down", 0), ("s3", "s4", "next", 0),
+        ("s4", "s5", "down", 1), ("s5", "s6", "next", 1),
+        ("s6", "s7", "down", 2), ("s7", "s8", "gap", 2), ("s8", "s9", "up", 2),
+        ("s9", "s10", "next", 2),
+        ("s10", "s11", "up", 3), ("s11", "s12", "next", 3),
+        ("s12", "s13", "down", 4), ("s13", "s14", "down", 4), ("s14", "s15", "next", 4),
+        ("s15", "s16", "up", 5), ("s16", "s17", "next", 5),
+    ]:
         hop(src, tgt, kind, phase)
 
-    rollback = [("s21", "s22", "down", 6), ("s22", "s23", "gap", 6),
-                ("s23", "s24", "up", 6)]
-    hop("s20", "s21", "next", 5, colour="#b85450", dashed=True, width=2.2)
-    for src, tgt, kind, phase in rollback:
-        hop(src, tgt, kind, phase, colour="#b85450", dashed=True, width=2.2)
+    # Step 17 forks. These hops all cross lanes that already have a box in the
+    # same column, so each one gets its own vertical channel in the 30 px gap on
+    # one side of the column: three on the left, three on the right.
+    advisory = D.edge("#2d7d33", width=2.2, fontsize=11)
+    agentic = D.edge("#b85450", width=2.4, fontsize=11)
+    left = lambda offset: col(6) - 30 + offset
+    right = lambda offset: col(6) + COL_W + offset
 
-    page.edge("s13", "s9", "rejected &rarr; re-plan",
-              D.edge("#b85450", dashed=True, width=2.0, fontsize=11,
-                     extra=port(0.5, 0, 0.5, 0)),
-              waypoints=[(col(3) + 200, 246), (col(2) + 200, 246)])
-    page.edge("s20", "s18", "failed &rarr; the gap stays open",
-              D.edge("#b85450", dashed=True, width=2.0, fontsize=11,
-                     extra=port(0.85, 0, 0.85, 1)))
+    page.edge("s17", "s18", "request", advisory + port(0, 0.5, 0, 0.5),
+              waypoints=[(left(16), bounds["approver"][0] + 90),
+                         (left(16), bounds["ai"][0] + 90)])
+    page.edge("s18", "s16", "advisory", advisory
+              + "dashed=1;dashPattern=6 4;" + port(0, 0.75, 1, 0.75),
+              waypoints=[(left(4), bounds["ai"][0] + 130),
+                         (left(4), bounds["admin"][0] + 130)])
+    page.edge("s18", "s19", "plan", agentic + port(0.5, 0, 0.5, 1))
+    page.edge("s19", "s20", "signed", agentic + port(1, 0.5, 1, 0.35),
+              waypoints=[(right(10), bounds["approver"][0] + 95),
+                         (right(10), bypass_y)])
+    page.edge("s20", "s21", "", agentic + port(0.5, 1, 0.5, 0))
+    page.edge("s21", "s20", "", D.edge("#b85450", dashed=True, width=2.0)
+              + port(1, 0.5, 1, 0.75),
+              waypoints=[(right(22), spoke_y)])
+    page.edge("s21", "s22", "", agentic + port(1, 0.2, 0, 0.5),
+              waypoints=[(right(34), spoke_y - 40)])
 
-    for source, entry in (("s4", "a1"), ("s8", "a2"), ("s12", "a3"),
-                          ("s17", "a5"), ("s20", "a6"), ("s24", "a7")):
+    hop("s22", "s23", "down", 7)
+
+    for source, entry in (("s3", "a1"), ("s5", "a2"), ("s9", "a3"), ("s10", "a4"),
+                          ("s13", "a5"), ("s15", "a6"), ("s20", "a7"), ("s23", "a8")):
         phase = int(entry[1:]) - 1
         page.edge(source, entry, "",
                   D.edge(D.C_AUDIT, dashed=True, width=1.4,
                          extra=port(1, 0.65, 1, 0.5) + "endArrow=open;endFill=0;"),
                   waypoints=[(gap_x(phase, 7), spoke_y)])
-    page.edge("s14", "a4", "", D.edge(D.C_AUDIT, dashed=True, width=1.4,
-                                     extra=port(0.5, 1, 0.5, 0) +
-                                     "endArrow=open;endFill=0;"))
 
-    # ---------------------------------------------------------------- notes
+    # ------------------------------------------------------------- notes
     notes_y = bounds["audit"][1] + 40
-    page.node("note_read", D.card("Where the line is drawn", [
-        "Steps 1 to 12 only read from the tenant. The first write happens at step 16, after a named human has "
-        "signed step 13 and after the way back has been captured at step 15.",
-    ], line_size=12, title_size=14), 150, notes_y, 1480, 0, D.box(D.GATE, fontsize=12))
+    page.node("note_write", D.card("Where the line is drawn", [
+        "Steps 1 to 18 never change a customer tenant: onboarding reads, assessment reads, and advisory remediation "
+        "produces words. <b>Step 19 is a human signature and step 21 is the only write</b> &mdash; and the rollback point "
+        "is captured in step 20, before it.",
+    ], line_size=12, title_size=14), 170, notes_y, 1120, 0, D.box(D.GATE, fontsize=12))
 
-    page.node("note_batch", D.card("The same flow, many fixes", [
-        "Steps 9 to 20 run per gap. A wave of approved fixes can be queued for the customer's maintenance "
-        "window and executed one task at a time, so one failure never takes the wave with it.",
-    ], line_size=12, title_size=14), 1660, notes_y, 1490, 0, D.box(D.WORKER, fontsize=12))
+    page.node("note_tier", D.card("What each tier unlocks", [
+        "<b>Tier 1</b> steps 1&ndash;16 and 22&ndash;23: assess and report.",
+        "<b>Tier 2</b> adds the advisory branch of steps 17&ndash;18, and scheduled re-assessment.",
+        "<b>Tier 3</b> adds the agentic branch: steps 19&ndash;21, with approval, rollback and verification.",
+    ], line_size=12, title_size=14), 1320, notes_y, 1120, 0, D.box(D.UI, fontsize=12))
 
-    page.height = notes_y + 140
+    page.node("note_ai", D.card("What the AI does and does not do", [
+        "It writes the advisory and plans the agentic change from the failed control, its evidence and the control's own "
+        "guidance. It <b>never executes anything</b> and never holds a tenant credential &mdash; execution goes through the "
+        "platform's connectors, behind the gates, with the prompt and response recorded against the task.",
+    ], line_size=12, title_size=14), 2470, notes_y, 1110, 0, D.box(D.WARN, fontsize=12))
+
+    page.height = max(page.bottom_of(i) for i in
+                      ("note_write", "note_tier", "note_ai")) + 70
     return page

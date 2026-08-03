@@ -8,12 +8,13 @@ import drawio_lib as D
 def build() -> D.Page:
     page = D.Page("Catalog authoring + workbook import", width=3200, height=2100)
 
-    page.text("Adding a control is a data change &mdash; the authoring and import pipeline",
+    page.text("The control library &mdash; 117 controls, held once, reused by every tenant",
               40, 18, 1800, 32, D.title(23))
     page.text(
-        "<i>If you find yourself writing C# to support a control, the framework is missing an operator or an executor &mdash; "
-        "extend that instead.</i> Left: the JSON pack an engineer writes and how the loader lands it in SQL. "
-        "Right: what the workbook importer will and will not do for you.",
+        "<i>If you find yourself writing C# to support a control, the framework is missing an operator or a control type &mdash; "
+        "extend that instead.</i> Left: the pack an engineer authors and how the loader lands it in the SAFE database. "
+        "Middle: importing the customer's workbook as inventory. Right: the authoring rules. "
+        "Controls are onboarded manually today; the format is designed so that can be automated later without a schema change.",
         40, 52, 2200, 44, D.subtitle(12))
 
     cat = D.edge(D.C_CATALOG)
@@ -24,15 +25,17 @@ def build() -> D.Page:
     # ------------------------------------------------------- authoring format
     page.flow_node("pack", D.card("App_Data/catalog/&lt;section&gt;.json &mdash; one file per benchmark section, reviewable in a PR", [
         "<span style='font-family:Courier New'>{</span>",
-        "<span style='font-family:Courier New'>&nbsp; \"benchmark\": \"Microsoft365\",</span>",
+        "<span style='font-family:Courier New'>&nbsp; \"framework\": \"CIS\", \"provider\": \"Microsoft365\",</span>",
         "<span style='font-family:Courier New'>&nbsp; \"version\": \"CIS Microsoft 365 Foundations Benchmark v4.0.0\",</span>",
         "<span style='font-family:Courier New'>&nbsp; \"controls\": [ {</span>",
-        "<span style='font-family:Courier New'>&nbsp;&nbsp;&nbsp; \"reference\": \"6.1.1\", \"domain\": \"Exchange Online\",</span>",
+        "<span style='font-family:Courier New'>&nbsp;&nbsp;&nbsp; \"reference\": \"6.1.1\", \"category\": \"Email &amp; collaboration\",</span>",
+        "<span style='font-family:Courier New'>&nbsp;&nbsp;&nbsp; \"executionType\": \"PowerShell\", \"minimumTier\": \"Tier1\",</span>",
         "<span style='font-family:Courier New'>&nbsp;&nbsp;&nbsp; \"title\": \"Ensure 'AuditDisabled' organizationally is set to 'False'\",</span>",
         "<span style='font-family:Courier New'>&nbsp;&nbsp;&nbsp; \"description\": \"&hellip;\", \"rationale\": \"&hellip;\",</span>",
         "<span style='font-family:Courier New'>&nbsp;&nbsp;&nbsp; \"level\": \"L1\", \"severity\": \"Critical\", \"userImpact\": \"No Impact\",</span>",
         "<span style='font-family:Courier New'>&nbsp;&nbsp;&nbsp; \"cisControl\": \"CIS Control 8: Audit Log Management\",</span>",
-        "<span style='font-family:Courier New'>&nbsp;&nbsp;&nbsp; \"nistFunction\": \"Detect\", \"nistCategory\": \"DE.AE-03 &hellip;\",</span>",
+        "<span style='font-family:Courier New'>&nbsp;&nbsp;&nbsp; \"mappings\": [ { \"framework\": \"NIST_CSF_2\", \"function\": \"Detect\",</span>",
+        "<span style='font-family:Courier New'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \"reference\": \"DE.AE-03\" } ],&nbsp;&nbsp;// many mappings per control</span>",
         "<span style='font-family:Courier New'>&nbsp;&nbsp;&nbsp; \"riskWeight\": 10, \"effortWeight\": 1,</span>",
         "<span style='font-family:Courier New'>&nbsp;&nbsp;&nbsp; \"auditProcedure\": \"Get-OrganizationConfig | Format-List AuditDisabled\",</span>",
         "<span style='font-family:Courier New'>&nbsp;&nbsp;&nbsp; \"remediationProcedure\": \"Set-OrganizationConfig -AuditDisabled $false\",</span>",
@@ -50,10 +53,12 @@ def build() -> D.Page:
         "<span style='font-family:Courier New'>&nbsp; } ] }</span>",
     ], line_size=10), 40, left, 1180, D.box(D.INFRA, fontsize=11))
 
-    page.flow_node("loader", D.card("CatalogLoader.LoadPacksAsync(path, ct)", [
-        "<b>1</b> read every pack under App_Data/catalog/",
-        "<b>2</b> for each control: upsert on <b>(benchmark, vendorReference)</b> &mdash; which makes "
-        "re-running it after a benchmark revision safe and preserves findings history",
+    page.flow_node("loader", D.card("ControlLibraryLoader.LoadPacksAsync(path, ct)", [
+        "<b>1</b> read every pack under App_Data/catalog/ &mdash; <b>117 controls today</b>",
+        "<b>2</b> for each control: upsert on <b>(framework, controlReference)</b> &mdash; which makes "
+        "re-running it after a revision safe and preserves findings history",
+        "<b>2a</b> resolve the <b>category</b>, the <b>execution type</b> and the <b>minimum tier</b>, and replace the "
+        "control's framework mappings (CIS, NIST CSF 2, and whatever comes next)",
         "<b>3</b> replace the control's actions (Audit / Remediate / Rollback / Snapshot) and their "
         "assertion rules",
         "<b>4</b> EmulatorSeedMerger.Merge(control.emulatorState) &rarr; deep-merge into "
@@ -63,12 +68,14 @@ def build() -> D.Page:
         "&rarr; CatalogLoadReport { Inserted, Updated, Unchanged, Errors[] }",
     ], line_size=10), 40, left, 1180, D.box(D.INFRA, fontsize=11))
 
-    page.flow_node("sql", D.card("&hellip; and it is now three rows in SQL", [
-        "<b>ControlDefinitions</b> &mdash; metadata + verbatim audit / remediation text + NIST mapping",
-        "<b>ControlActions</b> &mdash; executor, module, scopes, payload, parameters, assertion logic",
+    page.flow_node("sql", D.card("&hellip; and it is now rows in the shared library", [
+        "<b>ControlDefinitions</b> &mdash; metadata, verbatim audit / remediation text, category, "
+        "execution type, minimum tier",
+        "<b>ControlActions</b> &mdash; the runtime, module or MCP tool, payload, parameters, assertion logic",
         "<b>AssertionRules</b> &mdash; path, operator, expected, failure message, hint",
-        "<hr size='1'/>Adding the 60th control, or the 600th, is an <b>insert</b>. The engine has no "
-        "knowledge of Safe Links, of storage accounts, or of Conditional Access.",
+        "<b>ControlFrameworkMappings</b> &mdash; CIS and NIST references, many per control",
+        "<hr size='1'/>The library is <b>global</b>: one copy serves every tenant, and a tenant's scope is the "
+        "intersection of its tier and its exclusions. Adding the 118th control, or the 600th, is an <b>insert</b>.",
     ], line_size=10), 40, left, 1180, D.box(D.APP, fontsize=11))
 
     page.flow_node("params", D.card("Reserved parameter names read by the blast-radius analyzer", [
@@ -161,11 +168,16 @@ def build() -> D.Page:
         "turning a control into an agentic fix is a deliberate engineering step per control.",
     ], line_size=10), ix, mid, 900, D.box(D.FAILC, fontsize=11))
 
-    page.flow_node("mvp", D.card("Deliberate MVP boundary &mdash; catalogue size", [
-        "<b>The shipped catalog is 59 curated controls</b>, not the customer's full workbook. The Excel "
-        "importer brings the rest of the inventory in; authoring the assertion rules for each is "
-        "catalogue work, sized in the roadmap.",
-    ], line_size=10), ix, mid, 900, D.note(10))
+    page.flow_node("mvp", D.card("Where the 117 come from, and how they grow", [
+        "<b>117 controls</b> form the first library: CIS-aligned, NIST-mapped, categorised, and each one bound to a "
+        "runtime (PowerShell, Graph API or MCP).",
+        "Each control is authored once and reused by every customer, so the cost is per control, not per customer.",
+        "<b>Manual onboarding first, automation later.</b> The pack format, the upsert key and the mapping table are "
+        "already shaped for a generated pack &mdash; a future importer or vendor feed can write the same rows without "
+        "a schema change.",
+        "Growth without a release: a new category, an expanded NIST mapping, a new provider through MCP, or a "
+        "customer-specific control are all data changes.",
+    ], line_size=10), ix, mid, 900, D.box(D.INFRA, fontsize=11))
 
     for a, b in (("xlsx", "imp"), ("imp", "d_map"), ("d_map", "d_pipe")):
         page.edge(a, b, "", cat)

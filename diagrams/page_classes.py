@@ -68,11 +68,13 @@ def build() -> D.Page:
         "int Order",
     ], mono_lines=True, line_size=9), 26, stacks['dom'], 648, D.box(D.INFRA, fontsize=11), parent=dom)
 
-    page.flow_node("d_tenant", D.card("TenantConnection", [
+    page.flow_node("d_tenant", D.card("TenantConnection &bull; Subscription &bull; Tier", [
         "string DisplayName &bull; string TenantId (Guid)",
         "string ClientId &bull; string SecretUri&nbsp;&nbsp;<i>// Key Vault URI only</i>",
         "ExecutionMode ExecutionMode&nbsp;&nbsp;<i>// Live | Simulation</i>",
-        "ControlLevel TargetLevel &bull; string[] Skus",
+        "Tier Tier&nbsp;&nbsp;<i>// from the marketplace subscription</i>",
+        "Guid[] ExcludedControlIds &bull; Guid[] ExcludedCategoryIds",
+        "string[] Skus",
         "MaintenanceWindow? Window &bull; bool HasRemediatedBefore",
         "ICollection&lt;ConnectorHealthCheck&gt; HealthChecks",
     ], mono_lines=True, line_size=9), 26, stacks['dom'], 648, D.box(D.INFRA, fontsize=11), parent=dom)
@@ -123,10 +125,12 @@ def build() -> D.Page:
     ], mono_lines=True, line_size=9), 26, stacks['dom'], 648, D.box(D.INFRA, fontsize=11), parent=dom)
 
     page.flow_node("d_enums", D.card("Enums", [
-        "ControlLevel { L1, L2 }",
+        "Tier { Tier1, Tier2, Tier3 }",
+        "Capability { Assess, Schedule, Advisory, Agentic, Report, Export, ApiAccess }",
+        "RemediationMode { Advisory, Agentic }",
+        "AdvisoryAcceptance { Pending, Accepted, Deferred, RiskAccepted }",
         "Severity { Low, Medium, High, Critical }",
-        "ExecutorType { PowerShell, MicrosoftGraph, AzureRest,",
-        "&nbsp;&nbsp; AzureResourceGraph, HttpApi, Manual }",
+        "ControlType { PowerShell, GraphApi, Mcp, AzureRest, Manual }",
         "ControlActionKind { Audit, Remediate, Rollback, Snapshot }",
         "AssertionLogic { All, Any }",
         "AssertionOperator { Equals, NotEquals, AllEqual, AnyEqual, IsTrue,",
@@ -162,7 +166,13 @@ def build() -> D.Page:
         "interface IControlExecutor { ExecutorType ExecutorType { get; }",
         "&nbsp;&nbsp; Task&lt;bool&gt; IsAvailableAsync(ct = default);",
         "&nbsp;&nbsp; Task&lt;ExecutionResult&gt; ExecuteAsync(ExecutionRequest request); }",
-        "interface IRemediationAgent { Task&lt;RemediationPlan&gt; PlanAsync(Finding, ct); }",
+        "interface IRemediationAgent { Task&lt;Advisory&gt; AdviseAsync(Finding, ct);",
+        "&nbsp;&nbsp; Task&lt;RemediationPlan&gt; PlanAsync(Finding, ct); }",
+        "interface IAiClient { Task&lt;T&gt; CompleteAsync&lt;T&gt;(AiPrompt, JsonSchema, ct); }",
+        "interface ITierEntitlementService { bool Allows(TenantConnection, Capability);",
+        "&nbsp;&nbsp; IQueryable&lt;ControlDefinition&gt; ScopeFor(TenantConnection); }",
+        "interface IReportBuilder { Task&lt;Report&gt; BuildAsync(ReportRequest, ct); }",
+        "interface ISubscriptionSink { Task ApplyAsync(SubscriptionEvent, ct); }",
         "interface ITokenProvider { Task&lt;string&gt; GetTokenAsync(tenantId, resource, scopes, ct); }",
         "interface ISecretProvider { Task&lt;string&gt; GetSecretAsync(secretUri, ct); }",
         "interface IScanQueue { void Enqueue(ScanRequest); IAsyncEnumerable&lt;ScanRequest&gt; ReadAllAsync(ct); }",
@@ -198,15 +208,21 @@ def build() -> D.Page:
         "Task&lt;RemediationBatch&gt; QueueBatchAsync(Guid tenantId, Guid[] taskIds, Guid windowId, ct)",
     ], mono_lines=True, line_size=9), 26, stacks['app'], 968, D.box(D.APP, fontsize=11), parent=app)
 
-    page.flow_node("a_agent", D.card("PolicyDrivenRemediationAgent : IRemediationAgent", [
-        "Task&lt;RemediationPlan&gt; PlanAsync(Finding finding, ct)",
+    page.flow_node("a_agent", D.card("AiRemediationAgent : IRemediationAgent", [
+        "Task&lt;Advisory&gt; AdviseAsync(Finding finding, ct)&nbsp;&nbsp;<i>// Tier 2+</i>",
+        "Task&lt;RemediationPlan&gt; PlanAsync(Finding finding, ct)&nbsp;&nbsp;<i>// Tier 3</i>",
+        "AiPrompt BuildContext(control, result, mappings, tenantLicences)",
+        "bool ValidatePlan(RemediationPlan plan, ControlDefinition control)",
         "IReadOnlyList&lt;RemediationStep&gt; BuildSteps(ControlDefinition control)",
         "string RenderScript(ControlAction action, IDictionary&lt;string,string&gt; parameters)",
         "ImpactTier DeriveImpactTier(Severity severity, string userImpact, bool destructive)",
         "bool RequiresApproval(RemediationPlan plan, AgentPolicyOptions options)",
         "int RequiredSignatures(RemediationPlan plan, AgentPolicyOptions options)",
         "record RemediationPlan(Steps, BlastRadius, RenderedScript, ImpactTier, Reversible,",
-        "&nbsp;&nbsp; RequiresApproval, RequiredSignatures, EstimatedSeconds)",
+        "&nbsp;&nbsp; RequiresApproval, RequiredSignatures, EstimatedSeconds,",
+        "&nbsp;&nbsp; AiModelVersion, AiPromptId)",
+        "record Advisory(Summary, Impact, Steps, Script?, ExpectedResult, References,",
+        "&nbsp;&nbsp; AiModelVersion, AiPromptId, GeneratedAt)",
     ], mono_lines=True, line_size=9), 26, stacks['app'], 968, D.box(D.APP, fontsize=11), parent=app)
 
     page.flow_node("a_support", D.card("BlastRadiusAnalyzer &bull; ApprovalService &bull; SnapshotService &bull; ParameterRenderer &bull; LicenceGate", [
@@ -221,6 +237,20 @@ def build() -> D.Page:
         "string ParameterRenderer.Render(string payload, IDictionary&lt;string,string&gt; parameters)",
         "string PayloadSanitizer.SanitizeForPowerShell(string value)&nbsp;&nbsp;<i>// allow-list</i>",
         "LicenceDecision LicenceGate.Evaluate(string? requiredLicence, IReadOnlyCollection&lt;string&gt; skus)",
+    ], mono_lines=True, line_size=9), 26, stacks['app'], 968, D.box(D.APP, fontsize=11), parent=app)
+
+    page.flow_node("a_new", D.card("AdvisoryService &bull; TierEntitlementService &bull; ReportBuilder", [
+        "Task&lt;Advisory&gt; AdvisoryService.CreateAsync(Finding, AiResponse, ct)",
+        "Task AdvisoryService.RecordAcceptanceAsync(id, Acceptance, actor, ct)",
+        "bool TierEntitlementService.Allows(TenantConnection tenant, Capability cap)",
+        "IQueryable&lt;ControlDefinition&gt; TierEntitlementService.ScopeFor(tenant)",
+        "&nbsp;&nbsp;<i>// tier controls minus tenant exclusions, resolved once per assessment</i>",
+        "Task&lt;Report&gt; ReportBuilder.BuildAsync(ReportRequest request, ct)",
+        "&nbsp;&nbsp;<i>// posture, per-control results, advisories, changes, framework coverage</i>",
+        "enum Capability { Assess, Schedule, Advisory, Agentic, Report, Export, ApiAccess }",
+        "enum RemediationMode { Advisory, Agentic }",
+        "enum ControlType { PowerShell, GraphApi, Mcp, AzureRest, Manual }",
+        "enum Tier { Tier1, Tier2, Tier3 }",
     ], mono_lines=True, line_size=9), 26, stacks['app'], 968, D.box(D.APP, fontsize=11), parent=app)
 
     page.flow_node("a_score", D.card("PostureScoreCalculator &bull; AuditLogService &bull; ServiceEscalationService", [
@@ -291,6 +321,16 @@ def build() -> D.Page:
         "&nbsp;&nbsp; headers by name; verbatim text; one read-only pipeline &rarr; audit action;",
         "&nbsp;&nbsp; rewrites a trailing | fl; never invents assertions",
     ], mono_lines=True, line_size=9), 26, stacks['inf'], 848, D.box(D.INFRA, fontsize=11), parent=inf)
+
+    page.flow_node("i_ai", D.card("AI, marketplace and MCP clients", [
+        "<b>AiClient : IAiClient</b> &mdash; the in-house AI service",
+        "&nbsp;&nbsp; schema-validated responses; prompt, response, model version and",
+        "&nbsp;&nbsp; latency persisted with the task; no secrets in a prompt",
+        "<b>McpExecutor : IControlExecutor</b> &mdash; tool discovery per server, then",
+        "&nbsp;&nbsp; the named tool call with schema-checked arguments",
+        "<b>SubscriptionSink : ISubscriptionSink</b> &mdash; applies the marketplace",
+        "&nbsp;&nbsp; hand-off: tenant, tier, subscription state",
+    ], mono_lines=True, line_size=9), 26, stacks['inf'], 848, D.box(D.WARN, fontsize=11), parent=inf)
 
     page.flow_node("i_sec", D.card("Secrets, tokens, procurement, health", [
         "<b>KeyVaultSecretProvider : ISecretProvider</b> &mdash; GetSecretAsync(uri, ct)",

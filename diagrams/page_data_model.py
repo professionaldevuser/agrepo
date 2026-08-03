@@ -10,13 +10,14 @@ UQ = "<span style='color:#82b366'><b>UQ</b></span>"
 
 
 def build() -> D.Page:
-    page = D.Page("Data model (tables + columns)", width=3400, height=2160)
+    page = D.Page("Data model (tables + columns)", width=4160, height=2160)
 
     page.text("Data model &mdash; a control is a row, and the evidence is the schema",
               40, 18, 1700, 32, D.title(23))
     page.text(
-        "Two lifecycle rules drive the shape of this model: <b>findings outlive assessments</b>, and "
-        "<b>snapshots are the rollback contract</b>. Everything else follows from them.",
+        "One database serves every tenant and all three tiers. Three rules drive the shape: <b>the control library is "
+        "shared and the tenant data is segregated</b>, <b>findings outlive assessments</b>, and <b>snapshots are the "
+        "rollback contract</b>.",
         40, 52, 2100, 40, D.subtitle(12))
 
     rel = D.erd_edge()
@@ -32,7 +33,10 @@ def build() -> D.Page:
     cx, cw = 40, 620
     y = table("t_cd", "ControlDefinitions", [
         f"{PK} Id&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; uniqueidentifier",
-        f"{UQ} Benchmark + VendorReference&nbsp;&nbsp;<i>// loader upsert key</i>",
+        f"{UQ} Framework + ControlReference&nbsp;&nbsp;<i>// loader upsert key</i>",
+        f"{FK} ControlCategoryId&nbsp;&nbsp;<i>// Identity, Email, Data, Device, Azure&hellip;</i>",
+        "&nbsp;&nbsp;&nbsp; ExecutionType&nbsp;&nbsp;&nbsp;PowerShell | GraphApi | Mcp | AzureRest | Manual",
+        "&nbsp;&nbsp;&nbsp; MinimumTier&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Tier1 | Tier2 | Tier3&nbsp;&nbsp;<i>// scope by entitlement</i>",
         "&nbsp;&nbsp;&nbsp; Level&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; L1 | L2",
         "&nbsp;&nbsp;&nbsp; Title, Description, Rationale",
         "&nbsp;&nbsp;&nbsp; Severity&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Low | Medium | High | Critical",
@@ -168,6 +172,8 @@ def build() -> D.Page:
     rx, rw = 2080, 620
     y = table("t_rt", "RemediationTasks", [
         f"{PK} Id",
+        "&nbsp;&nbsp;&nbsp; Mode&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Advisory | Agentic&nbsp;&nbsp;<i>// Tier 2+ / Tier 3</i>",
+        "&nbsp;&nbsp;&nbsp; AiModelVersion, AiPromptId&nbsp;&nbsp;<i>// the plan is attributable</i>",
         f"{FK} FindingId&nbsp;&nbsp;&nbsp;{FK} RemediationBatchId (null)",
         f"{FK} ConfigurationSnapshotId (null until execution)",
         "&nbsp;&nbsp;&nbsp; Status&nbsp;&nbsp;&nbsp; Planned | DryRun | PendingApproval | Approved |",
@@ -202,6 +208,8 @@ def build() -> D.Page:
         f"{UQ} (ApprovalRequestId, ApproverId)&nbsp;&nbsp;<i>// enforces \"distinct\"</i>",
         "&nbsp;&nbsp;&nbsp; Decision&nbsp;&nbsp;Approved | Rejected",
         "&nbsp;&nbsp;&nbsp; Comment, SignedAt",
+        "<i>the signer holds the Approver role and must not be the</i>",
+        "<i>Admin who requested the task &mdash; separation of duties</i>",
     ], rx, y + 40, rw, fill=D.GATE, sub="who signed, and when")
 
     y = table("t_rb", "RemediationBatches", [
@@ -211,8 +219,69 @@ def build() -> D.Page:
         "&nbsp;&nbsp;&nbsp; Status&nbsp;&nbsp;Queued | Running | Completed | PartiallyFailed",
     ], rx, y + 40, rw, fill=D.WORKER, sub="a wave inside a maintenance window")
 
+    # ---------------------------------------------- marketplace, tiers, output
+    nx, nw = 2760, 620
+    y = table("t_sub", "Subscriptions", [
+        f"{PK} Id",
+        f"{UQ} MarketplaceSubscriptionRef&nbsp;&nbsp;<i>// from AG ONE</i>",
+        f"{FK} TenantConnectionId",
+        "&nbsp;&nbsp;&nbsp; ProductCode&nbsp;&nbsp;&nbsp;\"AG-ONE-SAFE\"",
+        f"{FK} TierId&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Tier1 | Tier2 | Tier3",
+        "&nbsp;&nbsp;&nbsp; Status&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Active | Suspended | Cancelled",
+        "&nbsp;&nbsp;&nbsp; PurchasedBy, PurchasedAt, RenewsAt",
+        "<i>written by the hand-off from AG ONE; the platform never</i>",
+        "<i>bills, it only reads the entitlement</i>",
+    ], nx, 130, nw, fill=D.EVAL, sub="what the customer bought")
+
+    y = table("t_tier", "Tiers &bull; TierCapabilities", [
+        f"{PK} Id&nbsp;&nbsp;&nbsp;&nbsp;Tier1 | Tier2 | Tier3",
+        "&nbsp;&nbsp;&nbsp; Name, Description, DisplayOrder",
+        "<b>TierCapabilities</b>",
+        f"{FK} TierId&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;",
+        "&nbsp;&nbsp;&nbsp; Capability&nbsp;&nbsp;Assess | Schedule | Advisory | Agentic |",
+        "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Report | Export | ApiAccess",
+        "&nbsp;&nbsp;&nbsp; Limits&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>// assessments per month, retention</i>",
+        "<i>one row per capability per tier &mdash; adding a tier or moving a</i>",
+        "<i>capability between tiers is data, not a release</i>",
+    ], nx, y + 40, nw, fill=D.UI, sub="what each tier unlocks")
+
+    y = table("t_cat", "ControlCategories &bull; FrameworkMappings", [
+        "<b>ControlCategories</b>",
+        f"{PK} Id &bull; Name &bull; Description &bull; DisplayOrder",
+        "<i>e.g. Identity &amp; access, Email &amp; collaboration, Data protection,</i>",
+        "<i>Device, Azure platform, Logging &amp; monitoring</i>",
+        "<b>ControlFrameworkMappings</b>",
+        f"{PK} Id&nbsp;&nbsp;&nbsp;{FK} ControlDefinitionId",
+        "&nbsp;&nbsp;&nbsp; Framework&nbsp;&nbsp;&nbsp;&nbsp;CIS | NIST_CSF_2 | ISO27001 | &hellip;",
+        "&nbsp;&nbsp;&nbsp; Function, Category, Reference, Notes",
+        f"{UQ} (ControlDefinitionId, Framework, Reference)",
+        "<i>many-to-many, so a NIST mapping can expand without touching</i>",
+        "<i>the control or the engine</i>",
+    ], nx, y + 40, nw, fill=D.INFRA, sub="grouping and framework mapping")
+
+    y = table("t_adv", "Advisories", [
+        f"{PK} Id&nbsp;&nbsp;&nbsp;{FK} FindingId&nbsp;&nbsp;&nbsp;{FK} RemediationTaskId (null)",
+        "&nbsp;&nbsp;&nbsp; Summary, Impact, ExpectedResult",
+        "&nbsp;&nbsp;&nbsp; StepsJson&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>// ordered steps, portal path or cmdlet</i>",
+        "&nbsp;&nbsp;&nbsp; Script&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>// rendered, copyable, never executed</i>",
+        "&nbsp;&nbsp;&nbsp; ReferencesJson&nbsp;<i>// CIS section, NIST mapping, vendor doc</i>",
+        "&nbsp;&nbsp;&nbsp; AiModelVersion, AiPromptId, GeneratedAt",
+        "&nbsp;&nbsp;&nbsp; Acceptance&nbsp;&nbsp;&nbsp;Pending | Accepted | Deferred | RiskAccepted",
+        "&nbsp;&nbsp;&nbsp; AcceptedBy, AcceptedAt, DeferredUntil",
+    ], nx, y + 40, nw, fill=D.PASS, sub="advisory remediation output")
+
+    y = table("t_rep", "Reports", [
+        f"{PK} Id&nbsp;&nbsp;&nbsp;{FK} TenantConnectionId",
+        "&nbsp;&nbsp;&nbsp; Kind&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Posture | Framework | Evidence | Executive",
+        "&nbsp;&nbsp;&nbsp; FromUtc, ToUtc, CategoryFilter, Format",
+        "&nbsp;&nbsp;&nbsp; Status&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Queued | Building | Ready | Failed",
+        "&nbsp;&nbsp;&nbsp; BlobUri, Sha256, GeneratedBy, GeneratedAt, ExpiresAt",
+        "<i>built from the assessment results and the audit chain, never</i>",
+        "<i>from a separate copy of the truth</i>",
+    ], nx, y + 40, nw, fill=D.WARN, sub="generate + download")
+
     # ------------------------------------------------------------------ audit
-    ax, aw = 2760, 600
+    ax, aw = 3440, 600
     y = table("t_al", "AuditLogEntries", [
         f"{PK} Id",
         f"{UQ} Sequence&nbsp;&nbsp;bigint identity &mdash; the monotonic key everything orders by",
@@ -246,6 +315,19 @@ def build() -> D.Page:
         "monotonic key.",
     ], line_size=10), ax, y + 190, aw, 110, D.note(10))
 
+    page.node("segregation", D.card("Tenant and tier segregation in one database", [
+        "&#8226; every tenant-owned table carries <b>TenantConnectionId</b>, and the DbContext applies a "
+        "<b>global query filter</b> on it, so a query cannot accidentally cross tenants.",
+        "&#8226; the <b>control library, categories, tiers and framework mappings are global</b> &mdash; one copy, "
+        "reused by every customer, which is what makes 117 controls maintainable.",
+        "&#8226; scope is the intersection of <b>the tier's controls</b> and <b>the tenant's exclusions</b>, resolved "
+        "once per assessment and recorded with it, so an old assessment still explains itself after a tier change.",
+        "&#8226; capability checks (<i>assess / advise / act</i>) are enforced in the application and re-checked at "
+        "execution, not just when the request is made.",
+        "&#8226; per-tenant row counts stay independent, so a large customer cannot slow a small one: assessments are "
+        "queued per tenant with bounded concurrency.",
+    ], line_size=10), ax, y + 320, aw, 0, D.box(D.UI, fontsize=11))
+
     page.node("keys_note", D.card("Keys that carry a rule", [
         f"{UQ} <b>(Benchmark, VendorReference)</b> on ControlDefinitions &mdash; makes the catalog loader "
         "idempotent and re-runnable after a benchmark revision without losing findings history.",
@@ -255,7 +337,8 @@ def build() -> D.Page:
         "while the historical results stay immutable.",
         f"{FK} <b>RemediationTasks.ConfigurationSnapshotId</b> &mdash; null until the moment before the "
         "write, which is exactly when the rollback point is created.",
-    ], line_size=10), ax, y + 320, aw, 220, D.box(D.NEUTRAL, fontsize=11))
+    ], line_size=10), ax, page.bottom_of("segregation") + 30, aw, 0,
+        D.box(D.NEUTRAL, fontsize=11))
 
     # -------------------------------------------------------------- relations
     page.edge("t_cd", "t_ca", "audit / remediate / rollback / snapshot", rel)
@@ -274,5 +357,12 @@ def build() -> D.Page:
     page.edge("t_rt", "t_cs", "rollback point", D.erd_edge(start="ERzeroToOne", end="ERone"))
     page.edge("t_rb", "t_rt", "wave", rel)
     page.edge("t_f", "t_se", "licence / services", rel)
+    page.edge("t_tc", "t_sub", "subscription + tier", rel,
+              waypoints=[(2720, 200)])
+    page.edge("t_tier", "t_sub", "entitlement", rel)
+    page.edge("t_cat", "t_cd", "category + framework mappings", rel,
+              waypoints=[(2740, 700)])
+    page.edge("t_f", "t_adv", "advisory", rel)
+    page.edge("t_tc", "t_rep", "reports", rel)
 
     return page

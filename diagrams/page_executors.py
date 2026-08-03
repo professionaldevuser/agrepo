@@ -176,6 +176,21 @@ def build() -> D.Page:
         "<span style='font-family:Courier New'>value[*].properties.supportsHttpsTrafficOnly &nbsp;AllEqual &nbsp;true</span>",
     ], line_size=10), hx, y + 10, 800, 110, D.box(D.EXEC, fontsize=11))
 
+    page.node("mcp", D.card("McpExecutor &mdash; ControlType.Mcp", [
+        "payload = <span style='font-family:Courier New'>{ \"server\": \"m365-admin\", \"tool\": \"get_sharing_policy\",</span>",
+        "<span style='font-family:Courier New'>&nbsp;&nbsp;\"arguments\": { \"scope\": \"tenant\" }, \"emulatorKey\": \"mcp:sharing\" }</span>",
+        "<b>1</b> resolve the server from configuration (URL + auth, per tenant where needed)",
+        "<b>2</b> list the server's tools once per run and cache the schema",
+        "<b>3</b> reject any argument that is not in the tool's schema, and any tool the control does "
+        "not name &mdash; the catalog decides what may be called, not the model",
+        "<b>4</b> read-only tools are allowed during a rehearsal; a state-changing tool call is "
+        "refused until the task is approved",
+        "<b>5</b> the tool result is JSON, so the same assertion rules apply unchanged",
+        "<hr size='1'/>This is the extension point that matters for future providers: anything that "
+        "exposes an MCP endpoint becomes a control with no new platform code.",
+    ], line_size=10), hx, y + 140, 800, 0, D.box(D.EXEC, fontsize=11))
+    y = page.bottom_of("mcp") - 140 + 30
+
     page.node("manual", D.card("ManualExecutor &mdash; the honest option", [
         "Payload is the verbatim CIS instruction, including portal click-paths. It returns "
         "<b>Outcome.Manual</b>, which keeps the control in the roadmap as human work "
@@ -232,9 +247,10 @@ def build() -> D.Page:
         "<b>PowerShellExecutor</b> &nbsp;&nbsp;PowerShell script text ending in ConvertTo-Json &nbsp;&rarr;&nbsp; "
         "spawns <span style='font-family:Courier New'>pwsh -NoProfile -NonInteractive -File</span>, connects the workload session, hard timeout, deletes the scratch script",
         "<b>MicrosoftGraphExecutor</b> &nbsp;&nbsp;JSON request descriptor &nbsp;&rarr;&nbsp; client-credentials token, HTTP to Graph",
+        "<b>McpExecutor</b> &nbsp;&nbsp;{ server, tool, arguments } &nbsp;&rarr;&nbsp; connects to the named MCP server, "
+        "discovers its tools, calls the named tool with its declared arguments; an argument outside the tool schema is refused",
         "<b>AzureRestExecutor</b> / <b>AzureResourceGraphExecutor</b> &nbsp;&nbsp;JSON request descriptor &nbsp;&rarr;&nbsp; "
         "token for management.azure.com, HTTP through the Lighthouse delegation",
-        "<b>HttpApiExecutor</b> &nbsp;&nbsp;JSON request descriptor &nbsp;&rarr;&nbsp; partner product API, base address and auth from configuration",
         "<b>ManualExecutor</b> &nbsp;&nbsp;human instructions &nbsp;&rarr;&nbsp; returns Manual, keeping the control in the roadmap instead of silently passing",
     ], line_size=11), 40, 1040, 700, 250, D.box(D.EXEC, fontsize=11))
 

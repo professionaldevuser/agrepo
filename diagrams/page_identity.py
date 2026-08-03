@@ -8,7 +8,7 @@ import drawio_lib as D
 def build() -> D.Page:
     page = D.Page("Identity, secrets + audit chain", width=3080, height=1900)
 
-    page.text("Multi-tenant access, secret handling and the immutable audit chain",
+    page.text("Roles, consent, secret handling and the immutable audit chain",
               40, 18, 1700, 32, D.title(23))
     page.text(
         "One multi-tenant app registration per platform deployment, admin consent per customer tenant, "
@@ -95,18 +95,21 @@ def build() -> D.Page:
         "rendering pass between approval and execution.",
         "<b>4</b> execution happens in a child process, so even a successful escape has no access to the "
         "web application's memory or its Key Vault client.",
+        "<b>5</b> the AI sits <u>inside</u> this boundary: it may choose <b>parameter values</b> for a control's "
+        "published payload, and its plan is rejected if the rendered command does not match that payload's shape. "
+        "It never receives a credential and never calls a connector.",
     ], line_size=11), 1020, middle, 1000, D.box(D.GATE, fontsize=11))
 
-    page.flow_node("rbac", D.card("Roles and what each one may do", [
-        "<b>Auditor</b> &nbsp;read assessments, findings, evidence, the audit log, and run VerifyChain. "
-        "No plan, no approve, no execute.",
-        "<b>Engineer</b> &nbsp;onboard tenants, run scans, plan and dry-run fixes, request approval, "
-        "execute an approved task, load catalog packs, import workbooks.",
-        "<b>CISO</b> &nbsp;everything an engineer can do, plus <b>sign approvals</b> and order a rollback. "
-        "Two <u>distinct</u> CISO-role identities are needed for a critical or destructive change.",
-        "<hr size='1'/>The signer identity in an ApprovalSignature is the authenticated identity, and "
-        "(RequestId, ApproverId) is unique in the database &mdash; so \"two distinct approvers\" is a "
-        "constraint, not a convention.",
+    page.flow_node("rbac", D.card("Two roles, and what each one may do", [
+        "<b>Admin</b> &nbsp;start the connector and trigger consent, confirm the control scope, "
+        "<b>run the assessment</b> (on demand or on a schedule), read every result and its evidence, request "
+        "<b>advisory</b> or <b>agentic</b> remediation, accept or defer an advisory, generate and download reports.",
+        "<b>Approver</b> &nbsp;everything an Admin can read, plus the one thing an Admin cannot do: "
+        "<b>sign an agentic change</b> or order a rollback. Two <u>distinct</u> Approver identities are needed for a "
+        "critical or destructive change.",
+        "<hr size='1'/>Two constraints make this real rather than a convention: the signer identity in an "
+        "ApprovalSignature is the authenticated identity with (RequestId, ApproverId) unique in the database, and "
+        "the Admin who requested a task is refused as its approver even when the same person holds both roles.",
     ], line_size=11), 1020, middle, 1000, D.box(D.UI, fontsize=11))
 
     page.flow_node("nfr", D.card("Non-functional requirements and the design response", [

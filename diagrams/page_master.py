@@ -47,7 +47,7 @@ HW_E = 3310                       # gap between col7 and col8
 # --- lanes ------------------------------------------------------------------
 
 LANES = [
-    ("ui", "Users, roles &amp; client", 130),
+    ("ui", "Users, roles &amp; client", 150),
     ("web", "1. Web / API tier &mdash; AgOneSafe.Web (ASP.NET Core 8 MVC)", 200),
     ("worker", "2. Hosted background workers", 200),
     ("app", "3. Application tier &mdash; orchestration, agent policy &amp; safety gates (AgOneSafe.Application)", 560),
@@ -107,9 +107,9 @@ def build() -> D.Page:
     L = lane_ids
 
     # ------------------------------------------------------------------ ui
-    page.node("a_ciso", "CISO / approver", 110, 18, 34, 62, D.actor(11), parent=L["ui"])
-    page.node("a_eng", "Cloud security engineer", 340, 18, 34, 62, D.actor(11), parent=L["ui"])
-    page.node("a_aud", "Auditor", 600, 18, 34, 62, D.actor(11), parent=L["ui"])
+    page.node("a_ciso", "Approver", 110, 18, 34, 62, D.actor(11), parent=L["ui"])
+    page.node("a_eng", "Admin", 340, 18, 34, 62, D.actor(11), parent=L["ui"])
+    page.node("a_aud", "AG ONE launch<br/>hand-off", 600, 18, 34, 62, D.actor(11), parent=L["ui"])
 
     page.node("browser", D.card(
         "Browser &mdash; Razor views",
@@ -123,7 +123,9 @@ def build() -> D.Page:
     page.node("entra_signin", D.card(
         "Entra ID sign-in (OIDC)",
         [
-            "Roles: <b>Ciso</b>, <b>Engineer</b>, <b>Auditor</b>",
+            "Two roles only: <b>Admin</b> and <b>Approver</b>",
+            "Identity, tenant and tier arrive from the AG ONE hand-off",
+            "An Admin cannot approve their own agentic request",
             "<span style='font-family:Courier New'>[Authorize(Roles = &hellip;)]</span> on every controller action",
             "Approver identity is the signature identity",
         ],
@@ -139,14 +141,15 @@ def build() -> D.Page:
 
     # ----------------------------------------------------------------- web
     CY, CH = 44, 136
-    page.node("c_tenants", D.card("TenantsController", [
-        "GET&nbsp; Index()",
-        "GET|POST Create(TenantConnectionDto)",
+    page.node("c_tenants", D.card("TenantsController &mdash; onboarding", [
+        "GET&nbsp; Index()&nbsp;&nbsp;<i>// [Authorize(Admin)]</i>",
+        "POST StartConnector(tenantId, workloads[])",
+        "GET&nbsp; ConsentRequest(tenantId) &rarr; URL + script",
+        "POST ConsentCallback(state, adminConsent)",
+        "POST RunHealthChecks(tenantId)",
         "POST SetExecutionMode(id, Live|Simulation)",
-        "POST RunHealthChecks(id)",
-        "GET&nbsp; OnboardingScript(id) &rarr; consent scopes",
-        "GET&nbsp; Detail(id) &rarr; health + posture",
-    ], sub="AgOneSafe.Web / Controllers", mono_lines=True), col(0), CY, span(1), CH,
+        "GET&nbsp; Detail(id) &rarr; connectors + posture",
+    ], sub="connector + admin consent", mono_lines=True), col(0), CY, span(1), CH,
         D.box(D.UI), parent=L["web"])
 
     page.node("c_assess", D.card("AssessmentsController", [
@@ -158,46 +161,47 @@ def build() -> D.Page:
     ], sub="scan entry point", mono_lines=True), col(1), CY, span(1), CH,
         D.box(D.UI), parent=L["web"])
 
-    page.node("c_find", D.card("FindingsController", [
-        "GET Index(tenantId, severity, status)",
-        "GET Detail(findingId) &rarr; evidence + hint",
-        "GET Roadmap(tenantId) &rarr; gap analysis",
-        "GET Export(tenantId)",
-    ], sub="gap analysis + roadmap", mono_lines=True), col(2), CY, span(1), CH,
+    page.node("c_find", D.card("ResultsController &mdash; pass / fail + why", [
+        "GET Index(tenantId, category, type, status)",
+        "GET Detail(findingId) &rarr; reason + evidence",
+        "GET Roadmap(tenantId) &rarr; ranked by risk",
+        "GET Advisory(findingId) &rarr; AI guidance",
+    ], sub="results + gap analysis", mono_lines=True), col(2), CY, span(1), CH,
         D.box(D.UI), parent=L["web"])
 
     page.node("c_remed", D.card("RemediationController", [
-        "POST Plan(findingId) &rarr; RemediationTask",
-        "POST DryRun(taskId)",
+        "POST Request(findingId, Advisory|Agentic)",
+        "POST DryRun(taskId)&nbsp;&nbsp;<i>// agentic only</i>",
         "POST RequestApproval(taskId)",
         "POST Execute(taskId)",
         "POST Rollback(taskId)",
-        "POST QueueBatch(tenantId, taskIds, windowId)",
-    ], sub="remediation entry point", mono_lines=True), col(3), CY, span(1), CH,
+        "POST AcceptAdvisory(findingId, Accepted|Deferred)",
+    ], sub="advisory (T2+) and agentic (T3)", mono_lines=True), col(3), CY, span(1), CH,
         D.box(D.UI), parent=L["web"])
 
     page.node("c_appr", D.card("ApprovalsController", [
-        "GET&nbsp; Pending()",
+        "GET&nbsp; Pending()&nbsp;&nbsp;<i>// [Authorize(Approver)]</i>",
         "POST Decide(requestId, Approved|Rejected,",
         "&nbsp;&nbsp;&nbsp;&nbsp; comment)",
-        "GET&nbsp; Detail(requestId) &rarr; signatures",
-    ], sub="human-in-the-loop gate", mono_lines=True), col(4), CY, span(1), CH,
+        "GET&nbsp; Detail(requestId) &rarr; plan + signatures",
+    ], sub="human in the loop &mdash; agentic only", mono_lines=True), col(4), CY, span(1), CH,
         D.box(D.UI), parent=L["web"])
 
     page.node("c_reports", D.card("ReportsController", [
-        "GET Posture(tenantId)",
-        "GET NistCoverage(tenantId)",
-        "GET ExecutiveSummary(tenantId)",
-        "GET Evidence(assessmentId)",
-    ], sub="CIS &rarr; NIST CSF v2 reporting", mono_lines=True), col(5), CY, span(1), CH,
+        "POST Generate(tenantId, from, to, category?)",
+        "GET&nbsp; Status(reportId)",
+        "GET&nbsp; Download(reportId) &rarr; PDF | XLSX | JSON",
+        "GET&nbsp; Posture(tenantId) / NistCoverage(tenantId)",
+    ], sub="generate + download", mono_lines=True), col(5), CY, span(1), CH,
         D.box(D.UI), parent=L["web"])
 
-    page.node("c_cat", D.card("CatalogController", [
-        "GET&nbsp; Index(benchmark)",
-        "POST LoadPacks()",
+    page.node("c_cat", D.card("ControlsController &mdash; the library", [
+        "GET&nbsp; Index(category, type, tier, framework)",
+        "GET&nbsp; Scope(tenantId) &rarr; controls in the tier",
+        "POST SetScope(tenantId, exclusions[])",
+        "POST LoadPacks()&nbsp;&nbsp;<i>// platform admin</i>",
         "POST ImportWorkbook(IFormFile xlsx)",
-        "POST ToggleControl(controlId, enabled)",
-    ], sub="controls are data, not code", mono_lines=True), col(6), CY, span(1), CH,
+    ], sub="117 controls, shared across tenants", mono_lines=True), col(6), CY, span(1), CH,
         D.box(D.UI), parent=L["web"])
 
     page.node("c_audit", D.card("AuditController", [
@@ -300,18 +304,20 @@ def build() -> D.Page:
     ], sub="the only path that writes to a tenant", mono_lines=True, line_size=9),
         col(1), AY, span(1), AH, D.box(D.APP), parent=L["app"])
 
-    page.node("agent", D.card("PolicyDrivenRemediationAgent : IRemediationAgent", [
-        "<b>PlanAsync(finding, ct) &rarr; RemediationPlan</b>",
-        "BuildStepsAsync(control.Actions)",
+    page.node("agent", D.card("AiRemediationAgent : IRemediationAgent", [
+        "<b>AdviseAsync(finding, ct) &rarr; Advisory</b>&nbsp;&nbsp;<i>// Tier 2+</i>",
+        "<b>PlanAsync(finding, ct) &rarr; RemediationPlan</b>&nbsp;&nbsp;<i>// Tier 3</i>",
+        "BuildContext(control, result, mappings, tenant licences)",
+        "IAiClient.CompleteAsync(prompt, schema, ct)&nbsp;&nbsp;<i>// in-house AI</i>",
+        "ValidatePlan(plan, control) &mdash; the rendered command must match",
+        "&nbsp;&nbsp; the catalog payload with only its declared {{tokens}} filled",
         "RenderScript(action.Payload, action.Parameters)",
         "DeriveImpactTier(severity, userImpact, destructive)",
-        "RequiresApproval(plan, AgentPolicyOptions)",
-        "RequiredSignatures(plan) &rarr; 1 | 2",
-        "EstimateDuration(parameters[estimatedSeconds])",
-        "<i>Deterministic and auditable. An LLM reasoner can replace",
-        "it behind IRemediationAgent without touching the pipeline",
-        "or the gates &mdash; the gates are what make that acceptable.</i>",
-    ], sub="rules-based planner", mono_lines=True, line_size=9),
+        "RequiresApproval / RequiredSignatures(plan, AgentPolicyOptions)",
+        "<i>The AI proposes and explains. It never executes, never holds a",
+        "credential, and cannot widen a payload beyond the catalog shape.",
+        "Prompt, response and model version are stored with the task.</i>",
+    ], sub="in-house AI, gates unchanged", mono_lines=True, line_size=9),
         col(2), AY, span(1), AH, D.box(D.APP), parent=L["app"])
 
     page.node("blast", D.card("BlastRadiusAnalyzer", [
@@ -418,6 +424,9 @@ def build() -> D.Page:
         "MultiSignatureThreshold = Critical",
         "LargeBlastRadiusThreshold = 250",
         "DryRunRequiredBeforeExecute = true",
+        "RequesterMayNotApprove = true&nbsp;&nbsp;<i>// separation of duties</i>",
+        "AgenticRequiresTier = Tier3",
+        "AdvisoryRequiresTier = Tier2",
         "MaxConcurrentRemediations = 4",
         "DefaultActionTimeoutSeconds = 120",
         "<i>configuration, bound from appsettings &mdash; the gate",
@@ -561,11 +570,13 @@ def build() -> D.Page:
     ], sub="EF Core 8", mono_lines=True, line_size=9),
         col(1), IY, span(1), IH, D.box(D.INFRA), parent=L["infra"])
 
-    page.node("cat_loader", D.card("CatalogLoader", [
+    page.node("cat_loader", D.card("ControlLibraryLoader", [
         "<b>LoadPacksAsync(App_Data/catalog/*.json, ct)</b>",
-        "&nbsp;&nbsp; upsert on (Benchmark, VendorReference) &mdash; idempotent,",
-        "&nbsp;&nbsp; safe to re-run after a benchmark revision, preserves",
-        "&nbsp;&nbsp; findings history",
+        "&nbsp;&nbsp; 117 CIS-aligned controls, shared by every tenant",
+        "&nbsp;&nbsp; upsert on (Framework, ControlReference) &mdash; idempotent,",
+        "&nbsp;&nbsp; safe to re-run after a revision, preserves history",
+        "&nbsp;&nbsp; sets Category, ExecutionType and MinimumTier per control",
+        "&nbsp;&nbsp; UpsertFrameworkMappingsAsync &mdash; CIS + NIST, many-to-many",
         "UpsertActionsAsync(control) &mdash; Audit / Remediate /",
         "&nbsp;&nbsp; Rollback / Snapshot",
         "UpsertAssertionsAsync(action)",
@@ -635,24 +646,26 @@ def build() -> D.Page:
     ], sub="customer-side immutability", mono_lines=True, line_size=9),
         col(7), IY, span(1), IH, D.box(D.INFRA), parent=L["infra"])
 
-    page.node("pax_client", D.card("Pax8McpClient", [
-        "<b>CreateQuoteAsync(tenantId, sku, seats, ct)</b>",
-        "&nbsp;&nbsp; &rarr; QuoteReference",
-        "raised by ServiceEscalationService when a control needs",
-        "an SKU the tenant does not own",
-        "MVP posts a local quote reference until the MCP connector",
-        "is configured &mdash; the escalation is still recorded",
-    ], sub="procurement connector", mono_lines=True, line_size=9),
+    page.node("pax_client", D.card("AiClient : IAiClient", [
+        "<b>CompleteAsync(prompt, responseSchema, ct)</b>",
+        "the in-house AI service &mdash; advisory text and agentic plans",
+        "response is schema-validated and rejected if it does not fit,",
+        "so the model cannot introduce a free-form command",
+        "prompt, response, model version and latency stored with the task",
+        "no secrets, tokens or personal data are included in a prompt",
+        "<i>Pax8McpClient sits beside it for licence escalations</i>",
+    ], sub="internal AI service client", mono_lines=True, line_size=9),
         col(8), IY, span(1), IH, D.box(D.INFRA), parent=L["infra"])
 
     # ----------------------------------------------------------------- data
     DY, DH = 36, 160
-    page.node("sql_cat", D.card("SQL &mdash; control catalog", [
-        "ControlDefinitions",
-        "ControlActions",
-        "AssertionRules",
+    page.node("sql_cat", D.card("SAFE DB &mdash; control library", [
+        "ControlDefinitions&nbsp;&nbsp;<i>117, shared</i>",
+        "ControlCategories &bull; ControlActions",
+        "AssertionRules &bull; FrameworkMappings",
+        "Tiers &bull; ControlTierAvailability",
         "<i>a control is a row, not code</i>",
-    ], sub="SQL Server / SQLite", mono_lines=True, line_size=10),
+    ], sub="one database, all tiers", mono_lines=True, line_size=10),
         col(1), DY, span(1), DH, D.store(), parent=L["data"])
 
     page.node("sql_ops", D.card("SQL &mdash; tenants &amp; evidence", [
@@ -777,13 +790,16 @@ def build() -> D.Page:
     ], sub="ExecutorType.AzureResourceGraph", mono_lines=True, line_size=9),
         col(4), XY, span(1), XH, D.box(D.EXEC), parent=L["exec"])
 
-    page.node("http_exec", D.card("HttpApiExecutor", [
-        "partner-product HTTP APIs",
-        "base address + auth scheme from configuration",
-        "same { method, path, select, body } descriptor",
-        "DryRun renders the request instead of sending it",
-        "<i>the proof that a new runtime is one class</i>",
-    ], sub="ExecutorType.HttpApi", mono_lines=True, line_size=9),
+    page.node("http_exec", D.card("McpExecutor", [
+        "payload = { server, tool, arguments, emulatorKey }",
+        "connects to the named MCP server, lists its tools once,",
+        "then calls the named tool with its declared arguments",
+        "an argument that is not in the tool schema is refused",
+        "read-only tools allowed in a dry run; a state-changing",
+        "tool call is refused until the task is approved",
+        "<i>this is how a service with an MCP endpoint becomes a</i>",
+        "<i>control without any new platform code</i>",
+    ], sub="ControlType.Mcp", mono_lines=True, line_size=9),
         col(5), XY, span(1), XH, D.box(D.EXEC), parent=L["exec"])
 
     page.node("man_exec", D.card("ManualExecutor", [
@@ -875,10 +891,11 @@ def build() -> D.Page:
     ], sub="resource inventory", mono_lines=True, line_size=9),
         col(4), TY, span(1), TH, D.box(D.EXT), parent=L["ext"])
 
-    page.node("partner_ext", D.card("Partner product HTTP APIs", [
-        "anything with a JSON API can become a",
-        "control without touching the engine",
-    ], sub="extension surface", mono_lines=True, line_size=9),
+    page.node("partner_ext", D.card("MCP servers", [
+        "tool endpoints exposed by Microsoft and",
+        "partner services, and by AG ONE itself",
+        "tools are discovered, not hard-coded",
+    ], sub="ControlType.Mcp target", mono_lines=True, line_size=9),
         col(5), TY, span(1), TH, D.box(D.EXT), parent=L["ext"])
 
     page.node("entra_ext", D.card("Entra ID &mdash; token endpoint", [
@@ -896,11 +913,11 @@ def build() -> D.Page:
     ], sub="customer tenant", mono_lines=True, line_size=9),
         col(7), TY, span(1), TH, D.box(D.EXT), parent=L["ext"])
 
-    page.node("pax_ext", D.card("Pax8 MCP", [
-        "procurement / quoting",
-        "receives licence escalations raised by a",
-        "control that needs an SKU the tenant lacks",
-    ], sub="commercial loop", mono_lines=True, line_size=9),
+    page.node("pax_ext", D.card("In-house AI service + Pax8", [
+        "AI: advisory text and agentic plans, called",
+        "server to server, never given a credential",
+        "Pax8: licence escalations become quotes",
+    ], sub="internal + commercial", mono_lines=True, line_size=9),
         col(8), TY, span(1), TH, D.box(D.EXT), parent=L["ext"])
 
     index = _edges(page, gap_y, top)

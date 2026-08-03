@@ -327,6 +327,14 @@ class Page:
              style: str, parent: str = "1") -> str:
         return self.node(ident, label, x, y, w, h, style, parent)
 
+    def bottom_of(self, ident: str) -> int:
+        """y + height of a placed cell, so the next row can start under it."""
+        for cell in self._cells:
+            if cell.get("id") == ident:
+                geo = cell.find("mxGeometry")
+                return int(float(geo.get("y", 0)) + float(geo.get("height", 0)))
+        raise KeyError(ident)
+
     def resize(self, ident: str, w: int | None = None, h: int | None = None) -> None:
         """Adjust a cell after its children have been placed (used for groups)."""
         for cell in self._cells:

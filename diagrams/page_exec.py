@@ -1,138 +1,147 @@
-"""Page 0 - the one-slide executive view. Six steps, one hub, no jargon."""
+"""Page 0 - the one-slide view: marketplace purchase through to a report."""
 
 from __future__ import annotations
 
-import math
-
 import drawio_lib as D
 
-PAGE_W, PAGE_H = 2300, 1560
-CX, CY, R = 1150, 760, 400
+PAGE_W = 2760
+
+
+def _step_style(fill_stroke, fontsize=13) -> str:
+    fill, stroke = fill_stroke
+    return (
+        "shape=step;perimeter=stepPerimeter;fixedSize=1;size=26;whiteSpace=wrap;html=1;"
+        f"fillColor={fill};strokeColor={stroke};align=left;verticalAlign=top;"
+        f"fontSize={fontsize};spacingLeft=34;spacingRight=16;spacingTop=6;"
+    )
 
 
 def build() -> D.Page:
-    page = D.Page("Executive view", width=PAGE_W, height=PAGE_H)
+    page = D.Page("Executive view", width=PAGE_W, height=1700)
 
-    page.text("AG ONE Safe &mdash; what it does", 40, 20, 1500, 40, D.title(30))
+    page.text("AG ONE SAFE &mdash; from marketplace to a clean report", 40, 20, 1800, 40,
+              D.title(30))
     page.text(
-        "A compliance tool tells you what is wrong. AG ONE Safe fixes it &mdash; with a human signature on every change "
-        "and a way back from every change.",
-        40, 66, 2100, 40, D.subtitle(15))
+        "A customer buys AG ONE SAFE from the AG ONE Marketplace, connects their own Microsoft tenant, and gets "
+        "their CIS/NIST position measured, explained, fixed and evidenced &mdash; with a named human approving anything "
+        "the platform changes.",
+        40, 68, 2400, 44, D.subtitle(15))
 
-    ring = [
-        ("1 &nbsp;Connect", D.UI, [
-            "The customer's Microsoft 365 and",
-            "Azure tenant is connected once,",
-            "with only the permissions the",
-            "chosen controls actually need.",
+    steps = [
+        ("1 &nbsp;Subscribe", D.UI, [
+            "The customer picks AG ONE SAFE in the",
+            "AG ONE Marketplace and chooses a tier.",
+            "The subscription creates their tenant and",
+            "the product appears in their AG ONE",
+            "dashboard, ready to launch.",
         ]),
-        ("2 &nbsp;Measure", D.APP, [
-            "Every control in the CIS benchmark",
-            "is checked against the live tenant,",
-            "read-only, in minutes rather than",
-            "in a consulting engagement.",
+        ("2 &nbsp;Onboard", D.INFRA, [
+            "Launching the product opens AG ONE SAFE.",
+            "The customer's <b>Admin</b> connects their",
+            "Entra ID tenant through the connector and",
+            "consents to a permission set built only",
+            "from the controls their tier includes.",
         ]),
-        ("3 &nbsp;Prioritise", D.EVAL, [
-            "Gaps come back weighted by risk,",
-            "each with a plain-English reason",
-            "and the action that closes it &mdash;",
-            "a roadmap, not a 200-page report.",
+        ("3 &nbsp;Assess", D.APP, [
+            "The control library is already in the",
+            "platform &mdash; CIS-aligned, NIST-mapped, by",
+            "category and by execution type",
+            "(PowerShell, Graph API, MCP).",
+            "The Admin runs the assessment; every",
+            "control in scope for the tier is checked.",
         ]),
-        ("4 &nbsp;Approve", D.GATE, [
-            "The platform proposes the fix and",
-            "shows exactly what it will touch.",
-            "A named human signs it. Critical or",
-            "destructive changes need two.",
+        ("4 &nbsp;See what failed, and why", D.EVAL, [
+            "Every control comes back <b>Pass</b> or <b>Fail</b>",
+            "with the reason in plain English, the",
+            "evidence returned by the tenant, and the",
+            "action that would close it.",
         ]),
-        ("5 &nbsp;Fix", D.EXEC, [
-            "The change is made inside the",
-            "tenant, in the maintenance window,",
-            "after the current settings have",
-            "been captured as a way back.",
+        ("5 &nbsp;Remediate", D.GATE, [
+            "<b>Advisory</b> &mdash; the platform's AI writes the",
+            "guidance and the exact steps; nothing is",
+            "changed.",
+            "<b>Agentic</b> &mdash; the AI plans the change, an",
+            "<b>Approver</b> signs it, and the platform",
+            "applies it with a rollback point held.",
         ]),
-        ("6 &nbsp;Prove &amp; reverse", D.PASS, [
-            "The control is re-checked and only",
-            "then marked fixed. If anything",
-            "looks wrong, the captured settings",
-            "are put back on request.",
-        ]),
-    ]
-
-    box_w, box_h = 400, 168
-    rx, ry = R * 1.42, R * 1.02
-    step_angle = 2 * math.pi / len(ring)
-    centres, ids = [], []
-    for index, (title, palette, lines) in enumerate(ring):
-        angle = -math.pi / 2 + index * step_angle
-        cx, cy = CX + rx * math.cos(angle), CY + ry * math.sin(angle)
-        centres.append((cx, cy))
-        ids.append(page.node(f"ring{index}", D.card(title, lines, line_size=13, title_size=17),
-                             int(cx - box_w / 2), int(cy - box_h / 2), box_w, box_h,
-                             D.box(palette, fontsize=14), grow=False))
-
-    page.node("hub", D.card("Everything is recorded", [
-        "Who asked, what ran, what came back, who",
-        "approved it and what changed &mdash; sealed so it",
-        "cannot be edited afterwards, and copied into",
-        "the customer's own records.",
-        "<b>The audit evidence is a by-product of doing",
-        "the work, not a separate exercise.</b>",
-    ], line_size=13, title_size=17),
-        CX - 230, CY - 110, 460, 220, D.box(D.EVAL, fontsize=14), grow=False)
-
-    # the steps are a cycle, so the arrows arc along the ring and the spokes into
-    # the hub are straight radials
-    arc = ("edgeStyle=none;curved=1;html=1;strokeColor=#3a4149;strokeWidth=3;"
-           "endArrow=blockThin;endFill=1;endSize=8;")
-    spoke = ("edgeStyle=none;html=1;strokeColor=" + D.C_AUDIT + ";strokeWidth=1.6;"
-             "dashed=1;dashPattern=6 4;endArrow=open;endFill=0;")
-    for index in range(len(ring)):
-        nxt = (index + 1) % len(ring)
-        mid_angle = -math.pi / 2 + (index + 0.5) * step_angle
-        page.edge(ids[index], ids[nxt], "", arc,
-                  waypoints=[(int(CX + rx * 1.2 * math.cos(mid_angle)),
-                              int(CY + ry * 1.2 * math.sin(mid_angle)))])
-        page.edge(ids[index], "hub", "", spoke)
-
-    page.node("loop_note",
-              "<div style='font-size:14px'><b>The loop keeps running.</b> Every re-scan re-checks the whole "
-              "benchmark, so a setting that drifts back reopens the same gap instead of being missed.</div>",
-              CX - 300, CY + 560, 600, 74, D.note(14))
-
-    left = [
-        ("What the customer gets", D.PASS, [
-            "&#8226; A CIS benchmark score for Microsoft 365 and Azure, and a NIST CSF v2 view of the same result",
-            "&#8226; A ranked list of what to fix, in business language",
-            "&#8226; The fixes actually applied, not just recommended",
-            "&#8226; Evidence for an auditor produced as the work happens",
-            "&#8226; A licence gap raised as a quote instead of a dead end",
+        ("6 &nbsp;Report", D.PASS, [
+            "A downloadable report: posture by tier and",
+            "category, pass/fail per control with the",
+            "reason, what was remediated and by whom,",
+            "and the CIS to NIST mapping behind it.",
         ]),
     ]
-    right = [
-        ("Why it is safe to let it change a live tenant", D.GATE, [
-            "&#8226; Scanning only reads. Nothing is changed without an approval.",
-            "&#8226; Every fix is rehearsed before it runs, and the exact script is shown to the approver",
-            "&#8226; The settings a fix will change are captured first, so there is always a way back",
-            "&#8226; A fix that needs a licence the customer does not own can never run",
-            "&#8226; Changes run in the customer's maintenance window, one at a time",
-        ]),
-    ]
-    for title, palette, lines in left:
-        page.node("panel_left", D.card(title, lines, line_size=13, title_size=17),
-                  40, 190, 500, 0, D.box(palette, fontsize=14))
-    for title, palette, lines in right:
-        page.node("panel_right", D.card(title, lines, line_size=13, title_size=17),
-                  PAGE_W - 540, 190, 500, 0, D.box(palette, fontsize=14))
 
-    page.node("scale", D.card("It scales by adding data, not code", [
-        "A control is a row in a database: what to check, how to check it, and what counts as a pass. "
-        "Adding a benchmark section, a new cloud service or a customer's own control is a data change.",
-        "So the same platform covers 59 controls today and 600 later without a rebuild.",
-    ], line_size=13, title_size=17), 40, PAGE_H - 300, 500, 0, D.box(D.INFRA, fontsize=14))
+    x, w, gap = 40, 440, 14
+    labels = [D.card(t, lines, line_size=12, title_size=16) for t, _, lines in steps]
+    step_h = max(D.fit(label, _step_style(D.UI), w) for label in labels)
+    ids = []
+    for index, ((title, palette, _), label) in enumerate(zip(steps, labels)):
+        ids.append(page.node(f"step{index}", label, x + index * (w + gap), 140, w, step_h,
+                             _step_style(palette), grow=False))
+    for index in range(len(steps) - 1):
+        page.edge(ids[index], ids[index + 1], "", D.edge("#3a4149", width=2.4))
 
-    page.node("demo", D.card("It can be shown without a customer", [
-        "The same checks and fixes can run against a simulated tenant whose state really changes, so the "
-        "whole loop &mdash; fail, fix, prove, reverse &mdash; is demonstrable in a meeting and testable automatically.",
-    ], line_size=13, title_size=17), PAGE_W - 540, PAGE_H - 300, 500, 0, D.box(D.WARN, fontsize=14))
+    loop_y = 140 + step_h + 70
+    page.edge(ids[5], ids[2], "the loop keeps running &mdash; every re-assessment re-checks the whole library, "
+                              "so a setting that drifts back reopens the same gap",
+              D.edge("#3a4149", width=2.2, dashed=True, fontsize=13,
+                     extra="exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;"),
+              waypoints=[(2340, loop_y), (1140, loop_y)])
 
+    body_y = loop_y + 60
+
+    page.node("tiers", D.card("Three tiers, one platform", [
+        "<b>Tier 1</b> &nbsp;assess and report: the control library, assessment on demand, pass/fail with reasons, "
+        "and the downloadable report.",
+        "<b>Tier 2</b> &nbsp;adds <b>advisory remediation</b>: AI-written guidance and exact steps for every failed "
+        "control, plus scheduled re-assessment.",
+        "<b>Tier 3</b> &nbsp;adds <b>agentic remediation</b>: the platform makes the change itself, after an Approver "
+        "signs it, with a rollback point and full evidence.",
+        "The tier is set by the marketplace subscription and decides which controls and which capabilities are in "
+        "scope. Everything runs on one SAFE database, segregated by tenant and by tier.",
+    ], line_size=13, title_size=17), 40, body_y, 880, 0, D.box(D.UI, fontsize=13))
+
+    page.node("roles", D.card("Two roles, and what each can do", [
+        "<b>Admin</b> &nbsp;connects the tenant and consents, loads the control scope for the tier, "
+        "<b>runs the assessment</b>, reads the results, requests advisory or agentic remediation, and downloads "
+        "reports.",
+        "<b>Approver</b> &nbsp;the human in the loop. Reviews what an agentic fix will change and signs it &mdash; or "
+        "rejects it. No agentic change reaches the tenant without that signature, and a critical or destructive "
+        "change needs two different approvers.",
+        "<hr size='1'/>An Admin cannot approve their own agentic remediation, which is what keeps the assessment "
+        "and the change separate.",
+    ], line_size=13, title_size=17), 950, body_y, 880, 0, D.box(D.GATE, fontsize=13))
+
+    page.node("library", D.card("The control library is the asset", [
+        "<b>117 controls</b>, held once and reused for every customer: CIS-aligned, mapped to NIST, grouped by "
+        "<b>category</b>, and each one carrying its <b>execution type</b> &mdash; PowerShell, Graph API or MCP.",
+        "A control is a row in the database: what to check, how to check it, what counts as a pass, and what to do "
+        "about a failure. So a new control, a new category, an expanded NIST mapping or a new provider is a data "
+        "change, not a rebuild.",
+    ], line_size=13, title_size=17), 1860, body_y, 860, 0, D.box(D.INFRA, fontsize=13))
+
+    row1_bottom = max(page.bottom_of(ident) for ident in ("tiers", "roles", "library"))
+    second_y = row1_bottom + 40
+
+    page.node("safe", D.card("Why it is safe to let it change a live tenant", [
+        "&#8226; Assessment only reads. Advisory remediation writes nothing at all.",
+        "&#8226; An agentic change is planned, previewed with everything it will touch, signed by a named Approver, "
+        "and only then applied.",
+        "&#8226; The settings a fix will change are captured and fingerprinted first, so there is always a way back.",
+        "&#8226; A control needing a licence the customer does not own can never execute.",
+        "&#8226; Every step &mdash; consent, assessment, advice, approval, change, rollback &mdash; is sealed into an "
+        "audit trail that cannot be edited afterwards.",
+    ], line_size=13, title_size=17), 40, second_y, 1330, 0, D.box(D.PASS, fontsize=13))
+
+    page.node("ai", D.card("Where the in-house AI is used", [
+        "&#8226; <b>Advisory</b> &mdash; it turns a failed control and its evidence into the guidance a customer "
+        "engineer can act on: what is wrong, why it matters, and the exact steps or script to fix it.",
+        "&#8226; <b>Agentic</b> &mdash; it plans the change, works out what it will touch, and hands the plan to the "
+        "Approver.",
+        "&#8226; It never executes anything itself. Execution goes through the platform's own connectors, behind the "
+        "same approval gates, with the same rollback point and the same audit trail.",
+    ], line_size=13, title_size=17), 1400, second_y, 1320, 0, D.box(D.WARN, fontsize=13))
+
+    page.height = max(page.bottom_of(ident) for ident in ("safe", "ai")) + 60
     return page
